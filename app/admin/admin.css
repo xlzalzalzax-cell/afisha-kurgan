@@ -419,6 +419,24 @@ button { cursor: pointer; }
 .venue-form { display: grid; gap: 8px; }
 .venue-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+/* Источники информации */
+.sources-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
+.sources-list { display: grid; gap: 8px; max-height: 58vh; overflow-y: auto; }
+.source-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: start;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.source-row__main { display: grid; gap: 3px; min-width: 0; }
+.source-row__main b { font-size: 13.5px; }
+.source-row__main a { font-size: 12px; color: var(--accent); text-decoration: none; word-break: break-all; }
+.source-row__main a:hover { text-decoration: underline; }
+.source-row__main span { font-size: 12px; color: var(--muted); }
+.source-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ok); white-space: nowrap; }
+.source-status--off { color: var(--muted); }
+.source-form { display: grid; gap: 8px; align-content: start; }
+.source-form .row2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+@media (max-width: 760px) { .sources-grid { grid-template-columns: 1fr; } }
+
 /* Заявки на привязку площадок */
 .venue-requests { display: grid; gap: 8px; margin-bottom: 12px; }
 .vr-row {

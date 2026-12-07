@@ -22,6 +22,7 @@
         <button class="btn btn--ok" id="btn-deploy" type="button" title="Собрать данные и выложить на сервер">Выложить на сайт</button>
         <button class="btn btn--ghost" id="btn-orgs" type="button">Организаторы</button>
         <button class="btn btn--ghost" id="btn-venues" type="button">Площадки</button>
+        <button class="btn btn--ghost" id="btn-sources" type="button">Источники</button>
         <button class="btn btn--primary" id="btn-new" type="button">+ Событие</button>
         <button class="btn btn--ghost" id="btn-logout" type="button" hidden>Выйти</button>
       </div>
@@ -151,6 +152,42 @@
       </div>
       <div class="modal__actions">
         <button class="btn btn--ghost" type="button" id="btn-venues-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="sources-modal" hidden>
+    <div class="modal__box modal__box--wide">
+      <h2>Источники информации</h2>
+      <p class="hint">Откуда берём события и куда смотреть, когда афиша обновилась. Ссылки можно добавлять, править и отключать — на импорт это пока не влияет, это справочник для команды.</p>
+      <div class="sources-grid">
+        <div class="sources-list" id="sources-list"></div>
+        <form class="source-form" id="source-form" autocomplete="off">
+          <input type="hidden" name="id">
+          <label>Название<input name="name" required maxlength="120" placeholder="Например, Филармония"></label>
+          <label>Ссылка<input name="url" type="url" required maxlength="500" placeholder="https://"></label>
+          <div class="row2">
+            <label>Тип
+              <select name="kind">
+                <option>Афиша</option>
+                <option>ВКонтакте</option>
+                <option>Музей</option>
+                <option>Билеты</option>
+                <option>Площадка</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <label class="check"><input name="active" type="checkbox" checked> Используется</label>
+          </div>
+          <label>Заметка<textarea name="note" rows="3" maxlength="300" placeholder="Что здесь ищем"></textarea></label>
+          <div class="modal__actions">
+            <button class="btn btn--primary" type="submit">Сохранить</button>
+            <button class="btn btn--ghost" type="button" id="btn-source-new">Новый источник</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="btn-sources-close">Закрыть</button>
       </div>
     </div>
   </div>

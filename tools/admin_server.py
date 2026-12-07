@@ -216,6 +216,23 @@ class Auth:
 
 # ── Данные ────────────────────────────────────────────────
 
+DEFAULT_SOURCES = [
+    {"id": "src-filarmonia", "name": "Курганская областная филармония", "url": "https://filarmonia.ktko45.ru/klassika/", "kind": "Афиша", "note": "Основная афиша филармонии, парсится автоматически", "active": True},
+    {"id": "src-drama", "name": "Курганский театр драмы", "url": "https://drama.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша театра драмы, парсится автоматически", "active": True},
+    {"id": "src-gulliver", "name": "Театр кукол «Гулливер»", "url": "https://gulliver.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша подгружается скриптом — парсер пока выключен", "active": False},
+    {"id": "src-kodnt-vk", "name": "КОДНТ · ВКонтакте", "url": "https://vk.com/kodnt45", "kind": "ВКонтакте", "note": "События Дома народного творчества", "active": True},
+    {"id": "src-national-vk", "name": "КОДНТ · Национальная культура Зауралья", "url": "https://vk.com/national_culture45", "kind": "ВКонтакте", "note": "Национальные праздники и концерты", "active": True},
+    {"id": "src-komo-vk", "name": "Курганское областное музейное объединение", "url": "https://vk.com/komo45", "kind": "ВКонтакте", "note": "Выставки и события музеев области", "active": True},
+    {"id": "src-kokm-vk", "name": "Краеведческий музей · ВКонтакте", "url": "https://vk.com/kokm45", "kind": "ВКонтакте", "note": "Новости Краеведческого музея", "active": True},
+    {"id": "src-kohm", "name": "Художественный музей им. Травникова", "url": "https://kohm.ru/", "kind": "Музей", "note": "Выставки Художественного музея", "active": True},
+    {"id": "src-kraeved", "name": "Краеведческий музей", "url": "https://komo45.ru/museums/kraevedceskii-muzei/", "kind": "Музей", "note": "Краеведческий музей закрыт на ремонт", "active": True},
+    {"id": "src-gdnt-vk", "name": "Городской Дом народного творчества", "url": "https://vk.ru/publicgdntd", "kind": "ВКонтакте", "note": "ГДНТ: концерты и городские праздники", "active": True},
+    {"id": "src-svoboda-vk", "name": "Бар-клуб «Свобода»", "url": "https://vk.ru/svobodakurgan", "kind": "ВКонтакте", "note": "Концерты и вечеринки, афиша в сообществе", "active": True},
+    {"id": "src-kassir", "name": "Kassir.ru · Курган", "url": "https://kurgan.kassir.ru/", "kind": "Билеты", "note": "Продажа билетов: концерты, театр, выставки", "active": True},
+    {"id": "src-quicktickets", "name": "QuickTickets · Курган", "url": "https://quicktickets.ru/", "kind": "Билеты", "note": "Билеты курганских площадок: Гулливер, филармония, драма", "active": True},
+]
+
+
 class Store:
     def __init__(self, data_dir: Path, out_dir: Path):
         self.data_dir = data_dir
@@ -247,6 +264,21 @@ class Store:
 
     @property
     def notifications_path(self): return self.out_dir / "notifications.json"
+
+    @property
+    def sources_path(self): return self.out_dir / "sources.json"
+
+    def sources(self) -> list[dict]:
+        data = read_json(self.sources_path, None)
+        items = data.get("items") if isinstance(data, dict) else None
+        if not isinstance(items, list):
+            stamp = now_iso()
+            items = [{**item, "created_at": stamp, "updated_at": stamp} for item in DEFAULT_SOURCES]
+            write_json(self.sources_path, {"items": items})
+        return items
+
+    def save_sources(self, items: list[dict]) -> None:
+        write_json(self.sources_path, {"items": items})
 
     @property
     def upload_dir(self) -> Path:
@@ -1397,6 +1429,60 @@ class Api:
         session = self.auth.login_organizer(record)
         return 200, {"ok": True, **session}
 
+    def sources_save(self, body: dict, user: dict) -> tuple[int, dict]:
+        action = (body.get("action") or "add").strip()
+        items = self.store.sources()
+
+        if action == "delete":
+            source_id = str(body.get("id") or "")
+            found = next((s for s in items if s.get("id") == source_id), None)
+            if not found:
+                return 404, {"error": "источник не найден"}
+            items = [s for s in items if s.get("id") != source_id]
+            self.store.save_sources(items)
+            self.store.log("source_delete", {"id": source_id, "url": found.get("url")}, user)
+            return 200, {"ok": True, "items": items}
+
+        name = (body.get("name") or "").strip()
+        url = (body.get("url") or "").strip()
+        kind = (body.get("kind") or "Другое").strip()[:40] or "Другое"
+        note = (body.get("note") or "").strip()[:300]
+        active = bool(body.get("active", True))
+
+        if not name:
+            return 400, {"error": "укажите название источника"}
+        if len(name) > 120:
+            return 400, {"error": "название — максимум 120 символов"}
+        if not re.fullmatch(r"https?://[^\s]+", url) or len(url) > 500:
+            return 400, {"error": "ссылка должна начинаться с http:// или https://"}
+
+        stamp = now_iso()
+        if action == "update":
+            source_id = str(body.get("id") or "")
+            found = next((s for s in items if s.get("id") == source_id), None)
+            if not found:
+                return 404, {"error": "источник не найден"}
+            found.update({"name": name, "url": url, "kind": kind, "note": note,
+                          "active": active, "updated_at": stamp})
+            result = found
+        else:
+            result = {
+                "id": "src-" + secrets.token_hex(4),
+                "name": name,
+                "url": url,
+                "kind": kind,
+                "note": note,
+                "active": active,
+                "created_at": stamp,
+                "updated_at": stamp,
+            }
+            items.append(result)
+
+        self.store.save_sources(items)
+        self.store.log("source_" + ("update" if action == "update" else "add"),
+                       {"id": result["id"], "url": url}, user)
+        return 200, {"ok": True, "item": result, "items": items}
+
     def handle(self, method: str, path: str, body: dict, user: dict | None) -> tuple[int, dict]:
         try:
             if path == "/api/health":
@@ -1484,6 +1570,15 @@ class Api:
 
             if method == "POST" and path == "/api/org/password":
                 return self.org_password(user, body)
+
+            if method == "GET" and path == "/api/sources":
+                if not self.is_admin(user):
+                    return 403, {"error": "источники доступны только администратору"}
+                return 200, {"items": self.store.sources()}
+            if method == "POST" and path == "/api/sources":
+                if not self.is_admin(user):
+                    return 403, {"error": "менять источники может только администратор"}
+                return self.sources_save(body, user)
 
             if method == "GET" and path == "/api/state":
                 return 200, self.store.state()

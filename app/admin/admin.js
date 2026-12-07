@@ -21,6 +21,7 @@
     query: '',
     editing: null,
     editingKind: 'draft',
+    sources: [],
   };
 
   /* ── Вход ──────────────────────────────────────────── */
@@ -906,6 +907,93 @@
     }
   }
 
+  /* ── Источники информации ──────────────────────────── */
+
+  const SOURCE_KINDS = ['Афиша', 'ВКонтакте', 'Музей', 'Билеты', 'Площадка', 'Другое'];
+
+  function fillSourceForm(item = {}) {
+    const form = $('#source-form');
+    form.id.value = item.id || '';
+    form.name.value = item.name || '';
+    form.url.value = item.url || '';
+    form.kind.value = SOURCE_KINDS.includes(item.kind) ? item.kind : 'Другое';
+    form.note.value = item.note || '';
+    form.active.checked = item.active !== false;
+  }
+
+  function renderSources() {
+    const list = $('#sources-list');
+    if (!state.sources.length) {
+      list.innerHTML = '<p class="hint">Пока нет источников — добавьте первый справа.</p>';
+      return;
+    }
+    list.innerHTML = state.sources.map((s) => `
+      <div class="source-row">
+        <div class="source-row__main">
+          <b>${esc(s.name)}</b>
+          <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>
+          <span>${esc(s.kind || 'Другое')}${s.note ? ' · ' + esc(s.note) : ''}</span>
+        </div>
+        <span class="source-status ${s.active === false ? 'source-status--off' : ''}">${s.active === false ? 'выключен' : 'используется'}</span>
+        <div class="org-actions">
+          <button class="btn btn--ghost btn--mini" type="button" data-source-edit="${esc(s.id)}">Изменить</button>
+          <button class="btn btn--danger btn--mini" type="button" data-source-del="${esc(s.id)}">Удалить</button>
+        </div>
+      </div>`).join('');
+  }
+
+  async function openSources() {
+    const modal = $('#sources-modal');
+    modal.hidden = false;
+    $('#sources-list').innerHTML = '<p class="hint">Загрузка…</p>';
+    fillSourceForm({});
+    try {
+      const data = await api('/api/sources');
+      state.sources = data.items || [];
+      renderSources();
+    } catch (err) {
+      $('#sources-list').innerHTML = `<p class="modal__error">${esc(err.message)}</p>`;
+    }
+  }
+
+  async function saveSource(ev) {
+    ev.preventDefault();
+    const form = ev.target;
+    const body = {
+      action: form.id.value ? 'update' : 'add',
+      id: form.id.value || undefined,
+      name: form.name.value.trim(),
+      url: form.url.value.trim(),
+      kind: form.kind.value,
+      note: form.note.value.trim(),
+      active: form.active.checked,
+    };
+    try {
+      const data = await api('/api/sources', { method: 'POST', body });
+      state.sources = data.items || [];
+      renderSources();
+      fillSourceForm({});
+      toast(body.action === 'update' ? 'Источник обновлён' : 'Источник добавлен');
+    } catch (err) {
+      toast('Ошибка: ' + err.message, 6000);
+    }
+  }
+
+  async function deleteSource(id) {
+    const item = state.sources.find((s) => s.id === id);
+    if (!item) return;
+    if (!(await askConfirm(`Удалить источник «${item.name}»?`, { danger: true, yes: 'Удалить' }))) return;
+    try {
+      const data = await api('/api/sources', { method: 'POST', body: { action: 'delete', id } });
+      state.sources = data.items || [];
+      renderSources();
+      fillSourceForm({});
+      toast('Источник удалён');
+    } catch (err) {
+      toast('Ошибка: ' + err.message, 6000);
+    }
+  }
+
   /* ── События интерфейса ────────────────────────────── */
 
   $('#filters').addEventListener('click', (ev) => {
@@ -990,6 +1078,20 @@
     if (!row) return;
     const venue = state.venues.find((v) => v.id === row.dataset.venue);
     if (venue) fillVenueForm(venue);
+  });
+  $('#btn-sources').addEventListener('click', openSources);
+  $('#btn-sources-close').addEventListener('click', () => { $('#sources-modal').hidden = true; });
+  $('#source-form').addEventListener('submit', saveSource);
+  $('#btn-source-new').addEventListener('click', () => fillSourceForm({}));
+  $('#sources-list').addEventListener('click', (ev) => {
+    const edit = ev.target.closest('[data-source-edit]');
+    if (edit) {
+      const item = state.sources.find((s) => s.id === edit.dataset.sourceEdit);
+      if (item) fillSourceForm(item);
+      return;
+    }
+    const del = ev.target.closest('[data-source-del]');
+    if (del) deleteSource(del.dataset.sourceDel);
   });
   $('#btn-new').addEventListener('click', () => openEditor({}, 'new'));
 

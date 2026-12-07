@@ -437,6 +437,22 @@ button { cursor: pointer; }
 .source-form .row2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
 @media (max-width: 760px) { .sources-grid { grid-template-columns: 1fr; } }
 
+/* Широкие модалки действительно шире (иначе .modal__box перебивает) */
+.modal__box.modal__box--wide { width: min(94vw, 900px); max-width: 900px; }
+.sources-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); align-items: start; }
+.source-row__main b { line-height: 1.35; }
+.source-status { align-self: start; }
+.source-form label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.source-form input,
+.source-form select,
+.source-form textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); margin-bottom: 0;
+}
+.source-form textarea { resize: vertical; min-height: 70px; }
+.source-form .check { display: flex; align-items: center; gap: 8px; padding-bottom: 0; color: var(--text); font-size: 13px; }
+.source-form .row2 { align-items: center; }
+
 /* Заявки на привязку площадок */
 .venue-requests { display: grid; gap: 8px; margin-bottom: 12px; }
 .vr-row {

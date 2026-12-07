@@ -31,8 +31,9 @@ jobs:
           VPS_SSH_KEY: "${{ secrets.VPS_SSH_KEY }}"
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
       - name: Загрузить admin_server.py и build_data.py
@@ -40,7 +41,7 @@ jobs:
           VPS_HOST: "${{ secrets.VPS_HOST }}"
           VPS_USER: "${{ secrets.VPS_USER || 'root' }}"
         run: |
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+          scp -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             tools/admin_server.py tools/build_data.py \
             "$VPS_USER@$VPS_HOST:/opt/afisha-admin/tools/"
 
@@ -49,7 +50,7 @@ jobs:
           VPS_HOST: "${{ secrets.VPS_HOST }}"
           VPS_USER: "${{ secrets.VPS_USER || 'root' }}"
         run: |
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+          scp -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             tools/analytics_server.py \
             "$VPS_USER@$VPS_HOST:/opt/afisha/"
 
@@ -58,7 +59,7 @@ jobs:
           VPS_HOST: "${{ secrets.VPS_HOST }}"
           VPS_USER: "${{ secrets.VPS_USER || 'root' }}"
         run: |
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" '
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" '
             set -e
             chown www-data:www-data /opt/afisha-admin/tools/*.py /opt/afisha/analytics_server.py
             systemctl restart afisha-admin afisha-analytics

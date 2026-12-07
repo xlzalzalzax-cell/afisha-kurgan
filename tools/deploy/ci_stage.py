@@ -21,8 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "app"
 
-CSS_JS = ("css/app.css", "js/store.js", "js/map.js", "js/app.js")
-SW_ASSETS = ("./css/app.css", "./js/store.js", "./js/map.js", "./js/app.js")
+CSS_JS = ("css/app.css", "js/store.js", "js/map.js", "js/app.js", "data/data.js")
+SW_ASSETS = ("./css/app.css", "./js/store.js", "./js/map.js", "./js/app.js", "./data/data.js")
 
 
 def main() -> int:

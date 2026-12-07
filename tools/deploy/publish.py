@@ -51,12 +51,12 @@ def build_archive(build_id: str) -> bytes:
             if path.name == "sw.js":
                 data = data.replace(b"__BUILD__", build_id.encode("ascii"))
                 # тот же адрес с версией, что и в index.html: кэш офлайна совпадает
-                for asset in (b"./css/app.css", b"./js/store.js", b"./js/map.js", b"./js/app.js"):
+                for asset in (b"./css/app.css", b"./js/store.js", b"./js/map.js", b"./js/app.js", b"./data/data.js"):
                     data = data.replace(asset + b"'", asset + b"?v=" + build_id.encode("ascii") + b"'")
             # версия в адресах стилей и скриптов: телефон не сможет взять старый файл из кэша
             if path.name == "index.html":
                 data = data.replace(b"__BUILD__", build_id.encode("ascii"))
-                for asset in (b"css/app.css", b"js/store.js", b"js/map.js", b"js/app.js"):
+                for asset in (b"css/app.css", b"js/store.js", b"js/map.js", b"js/app.js", b"data/data.js"):
                     data = data.replace(asset + b'"', asset + b"?v=" + build_id.encode("ascii") + b'"')
             info = tar.gettarinfo(str(path), arcname=str(path.relative_to(APP)))
             # размер в архиве должен совпадать с новым содержимым, иначе файл обрежется

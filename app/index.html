@@ -84,12 +84,27 @@
 
       <div class="filter-group">
         <p class="filter-title">Сортировка</p>
-        <div class="sorts" id="sorts" aria-label="Сортировка афиши"></div>
+        <select class="sort-select" id="sort-select" aria-label="Сортировка афиши">
+          <option value="date">По дате</option>
+          <option value="popularity">По популярности</option>
+          <option value="price">По цене</option>
+          <option value="title">По названию</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-title">Уточнить</p>
+        <div class="sorts" id="sorts" aria-label="Фильтры афиши"></div>
       </div>
 
       <div class="filter-group">
         <p class="filter-title">Жанры</p>
         <div class="tags" id="tags" aria-label="Метки событий"></div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-title">Место</p>
+        <div class="places" id="places" aria-label="Тип места"></div>
       </div>
 
       <div class="radius-row" id="radius" aria-label="Радиус поиска" hidden></div>

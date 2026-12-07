@@ -16,6 +16,7 @@
     priceMin: null,
     priceMax: null,
     tag: null,
+    placeKind: null,
     mapMode: 'venues',
     query: '',
     sort: 'date',
@@ -27,7 +28,9 @@
   const el = {
     filters: $('#filters'),
     tags: $('#tags'),
+    places: $('#places'),
     sorts: $('#sorts'),
+    sortSelect: $('#sort-select'),
     radius: $('#radius'),
     collections: $('#collections'),
     list: $('#event-list'),
@@ -201,20 +204,47 @@
 
   function currentEvents() {
     const list = S.selectEvents({ filters: state.filters, radiusKm: state.radiusKm, query: state.query, now: state.now, userPos: state.userPos, dateFrom: state.dateFrom, dateTo: state.dateTo, venueIds: state.venueIds, priceMin: state.priceMin, priceMax: state.priceMax })
-      .filter((e) => !state.tag || eventHasTag(e, state.tag));
+      .filter((e) => !state.tag || eventHasTag(e, state.tag))
+      .filter((e) => matchesPlace(e, state.placeKind));
+    if (state.sort === 'popularity') {
+      return list.slice().sort((a, b) => (goingCounts[b.id] || 0) - (goingCounts[a.id] || 0)
+        || a.date_start.localeCompare(b.date_start));
+    }
+    if (state.sort === 'title') {
+      return list.slice().sort((a, b) => a.title.localeCompare(b.title, 'ru')
+        || a.date_start.localeCompare(b.date_start));
+    }
     return S.sortEvents(list, state.sort, state.userPos);
   }
 
   function countsForMap() {
     const list = S.selectEvents({ filters: state.filters, radiusKm: state.radiusKm, query: state.query, now: state.now, userPos: state.userPos, dateFrom: state.dateFrom, dateTo: state.dateTo, venueIds: state.venueIds, priceMin: state.priceMin, priceMax: state.priceMax })
-      .filter((e) => !state.tag || eventHasTag(e, state.tag));
+      .filter((e) => !state.tag || eventHasTag(e, state.tag))
+      .filter((e) => matchesPlace(e, state.placeKind));
     const counts = new Map();
     for (const e of list) counts.set(e.venue_id, (counts.get(e.venue_id) || 0) + 1);
     return counts;
   }
 
-  const TAG_FILTERS = [
-    { id: 'Спектакль', label: 'Спектакль' },
+  const PLACE_GROUPS = [
+    { id: 'theatre', label: 'Театры', kinds: ['theatre', 'puppet_theatre'] },
+    { id: 'museum', label: 'Музеи', kinds: ['museum'] },
+    { id: 'bar', label: 'Бары', kinds: ['bar'] },
+    { id: 'concert', label: 'Концертные залы', kinds: ['concert_hall'] },
+    { id: 'house', label: 'ДК и центры', kinds: ['culture_house', 'culture_center', 'folk_house'] },
+    { id: 'sport', label: 'Спорткомплексы', kinds: ['sport_palace'] },
+    { id: 'cinema', label: 'Кино', kinds: ['cinema'] },
+  ];
+
+  const eventPlaceKind = (e) => (S.eventVenue(e) || {}).kind || '';
+
+  function matchesPlace(e, groupId) {
+    if (!groupId) return true;
+    const group = PLACE_GROUPS.find((g) => g.id === groupId);
+    return !!group && group.kinds.includes(eventPlaceKind(e));
+  }
+
+  const TAG_FILTERS = [    { id: 'Спектакль', label: 'Спектакль' },
     { id: 'Драма', label: 'Драма' },
     { id: 'Комедия', label: 'Комедия' },
     { id: 'Мюзикл', label: 'Мюзикл' },
@@ -378,6 +408,7 @@
   function activeFilterCount() {
     let n = state.filters.length;
     if (state.tag) n += 1;
+    if (state.placeKind) n += 1;
     if (state.dateFrom || state.dateTo) n += 1;
     if (state.priceMin != null || state.priceMax != null) n += 1;
     if (state.venueIds && state.venueIds.length) n += 1;
@@ -428,8 +459,11 @@
           parts.push(head(v ? v.name : 'Площадка', v ? v.address : '', items.length));
           parts.push(...items.map((x) => productCardHTML(x)));
         }
-      } else if (state.sort === 'price') {
-        parts.push(head('По цене', 'сначала дешёвые', events.length));
+      } else if (state.sort === 'price' || state.sort === 'popularity' || state.sort === 'title') {
+        const meta = state.sort === 'price' ? ['По цене', 'сначала дешёвые']
+          : state.sort === 'popularity' ? ['Популярное', 'сначала то, куда чаще идут']
+            : ['По названию', 'по алфавиту'];
+        parts.push(head(meta[0], meta[1], events.length));
         parts.push(...events.map((x) => productCardHTML(x)));
       } else {
         for (const g of S.groupByDay(events, state.now)) {
@@ -465,10 +499,13 @@
       return;
     }
 
-    // по цене — единый список от дешёвых
-    if (state.sort === 'price') {
+    // по цене / популярности / названию — единый список
+    if (state.sort === 'price' || state.sort === 'popularity' || state.sort === 'title') {
+      const meta = state.sort === 'price' ? ['По цене', 'сначала дешёвые']
+        : state.sort === 'popularity' ? ['Популярное', 'сначала то, куда чаще идут']
+          : ['По названию', 'по алфавиту'];
       el.list.innerHTML = `<section class="day-group">
-        <header class="day-head"><h2>По цене</h2><span>сначала дешёвые</span><em>${events.length}</em></header>
+        <header class="day-head"><h2>${meta[0]}</h2><span>${meta[1]}</span><em>${events.length}</em></header>
         ${events.map((e) => card(e, { showDate: true })).join('')}
       </section>`;
       return;
@@ -1180,6 +1217,7 @@
       if (!res.ok) return;
       goingCounts = (await res.json()).counts || {};
       refreshGoingLabels();
+      if (state.sort === 'popularity') renderList();
     } catch (_) { /* нет сети — просто не показываем */ }
   }
 
@@ -2144,10 +2182,34 @@
 
   el.tags?.addEventListener('click', onTagClick);
 
+  function renderPlaces() {
+    if (!el.places) return;
+    const base = S.selectEvents({
+      filters: state.filters, radiusKm: state.radiusKm, query: state.query, now: state.now,
+      userPos: state.userPos, dateFrom: state.dateFrom, dateTo: state.dateTo,
+      venueIds: state.venueIds, priceMin: state.priceMin, priceMax: state.priceMax,
+    }).filter((e) => !state.tag || eventHasTag(e, state.tag));
+
+    el.places.innerHTML = PLACE_GROUPS.map((g) => {
+      const n = base.filter((e) => g.kinds.includes(eventPlaceKind(e))).length;
+      if (!n && state.placeKind !== g.id) return '';
+      return `<button class="chip" type="button" data-place="${g.id}"
+        aria-pressed="${state.placeKind === g.id}">${esc(g.label)}<span class="count">${n}</span></button>`;
+    }).join('');
+  }
+
+  function onPlaceClick(ev) {
+    const btn = ev.target.closest('[data-place]');
+    if (!btn) return;
+    state.placeKind = state.placeKind === btn.dataset.place ? null : btn.dataset.place;
+    applyFilters();
+  }
+
   function applyFilters() {
     renderChips();
     renderToolbar();
     renderMenu();
+    renderPlaces();
     renderList();
     renderCalendar();
     refreshMap();
@@ -2180,6 +2242,8 @@
 
     if (id === 'all') {
       state.filters = [];
+      state.tag = null;
+      state.placeKind = null;
       applyFilters();
       return;
     }
@@ -2198,6 +2262,12 @@
   };
 
   el.filters?.addEventListener('click', onFilterClick);
+  el.places?.addEventListener('click', onPlaceClick);
+
+  el.sortSelect?.addEventListener('change', () => {
+    state.sort = el.sortSelect.value;
+    renderList();
+  });
   el.radius?.addEventListener('click', onFilterClick);
 
   el.sorts?.addEventListener('click', (ev) => {
@@ -2978,6 +3048,7 @@
     loadWeather();
     renderChips();
     renderMenu();
+    renderPlaces();
     renderCollections();
     renderList();
     renderCalendar();

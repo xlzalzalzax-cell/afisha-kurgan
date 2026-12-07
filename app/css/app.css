@@ -2671,3 +2671,16 @@ html.theme-dark .weather-band .wb-glow,
 .weather-band.is-night .wb-glow { display: none; }
 .weather-band.is-night .wb-cloud ellipse { fill: #586981; }
 .weather-band.is-night .wb-sun { display: none; }
+
+/* Сортировка и компактные постеры */
+.sort-select {
+  width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 550; cursor: pointer;
+}
+.card { grid-template-columns: 80px minmax(0, 1fr); }
+.thumb { width: 80px; height: 100px; }
+.pcard__poster { aspect-ratio: 1 / 1; }
+.pcard { min-height: 268px; }
+
+.places { display: flex; flex-wrap: wrap; gap: 6px; }

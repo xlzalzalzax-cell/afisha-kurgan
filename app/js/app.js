@@ -587,6 +587,32 @@
   const monthName = (d) => `${MONTHS_NOM[d.getMonth()]} ${d.getFullYear()}`;
   const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+  let calMode = 'month';
+  try { calMode = localStorage.getItem('afisha-cal-mode') === 'week' ? 'week' : 'month'; } catch (_) { /* noop */ }
+  if (calMode === 'week') calCursor = weekStart(new Date());
+
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const weekStart = (d) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    x.setHours(0, 0, 0, 0);
+    return x;
+  };
+  const weekLabel = (start) => {
+    const end = addDays(start, 6);
+    if (start.getMonth() === end.getMonth()) {
+      return `${start.getDate()}–${end.getDate()} ${S.MONTHS[end.getMonth()]} ${end.getFullYear()}`;
+    }
+    if (start.getFullYear() === end.getFullYear()) {
+      return `${start.getDate()} ${S.MONTHS[start.getMonth()]} – ${end.getDate()} ${S.MONTHS[end.getMonth()]} ${end.getFullYear()}`;
+    }
+    return `${start.getDate()} ${S.MONTHS[start.getMonth()]} ${start.getFullYear()} – ${end.getDate()} ${S.MONTHS[end.getMonth()]} ${end.getFullYear()}`;
+  };
+  const calendarSwitch = () => `<div class="cal__switch" role="group" aria-label="Вид календаря">
+    <button type="button" data-cal-mode="month" class="${calMode === 'month' ? 'is-active' : ''}" aria-pressed="${calMode === 'month'}">Месяц</button>
+    <button type="button" data-cal-mode="week" class="${calMode === 'week' ? 'is-active' : ''}" aria-pressed="${calMode === 'week'}">Неделя</button>
+  </div>`;
+
   function eventsByDay() {
     const map = new Map();
     for (const e of S.selectEvents({ filters: state.filters, radiusKm: state.radiusKm, query: state.query, now: state.now, userPos: state.userPos, dateFrom: state.dateFrom, dateTo: state.dateTo, venueIds: state.venueIds, priceMin: state.priceMin, priceMax: state.priceMax })) {
@@ -600,9 +626,52 @@
     return map;
   }
 
+  function renderCalendarWeek(byDay) {
+    const start = weekStart(calCursor);
+    const todayKey = dayKey(state.now);
+    const ids = new Set();
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const date = addDays(start, i);
+      const key = dayKey(date);
+      const list = byDay.get(key) || [];
+      for (const item of list) ids.add(item.id);
+      days.push({ date, key, list });
+    }
+    const body = days.map(({ date, key, list }) => `
+      <section class="cal-week__day${key === todayKey ? ' is-today' : ''}">
+        <button class="cal-week__date" type="button" data-day="${key}" ${list.length ? '' : 'disabled'}>
+          <b>${date.getDate()}</b>
+          <span>${esc(S.WEEKDAYS_FULL[date.getDay()])}</span>
+          <em>${list.length || ''}</em>
+        </button>
+        <div class="cal-week__events">
+          ${list.length ? list.map((e) => `
+            <button class="cal-week__event" type="button" data-event="${esc(e.id)}">
+              <b>${esc(S.eventTime(e))}</b>
+              <span>${esc(e.title)}</span>
+              <i>${esc(S.venueName(e))}</i>
+            </button>`).join('') : '<p class="cal-week__empty">нет событий</p>'}
+        </div>
+      </section>`).join('');
+
+    el.calendar.innerHTML = `
+      ${calendarSwitch()}
+      <header class="cal__head">
+        <button class="cal__nav" type="button" data-cal="-1" aria-label="Предыдущая неделя">‹</button>
+        <div class="cal__title">
+          <b>${esc(weekLabel(start))}</b>
+          <span>${ids.size ? ids.size + ' ' + S.plural(ids.size, 'событие', 'события', 'событий') : 'событий нет'}</span>
+        </div>
+        <button class="cal__nav" type="button" data-cal="1" aria-label="Следующая неделя">›</button>
+      </header>
+      <div class="cal-week">${body}</div>`;
+  }
+
   function renderCalendar() {
     if (!el.calendar) return;
     const byDay = eventsByDay();
+    if (calMode === 'week') { renderCalendarWeek(byDay); return; }
     const year = calCursor.getFullYear();
     const month = calCursor.getMonth();
     const first = new Date(year, month, 1);
@@ -629,6 +698,7 @@
     while (cells.length % 7 !== 0) cells.push('<span class="cal__day cal__day--empty"></span>');
 
     el.calendar.innerHTML = `
+      ${calendarSwitch()}
       <header class="cal__head">
         <button class="cal__nav" type="button" data-cal="-1" aria-label="Предыдущий месяц">‹</button>
         <div class="cal__title">
@@ -2400,9 +2470,22 @@
   }));
 
   el.calendar?.addEventListener('click', (ev) => {
+    const modeBtn = ev.target.closest('[data-cal-mode]');
+    if (modeBtn) {
+      calMode = modeBtn.dataset.calMode === 'week' ? 'week' : 'month';
+      if (calMode === 'week') calCursor = weekStart(state.now);
+      else calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth(), 1);
+      try { localStorage.setItem('afisha-cal-mode', calMode); } catch (_) { /* noop */ }
+      renderCalendar();
+      return;
+    }
     const nav = ev.target.closest('[data-cal]');
     if (nav) {
-      calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + Number(nav.dataset.cal), 1);
+      if (calMode === 'week') {
+        calCursor = addDays(weekStart(calCursor), 7 * Number(nav.dataset.cal));
+      } else {
+        calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + Number(nav.dataset.cal), 1);
+      }
       renderCalendar();
       return;
     }

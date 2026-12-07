@@ -23,6 +23,12 @@
       "name": "КОДНТ · Национальная культура Зауралья",
       "url": "https://vk.com/national_culture45",
       "venue_id": "ven-kodnt"
+    },
+    {
+      "id": "hyper_city",
+      "name": "Гипер Сити",
+      "url": "https://vk.com/hyper_city",
+      "venue_id": "ven-hypercity"
     }
   ]
 }

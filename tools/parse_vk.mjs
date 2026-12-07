@@ -22,6 +22,7 @@ const MONTHS = {
 
 const COMMUNITIES = [
   { url: 'https://vk.com/publicgdntd', venue: 'ven-gdnt', label: 'ГДНТ / КДЦ' },
+  { url: 'https://vk.com/hyper_city', venue: 'ven-hypercity', label: 'Гипер Сити' },
   { url: 'https://vk.com/dk.gorky', venue: 'ven-gdk-gorkogo', label: 'ДК им. Горького' },
   { url: 'https://vk.com/sovremennikkurgan', venue: 'ven-sovremennik', label: 'Современник' },
   { url: 'https://vk.com/svobodakurgan', venue: 'ven-svoboda', label: 'Свобода' },

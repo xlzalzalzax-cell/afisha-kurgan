@@ -219,6 +219,7 @@ class Auth:
 DEFAULT_SOURCES = [
     {"id": "src-filarmonia", "name": "Курганская областная филармония", "url": "https://filarmonia.ktko45.ru/klassika/", "kind": "Афиша", "note": "Основная афиша филармонии, парсится автоматически", "active": True},
     {"id": "src-drama", "name": "Курганский театр драмы", "url": "https://drama.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша театра драмы, парсится автоматически", "active": True},
+    {"id": "src-hyper-city", "name": "Гипер Сити — ВКонтакте", "url": "https://vk.ru/hyper_city", "kind": "ВКонтакте", "note": "Мероприятия и кинопремьеры ТРЦ «Гипер Сити»", "active": True},
     {"id": "src-gulliver", "name": "Театр кукол «Гулливер»", "url": "https://gulliver.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша подгружается скриптом — парсер пока выключен", "active": False},
     {"id": "src-kodnt-vk", "name": "КОДНТ · ВКонтакте", "url": "https://vk.com/kodnt45", "kind": "ВКонтакте", "note": "События Дома народного творчества", "active": True},
     {"id": "src-national-vk", "name": "КОДНТ · Национальная культура Зауралья", "url": "https://vk.com/national_culture45", "kind": "ВКонтакте", "note": "Национальные праздники и концерты", "active": True},

@@ -441,6 +441,18 @@
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
 
+  function sizeGridCards() {
+    if (!el.list) return;
+    if (state.listMode !== 'grid') {
+      el.list.style.removeProperty('--pcard-h');
+      return;
+    }
+    const content = el.list.clientWidth - 32;
+    if (content <= 0) return;
+    const column = (content - 16) / 3;
+    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 100)}px`);
+  }
+
   function renderList() {
     const events = currentEvents();
     el.list.classList.toggle('is-grid', state.listMode === 'grid');
@@ -451,28 +463,8 @@
     const card = (e, opts) => (state.listMode === 'grid' ? productCardHTML(e) : cardHTML(e, opts));
 
     if (state.listMode === 'grid') {
-      const head = (title, sub, count) => `<div class="day-head"><h2>${esc(title)}</h2><span>${esc(sub)}</span><em>${count}</em></div>`;
-      const parts = [];
-      if (state.sort === 'venue') {
-        const seen = new Set();
-        for (const e of events) {
-          if (seen.has(e.venue_id)) continue;
-          seen.add(e.venue_id);
-          const v = S.eventVenue(e);
-          const items = events.filter((x) => x.venue_id === e.venue_id);
-          parts.push(head(v ? v.name : 'Площадка', v ? v.address : '', items.length));
-          parts.push(...items.map((x) => productCardHTML(x)));
-        }
-      } else if (state.sort === 'price' || state.sort === 'popularity' || state.sort === 'title') {
-        const meta = state.sort === 'price' ? ['По цене', 'сначала дешёвые']
-          : state.sort === 'popularity' ? ['Популярное', 'сначала то, куда чаще идут']
-            : ['По названию', 'по алфавиту'];
-        parts.push(head(meta[0], meta[1], events.length));
-        parts.push(...events.map((x) => productCardHTML(x)));
-      } else {
-        parts.push(...events.map((x) => productCardHTML(x)));
-      }
-      el.list.innerHTML = parts.join('');
+      el.list.innerHTML = events.map((e) => productCardHTML(e)).join('');
+      sizeGridCards();
       return;
     }
 
@@ -1925,6 +1917,7 @@
   }
 
   window.addEventListener('hashchange', applyRoute);
+  window.addEventListener('resize', sizeGridCards);
   document.querySelector('.tabbar')?.addEventListener('click', closeFilterPanel);
   document.querySelector('#pane-map')?.addEventListener('click', (ev) => {
     if (!ev.target.closest('.leaflet-marker-icon')) closeFilterPanel();

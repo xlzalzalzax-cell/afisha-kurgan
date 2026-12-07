@@ -2689,9 +2689,11 @@ html.theme-dark .weather-band .wb-glow,
 .list-scroll.is-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  grid-auto-rows: var(--pcard-h, 250px);
 }
 .pcard {
-  min-height: 228px;
+  min-height: 0;
+  height: var(--pcard-h, 250px);
   border-radius: 14px;
 }
 .pcard__poster { aspect-ratio: 4 / 5; }

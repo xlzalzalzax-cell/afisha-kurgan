@@ -1,4 +1,4 @@
-﻿name: Deploy backend to VPS
+name: Deploy backend to VPS
 
 # Перезапуск серверного кода только при изменении python-файлов.
 # Использует те же секреты, что и deploy.yml.
@@ -34,6 +34,7 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null
+          ssh-keygen -lf ~/.ssh/deploy_key
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
       - name: Загрузить admin_server.py и build_data.py
@@ -68,3 +69,8 @@ jobs:
             systemctl is-active afisha-analytics
             curl -fsS http://127.0.0.1:8790/api/health
           '
+
+      - name: Подсказка при ошибке ключа
+        if: failure()
+        run: |
+          echo "::error::Проверьте секрет VPS_SSH_KEY — нужен приватный ключ ed25519 из tools/bin/keys/afisha_ci, целиком, от BEGIN до END."

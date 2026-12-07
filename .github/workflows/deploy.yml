@@ -1,4 +1,4 @@
-﻿name: Deploy site to VPS
+name: Deploy site to VPS
 
 # Публикация сайта при пуше в main.
 # Секреты репозитория (Settings → Secrets and variables → Actions):
@@ -48,6 +48,7 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null
+          ssh-keygen -lf ~/.ssh/deploy_key
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
       - name: Залить сайт на VPS
@@ -71,6 +72,11 @@ jobs:
 
           echo "Проверяю https://$SITE_DOMAIN/health.txt"
           curl -fsS --retry 5 --retry-delay 3 "https://$SITE_DOMAIN/health.txt"
+
+      - name: Подсказка при ошибке ключа
+        if: failure()
+        run: |
+          echo "::error::Проверьте секрет VPS_SSH_KEY — нужен приватный ключ ed25519 из tools/bin/keys/afisha_ci, целиком, от BEGIN до END."
 
       - name: Итог
         run: echo "Опубликовано https://${{ secrets.SITE_DOMAIN }}/"

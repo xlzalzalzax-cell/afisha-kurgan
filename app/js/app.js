@@ -402,7 +402,8 @@
       </span>
       <span class="pcard__body">
         <span class="pcard__title">${esc(e.title)}</span>
-        <span class="pcard__meta">${esc(when)} · ${esc(S.eventTime(e))} · ${esc(S.venueName(e))}</span>
+        <span class="pcard__meta">${esc(when)} · ${esc(S.eventTime(e))}</span>
+        <span class="pcard__meta pcard__meta--venue">${esc(S.venueName(e))}</span>
         ${price ? `<span class="pcard__price${priceClass}">${esc(price)}</span>` : ''}
       </span>
     </div>`;
@@ -448,8 +449,8 @@
     }
     const content = el.list.clientWidth - 32;
     if (content <= 0) return;
-    const column = (content - 10) / 2;
-    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 106)}px`);
+    const column = (content - 16) / 3;
+    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 118)}px`);
   }
 
   function renderList() {

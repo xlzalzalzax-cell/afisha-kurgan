@@ -1445,6 +1445,8 @@ class Api:
 
         name = (body.get("name") or "").strip()
         url = (body.get("url") or "").strip()
+        if url and not re.match(r"https?://", url, re.I):
+            url = "https://" + url
         kind = (body.get("kind") or "Другое").strip()[:40] or "Другое"
         note = (body.get("note") or "").strip()[:300]
         active = bool(body.get("active", True))
@@ -1455,6 +1457,13 @@ class Api:
             return 400, {"error": "название — максимум 120 символов"}
         if not re.fullmatch(r"https?://[^\s]+", url) or len(url) > 500:
             return 400, {"error": "ссылка должна начинаться с http:// или https://"}
+
+        normalized = url.rstrip("/").lower()
+        duplicate = next((s for s in items
+                          if str(s.get("url", "")).rstrip("/").lower() == normalized
+                          and s.get("id") != str(body.get("id") or "")), None)
+        if duplicate:
+            return 409, {"error": "такая ссылка уже есть: " + duplicate.get("name", "")}
 
         stamp = now_iso()
         if action == "update":

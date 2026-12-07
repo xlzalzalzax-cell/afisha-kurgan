@@ -2,9 +2,9 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T02:20:02+05:00",
+  "generated_at": "2026-12-08T02:27:45+05:00",
   "events_total": 123,
-  "venues_total": 23,
+  "venues_total": 25,
   "ticket_links": 122
  },
  "venues": [
@@ -350,6 +350,28 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 9:00–18:00"
   },
   {
+   "id": "ven-hypercity",
+   "name": "ТРЦ «Гипер Сити»",
+   "short_name": "Гипер Сити",
+   "map_label": "Гипер Сити",
+   "kind": "entertainment",
+   "kind_label": "Развлечения",
+   "address": "ул. Коли Мяготина, 8",
+   "lat": 55.42668,
+   "lng": 65.28145,
+   "halls": [
+    "Центральный атриум"
+   ],
+   "phone": null,
+   "site_url": "https://vk.ru/hyper_city",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42668,65.28145&rtt=auto",
+   "description": "Торгово-развлекательный центр и площадка городских мероприятий: фестивали, танцевальные баттлы, «ТехноФест» и другие события в центральном атриуме.",
+   "photo_url": null,
+   "accent": "#e67e22",
+   "status": "published",
+   "hours": "ежедневно 10:00–22:00"
+  },
+  {
    "id": "ven-karaoke-eli-peli",
    "name": "Караоке-бар «Ели-Пели»",
    "short_name": "«Ели-Пели»",
@@ -528,6 +550,28 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
+  },
+  {
+   "id": "ven-ultra-cinema",
+   "name": "Кинотеатр Ultra Cinema",
+   "short_name": "Ultra Cinema",
+   "map_label": "Ultra Cinema",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
+   "lat": 55.42674,
+   "lng": 65.28155,
+   "halls": [
+    "8 залов"
+   ],
+   "phone": "+7 (3522) 22-89-87",
+   "site_url": "http://kurgan.ultra-cinema.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
+   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
+   "photo_url": null,
+   "accent": "#1f6fb2",
+   "status": "published",
+   "hours": "ежедневно 10:00–00:00"
   }
  ],
  "events": [

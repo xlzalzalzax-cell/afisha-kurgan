@@ -34,6 +34,29 @@ def fetch_page() -> str:
         return response.read().decode("utf-8", "replace")
 
 
+def movie_description(url: str) -> str:
+    """Описание фильма с его страницы (JSON-LD Movie)."""
+    if not url:
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (afisha-kurgan)"})
+        with urllib.request.urlopen(req, timeout=20) as response:
+            page = response.read().decode("utf-8", "replace")
+        tree = LH.fromstring(page)
+        for raw in tree.xpath("//script[@type='application/ld+json']/text()"):
+            try:
+                data = json.loads(raw)
+            except Exception:
+                continue
+            nodes = data.get("@graph") if isinstance(data, dict) else None
+            for node in ([data] if isinstance(data, dict) else []) + (nodes or []):
+                if node.get("@type") == "Movie" and node.get("description"):
+                    return " ".join(str(node["description"]).split())[:4000]
+    except Exception:
+        return ""
+    return ""
+
+
 def collect(page: str, today) -> list[dict]:
     tree = LH.fromstring(page)
     screenings = []
@@ -78,10 +101,14 @@ def collect(page: str, today) -> list[dict]:
         digest = hashlib.sha1(f"ultra|{name}|{today}".encode("utf-8")).hexdigest()[:8]
         times = " · ".join(sorted({s.strftime("%H:%M") for s in sessions}))
         duration = (film.get("duration") or "").replace("PT", "").replace("H", " ч ").replace("M", " мин").strip()
-        description = f"Фильм в прокате кинотеатра Ultra Cinema. Жанр: {', '.join(film['genres'])}."
+        film["description"] = movie_description(film.get("url"))
+        synopsis = film.get("description") or ""
+        if not synopsis:
+            synopsis = f"Фильм в прокате кинотеатра Ultra Cinema. Жанр: {', '.join(film['genres'])}."
+        description = synopsis
         if duration:
-            description += f" Продолжительность: {duration}."
-        description += f" Сеансы сегодня: {times}."
+            description += f"\n\nПродолжительность: {duration}."
+        description += f"\n\nСеансы сегодня: {times}."
         events.append({
             "id": f"ev-cinema-ultra-{digest}",
             "title": name,

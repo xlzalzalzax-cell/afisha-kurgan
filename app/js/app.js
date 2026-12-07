@@ -1927,6 +1927,14 @@
 
   window.addEventListener('hashchange', applyRoute);
   window.addEventListener('resize', sizeGridCards);
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-desc-toggle]');
+    if (!btn) return;
+    const box = btn.closest('.desc-box');
+    if (!box) return;
+    const open = box.classList.toggle('is-open');
+    btn.textContent = open ? 'Свернуть описание' : 'Развернуть описание';
+  });
   document.querySelector('.tabbar')?.addEventListener('click', closeFilterPanel);
   document.querySelector('#pane-map')?.addEventListener('click', (ev) => {
     if (!ev.target.closest('.leaflet-marker-icon')) closeFilterPanel();
@@ -1992,6 +2000,29 @@
     </div>`;
   }
 
+  function descBoxHTML(e) {
+    const long = (e.description || '').length > 700;
+    return `<div class="desc-box${long ? ' desc-box--collapsible' : ''}">
+      <div class="desc-box__label">Описание</div>
+      <p class="desc">${esc(e.description)}</p>
+      ${long ? '<button class="desc-toggle" type="button" data-desc-toggle>Развернуть описание</button>' : ''}
+    </div>`;
+  }
+
+  function eventFootnoteHTML(e, venue) {
+    const rows = [];
+    const organizer = e.organizer || (venue && venue.name);
+    if (organizer) rows.push(['Организатор', organizer]);
+    if (e.organizer_inn) rows.push(['ИНН / ОГРН', e.organizer_inn]);
+    if (e.organizer_address) rows.push(['Юридический адрес', e.organizer_address]);
+    const names = (e.performers || []).map((p) => p && p.name).filter(Boolean);
+    if (names.length) rows.push(['Исполнитель', names.join(', ')]);
+    if (!rows.length) return '';
+    return `<div class="event-legal">
+      ${rows.map(([label, value]) => `<div class="event-legal__row"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}
+    </div>`;
+  }
+
   function openEventSheet(e) {
     const v = S.eventVenue(e);
     const img = e.image_url
@@ -2026,7 +2057,7 @@
         <div class="section-label">Информация</div>
         ${metaGrid(e)}
         ${performersHTML(e)}
-        ${e.description ? `<div class="desc-box"><div class="desc-box__label">Описание</div><p class="desc">${esc(e.description)}</p></div>` : ''}
+        ${e.description ? descBoxHTML(e) : ''}
         <div class="section-label">Дополнительно</div>
         <div class="rows">
           <button class="row row--link" type="button" data-venue="${esc(e.venue_id)}">
@@ -2043,6 +2074,7 @@
           Данные собраны с сайта площадки${e.ticket_partner ? ` · продажи ведёт <b>${esc(e.ticket_partner)}</b>` : ''}.
           Актуальные цены, схема зала и наличие мест — на стороне партнёра. Приложение не продаёт билеты и не берёт комиссию.
         </p>
+        ${eventFootnoteHTML(e, v)}
       </div>`;
 
     const footer = `<div class="cta-row">

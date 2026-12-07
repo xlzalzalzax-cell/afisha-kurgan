@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Кабинет площадки · Афиша Курган</title>
+  <link rel="stylesheet" href="org.css">
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <b>Кабинет площадки</b>
+      <span id="venue-name">Афиша · Курган</span>
+    </div>
+    <div class="bar__right">
+      <button class="btn btn--ghost bell" id="btn-notifications" type="button" hidden>
+        Уведомления <span class="bell__count" id="notif-count" hidden>0</span>
+      </button>
+      <button class="btn btn--ghost" id="btn-logout" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="auth-card">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Вход</button>
+        <button class="tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Регистрация площадки</button>
+      </div>
+
+      <div id="login-pane">
+        <h1>Вход для площадки</h1>
+        <p class="hint">Логин и пароль выдаются после проверки заявки администратором афиши.</p>
+        <form id="login-form">
+          <label>Логин<input name="login" autocomplete="username" required></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn btn--primary" type="submit">Войти</button>
+        </form>
+        <p class="error" id="login-error" hidden></p>
+      </div>
+
+      <div id="register-pane" hidden>
+        <h1>Регистрация площадки</h1>
+        <p class="hint">Выберите свою площадку и заполните данные. Администратор проверит заявку и откроет доступ.</p>
+        <form id="register-form">
+          <label>Площадка<select name="venue_id" id="venue-select" required></select></label>
+          <label>Организация<input name="org_name" required maxlength="120" placeholder="Название учреждения"></label>
+          <label>Контакт<input name="contact" required maxlength="120" placeholder="Телефон или почта"></label>
+          <label>Логин<input name="login" required minlength="3" pattern="[a-z0-9._-]+" placeholder="латиница, без пробелов"></label>
+          <label>Пароль<input name="password" type="password" required minlength="8" placeholder="минимум 8 символов"></label>
+          <button class="btn btn--primary" type="submit">Отправить заявку</button>
+        </form>
+        <p class="ok" id="register-ok" hidden></p>
+        <p class="error" id="register-error" hidden></p>
+      </div>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="card" id="pending-card" hidden>
+        <h2>Заявка на проверке</h2>
+        <p class="hint">Администратор ещё не подтвердил доступ.</p>
+      </section>
+
+      <div class="venue-switch" id="venue-switch-box">
+        <button class="venue-switch__current" type="button" id="venue-switch" aria-expanded="false">
+          <span id="venue-switch-name">Площадка</span>
+          <span class="venue-switch__chevron">▾</span>
+        </button>
+        <div class="venue-switch__menu" id="venue-menu" hidden>
+          <div id="venue-menu-list"></div>
+          <button class="venue-switch__add" type="button" id="btn-add-venue">+ Добавить площадку</button>
+        </div>
+      </div>
+
+      <div class="dash" id="org-dashboard" hidden>
+        <div class="dash__card"><b id="dash-pending">0</b><span>на модерации</span></div>
+        <div class="dash__card"><b id="dash-published">0</b><span>в афише</span></div>
+        <div class="dash__card dash__card--wide"><b id="dash-next">—</b><span>ближайшее событие</span></div>
+      </div>
+
+      <nav class="nav-list" id="work-nav" aria-label="Разделы кабинета">
+        <button class="nav-list__item" type="button" data-section="stats">Статистика</button>
+        <button class="nav-list__item is-active" type="button" data-section="all">События<span class="nav-list__badge" id="all-badge" hidden>0</span></button>
+        <button class="nav-list__item" type="button" data-section="info">Информация о площадке</button>
+        <button class="nav-list__item" type="button" data-section="drafts">Мои заявки<span class="nav-list__badge nav-list__badge--soft" id="drafts-badge" hidden>0</span></button>
+        <button class="nav-list__item" type="button" data-section="published">Опубликованные</button>
+      </nav>
+
+      <div id="section-all">
+        <section class="card">
+          <h2>Требуют внимания</h2>
+          <p class="hint">Отклонённые события с причиной. После правки их можно снова отправить на модерацию. Заявки на модерации — в «Моих заявках», события в афише — в «Опубликованных».</p>
+          <ul id="list-all" class="list"></ul>
+          <p class="empty" id="all-empty" hidden>Событий пока нет.</p>
+        </section>
+      </div>
+
+      <div id="section-info" hidden>
+        <section class="card">
+          <h2>Информация о площадке</h2>
+          <p class="hint">Эти данные видит зритель в карточке площадки.</p>
+          <form id="venue-form" class="grid">
+            <label class="wide">Название<input name="name" required maxlength="160"></label>
+            <label>Короткое имя<input name="short_name" maxlength="60"></label>
+            <label>Адрес<input name="address" required maxlength="160"></label>
+            <label>Телефон<input name="phone" maxlength="60"></label>
+            <label>Сайт<input name="site_url" maxlength="200" placeholder="https://"></label>
+            <label class="wide">Часы работы (для событий)<input name="hours" placeholder="ежедневно 10:00–18:00"></label>
+            <label class="wide">Администрация<input name="office_hours" placeholder="пн–пт 9:00–18:00"></label>
+            <label class="wide">Описание<textarea name="description" rows="4"></textarea></label>
+            <div class="wide actions">
+              <button class="btn btn--primary" type="submit">Сохранить</button>
+              <span class="ok" id="venue-ok" hidden>Сохранено</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Смена пароля</h2>
+          <p class="hint">Пароль не короче 8 символов. Вход на этом устройстве останется открытым.</p>
+          <form id="password-form" class="grid">
+            <label class="wide">Текущий пароль<input name="current" type="password" required autocomplete="current-password"></label>
+            <label>Новый пароль<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+            <label>Повторите<input name="repeat" type="password" required minlength="8" autocomplete="new-password"></label>
+            <div class="wide actions">
+              <button class="btn btn--primary" type="submit">Сменить пароль</button>
+              <span class="ok" id="password-ok" hidden>Пароль изменён</span>
+            </div>
+          </form>
+          <p class="error" id="password-error" hidden></p>
+        </section>
+      </div>
+
+      <div id="section-submit" hidden>
+        <section class="card">
+          <h2 id="submit-title">Подать событие</h2>
+          <p class="hint" id="submit-hint">Заявка уходит на модерацию. После проверки событие появится в афише и на карте.</p>
+          <form id="event-form" class="grid">
+            <p class="hint wide">Поля со <span class="req">*</span> обязательны для заполнения.</p>
+
+            <label class="wide">Название <span class="req">*</span>
+              <input name="title" required maxlength="200" id="title-input">
+              <span class="counter" id="title-counter">0 / 200</span>
+            </label>
+
+            <div class="wide date-row">
+              <label>Дата <span class="req">*</span><input name="date" type="date" required></label>
+              <span class="date-row__sep" id="date-sep" hidden>по</span>
+              <label id="date-end-field" hidden>Дата окончания <span class="req">*</span>
+                <input name="date_end" type="date">
+              </label>
+            </div>
+            <label class="check check--below wide"><input name="is_exhibition" type="checkbox" id="expo-check"> Выставка — дата окончания</label>
+
+            <div class="wide">
+              <p class="field-label">Время <span class="req" id="time-req">*</span></p>
+              <div class="time-row">
+                <input name="time" type="time" id="time-input">
+              </div>
+              <label class="check check--below"><input name="workhours" type="checkbox" id="workhours-check"> В рабочее время (без точного времени)</label>
+            </div>
+
+            <label>Зал
+              <input name="hall" placeholder="Большой зал" maxlength="60" id="hall-input">
+              <span class="counter" id="hall-counter">0 / 60</span>
+            </label>
+            <label>Возраст
+              <select name="age_limit">
+                <option value="">Без ограничений</option>
+                <option value="0+">0+</option>
+                <option value="6+">6+</option>
+                <option value="12+">12+</option>
+                <option value="16+">16+</option>
+                <option value="18+">18+</option>
+              </select>
+            </label>
+
+            <label class="wide">Цена билета, ₽ <span class="req" id="price-req">*</span>
+              <input name="price" type="number" min="0" step="50" placeholder="например, 300">
+            </label>
+            <label class="check check--below wide"><input name="is_free" type="checkbox" id="free-check"> Бесплатно</label>
+            <label class="check check--below wide"><input name="is_pushkin" type="checkbox" id="pushkin-check"> Пушкинская карта</label>
+
+            <label class="wide">Тип мероприятия <span class="req">*</span>
+              <select name="event_type" id="event-type" required>
+                <option value="">— выберите тип —</option>
+              </select>
+            </label>
+
+            <div class="wide">
+              <p class="field-label">Жанры — можно несколько <span class="hint" id="genre-hint"></span></p>
+              <div class="genre-chips" id="genre-chips"></div>
+            </div>
+
+            <label class="wide">Ссылка на билеты<input name="ticket_url" type="text" placeholder="https://"></label>
+            <input name="image_url" type="hidden">
+
+            <div class="wide">
+              <p class="field-label">Постер <span class="hint">· квадрат 1080×1080 или 4:5 1080×1350</span></p>
+              <div class="poster-box">
+                <label class="poster-drop" id="poster-drop">
+                  <span class="poster-drop__icon" aria-hidden="true">＋</span>
+                  <span class="poster-drop__title">Загрузка</span>
+                  <span class="poster-drop__hint">JPG, PNG или WEBP — подгоним под выбранный формат</span>
+                  <input type="file" id="poster-file" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <div class="poster-thumb" id="poster-thumb" hidden>
+                  <img id="poster-preview" alt="Постер">
+                  <div class="poster-thumb__actions">
+                    <button class="btn btn--ghost btn--mini" type="button" id="poster-change">Заменить</button>
+                    <button class="btn btn--ghost btn--mini btn--danger" type="button" id="poster-remove">Удалить</button>
+                  </div>
+                </div>
+              </div>
+              <span class="hint" id="upload-status">Кадрирование: выберите нужную область на фото</span>
+            </div>
+            <label class="wide">Описание
+              <textarea name="description" rows="5" maxlength="2000" id="desc-input"></textarea>
+              <span class="counter" id="desc-counter">0 / 2000</span>
+            </label>
+
+            <p class="complete" id="completeness"></p>
+            <div class="wide actions">
+              <button class="btn btn--primary" type="submit" id="btn-submit-event">Отправить на модерацию</button>
+              <button class="btn btn--ghost" type="button" id="btn-cancel-edit" hidden>Отменить правку</button>
+              <span class="ok" id="form-ok" hidden>Заявка отправлена</span>
+            </div>
+            <div class="wide actions" id="delete-row" hidden>
+              <button class="btn btn--danger" type="button" id="btn-delete-event">Удалить событие</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div id="section-stats" hidden>
+        <section class="card">
+          <h2>Статистика событий</h2>
+          <p class="hint">Просмотры карточек и переходы «Купить билет» в афише.</p>
+          <div class="metrics">
+            <div class="metrics__item"><b id="metric-views">0</b><span>просмотров</span></div>
+            <div class="metrics__item"><b id="metric-clicks">0</b><span>переходов к билетам</span></div>
+          </div>
+          <ul id="metrics-list" class="list"></ul>
+          <p class="empty" id="metrics-empty" hidden>Пока нет данных — статистика появится после первых просмотров.</p>
+        </section>
+      </div>
+
+      <div id="section-drafts" hidden>
+        <section class="card">
+          <h2>Мои заявки</h2>
+          <ul id="submissions" class="list"></ul>
+          <p class="empty" id="subs-empty" hidden>Заявок пока нет.</p>
+        </section>
+      </div>
+
+      <div id="section-published" hidden>
+        <section class="card">
+          <h2>Опубликовано в афише</h2>
+          <ul id="published" class="list"></ul>
+          <p class="empty" id="pub-empty" hidden>Пока ничего не опубликовано.</p>
+        </section>
+      </div>
+    </div>
+
+    <button class="fab" type="button" id="btn-new-event">＋ Подать событие</button>
+  </main>
+
+  <div class="dialog" id="notifications-dialog" hidden>
+    <div class="dialog__box">
+      <h3>Уведомления</h3>
+      <div class="dialog__actions-top">
+        <button class="btn btn--ghost btn--mini" type="button" id="btn-notif-read">Прочитать все</button>
+      </div>
+      <ul class="list" id="notifications-list"></ul>
+      <p class="empty" id="notifications-empty" hidden>Пока ничего нового.</p>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="btn-notif-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog" id="crop-dialog" hidden>
+    <div class="dialog__box dialog__box--wide">
+      <h3>Кадрирование постера</h3>
+      <p class="hint">Двигайте фото мышкой или пальцем, масштаб — щипком двумя пальцами или ползунком. Выберите формат — квадрат или вертикальный, и нужную область. Формат подставляется сам по исходнику.</p>
+      <div class="crop-formats" id="crop-formats">
+        <button class="crop-format" type="button" data-format="square">Квадрат 1:1<span>1080×1080</span></button>
+        <button class="crop-format" type="button" data-format="portrait">Вертикальный 4:5<span>1080×1350</span></button>
+      </div>
+      <div class="crop-frame" id="crop-frame">
+        <img id="crop-image" alt="Кадрирование" draggable="false">
+      </div>
+      <div class="crop-controls">
+        <span class="hint">Масштаб</span>
+        <input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1">
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="crop-save">Готово</button>
+        <button class="btn btn--ghost" type="button" id="crop-cancel">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog" id="remove-venue-dialog" hidden>
+    <div class="dialog__box">
+      <h3>Убрать площадку?</h3>
+      <p class="hint" id="remove-venue-text">Площадка исчезнет из кабинета. События и заявки останутся в афише.</p>
+      <div class="actions">
+        <button class="btn btn--danger" type="button" id="btn-remove-venue-confirm">Убрать</button>
+        <button class="btn btn--ghost" type="button" id="btn-remove-venue-cancel">Отмена</button>
+      </div>
+      <p class="error" id="remove-venue-error" hidden></p>
+    </div>
+  </div>
+
+  <div class="dialog" id="add-venue-dialog" hidden>
+    <div class="dialog__box">
+      <h3>Добавить площадку</h3>
+      <p class="hint">Выберите площадку из списка — заявку подтвердит администратор афиши.</p>
+      <label>Площадка<select id="add-venue-select"></select></label>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="btn-add-venue-submit">Отправить заявку</button>
+        <button class="btn btn--ghost" type="button" id="btn-add-venue-cancel">Отмена</button>
+      </div>
+      <p class="ok" id="add-venue-ok" hidden></p>
+      <p class="error" id="add-venue-error" hidden></p>
+    </div>
+  </div>
+
+  <script src="org.js"></script>
+</body>
+</html>

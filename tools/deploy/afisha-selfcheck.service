@@ -1,0 +1,6 @@
+[Unit]
+Description=Afisha Kurgan self-check (nginx + analytics)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/afisha/selfcheck.sh

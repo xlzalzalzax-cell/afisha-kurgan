@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Афиша · Курган</title>
+  <meta name="description" content="События Кургана на карте: концерты, спектакли, выставки. Что идёт сегодня, на выходных и бесплатно.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Афиша Курган">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+  <meta name="afisha-build" content="__BUILD__">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="weather-sky" id="weather-sky" aria-hidden="true"></div>
+      <div class="brand">
+        <b>Афиша · Курган</b>
+        <div class="brand-meta">
+          <span id="brand-sub">события на карте города</span>
+          <span class="weather" id="weather-chip" hidden>
+            <span class="weather__icon" id="weather-icon"></span>
+            <b id="weather-temp"></b>
+            <span class="weather__desc" id="weather-desc"></span>
+          </span>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-theme" type="button" aria-label="Сменить тему">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+      </button>
+      <button class="icon-btn" id="btn-search" type="button" aria-label="Поиск событий" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btn-install" type="button" aria-label="Установить приложение" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="search-bar" id="search-bar">
+      <input id="search-input" type="search" placeholder="Спектакль, артист, зал…" autocomplete="off" aria-label="Поиск по афише">
+    </div>
+
+    <div class="offline-bar" id="offline-bar" role="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M2 8.8a16 16 0 0 1 20 0"></path><path d="M5.5 12.4a11 11 0 0 1 13 0"></path>
+        <path d="M9 16a6 6 0 0 1 6 0"></path><path d="M12 20h.01"></path>
+      </svg>
+      Нет сети — показываем сохранённую афишу
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <button class="tool-btn tool-btn--filters" id="btn-filters" type="button" aria-expanded="false" aria-controls="filter-panel" aria-label="Фильтры">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"></path></svg>
+        <span>Фильтры</span>
+        <span class="tool-count" id="filter-count" hidden>0</span>
+      </button>
+      <div class="toolbar__spacer"></div>
+      <div class="toolbar__views" id="toolbar-views">
+        <button class="tool-btn" type="button" data-list-mode="rows" aria-label="Списком">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <button class="tool-btn" type="button" data-list-mode="grid" aria-label="Карточками">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-panel" id="filter-panel" hidden>
+      <div class="filter-group">
+        <p class="filter-title">Когда</p>
+        <nav class="chips" id="filters" aria-label="Фильтры афиши"></nav>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-title">Сортировка</p>
+        <div class="sorts" id="sorts" aria-label="Сортировка афиши"></div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-title">Жанры</p>
+        <div class="tags" id="tags" aria-label="Метки событий"></div>
+      </div>
+
+      <div class="radius-row" id="radius" aria-label="Радиус поиска" hidden></div>
+
+      <div class="filter-group">
+        <p class="filter-title">Подборки</p>
+        <div class="collections" id="collections" aria-label="Подборки"></div>
+      </div>
+    </div>
+
+    <main class="view" id="main">
+      <section class="pane is-active" id="pane-map" aria-label="Карта площадок">
+        <div id="map"></div>
+        <div class="weather-band" id="weather-band" aria-hidden="true" hidden></div>
+        <button class="map-float" id="btn-geo" type="button" aria-label="Показать площадки рядом со мной">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle>
+          </svg>
+        </button>
+        <button class="map-float map-float--mode" id="btn-pins" type="button" aria-pressed="false"
+          aria-label="Переключить метки: площадки или события">События</button>
+      </section>
+
+      <section class="pane" id="pane-list" aria-label="Список событий">
+        <div class="list-scroll" id="event-list"></div>
+      </section>
+
+      <section class="pane" id="pane-calendar" aria-label="Календарь событий">
+        <div class="list-scroll">
+          <div class="cal" id="calendar"></div>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-profile" aria-label="Личный кабинет">
+        <div class="list-scroll" id="profile"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Разделы">
+      <button class="tab" id="tab-map" type="button" aria-selected="true" data-view="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 4 6 2 6-2v14l-6 2-6-2-6 2V6l6-2Z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path>
+        </svg>
+        Карта
+      </button>
+      <button class="tab" id="tab-list" type="button" aria-selected="false" data-view="list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path>
+          <path d="M3.5 6h.01"></path><path d="M3.5 12h.01"></path><path d="M3.5 18h.01"></path>
+        </svg>
+        Афиша
+      </button>
+      <button class="tab" id="tab-calendar" type="button" aria-selected="false" data-view="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="2.5"></rect>
+          <path d="M8 3v4M16 3v4M3 10h18"></path>
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+        </svg>
+        Календарь
+      </button>
+      <button class="tab" id="tab-profile" type="button" aria-selected="false" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.6"></circle>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+        </svg>
+        Мой
+      </button>
+    </nav>
+  </div>
+
+  <div class="backdrop" id="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" id="sheet">
+      <div class="sheet__grab" id="sheet-grab"><i></i></div>
+      <button class="sheet__close" id="sheet-close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <div class="sheet__scroll" id="sheet-content"></div>
+      <div class="sheet__footer" id="sheet-footer" hidden></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:20px;font-family:sans-serif">Для афиши с картой нужен JavaScript.</p>
+  </noscript>
+
+  <script src="data/data.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

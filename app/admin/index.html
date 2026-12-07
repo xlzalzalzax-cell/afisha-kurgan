@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка · Афиша Курган</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <b>Админка афиши</b>
+        <span id="sub">загрузка…</span>
+      </div>
+      <div class="topbar__actions">
+        <span class="user" id="user-badge" hidden></span>
+        <button class="btn btn--ghost" id="btn-refresh" type="button">Обновить</button>
+        <button class="btn btn--ghost" id="btn-stats" type="button">Статистика</button>
+        <button class="btn btn--ghost" id="btn-export" type="button">Выгрузить xlsx</button>
+        <button class="btn btn--ok" id="btn-deploy" type="button" title="Собрать данные и выложить на сервер">Выложить на сайт</button>
+        <button class="btn btn--ghost" id="btn-orgs" type="button">Организаторы</button>
+        <button class="btn btn--ghost" id="btn-venues" type="button">Площадки</button>
+        <button class="btn btn--primary" id="btn-new" type="button">+ Событие</button>
+        <button class="btn btn--ghost" id="btn-logout" type="button" hidden>Выйти</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="chips" id="filters" role="tablist"></div>
+      <input class="search" id="search" type="search" placeholder="Поиск по названию, площадке, залу…" autocomplete="off">
+      <div class="bulk" id="bulk" hidden>
+        <label class="bulk__all"><input type="checkbox" id="pick-all"> выбрать все</label>
+        <span id="bulk-count">0</span>
+        <button class="btn btn--ok btn--mini" type="button" data-bulk="published">Опубликовать</button>
+        <button class="btn btn--ghost btn--mini" type="button" data-bulk="rejected">Отклонить</button>
+        <button class="btn btn--ghost btn--mini" type="button" data-bulk="draft">Снять с публикации</button>
+      </div>
+    </div>
+
+    <main class="content">
+      <div class="list" id="list" aria-live="polite"></div>
+    </main>
+
+    <aside class="editor" id="editor" hidden>
+      <form id="form" autocomplete="off">
+        <datalist id="genre-list"></datalist>
+        <div class="editor__head">
+          <div>
+            <div class="editor__kicker" id="editor-kicker">Правка события</div>
+            <h2 id="editor-title">—</h2>
+          </div>
+          <button class="icon" type="button" id="btn-close" aria-label="Закрыть">✕</button>
+        </div>
+
+        <label>Название<input name="title" required maxlength="200"></label>
+
+        <div class="row2">
+          <label>Дата и время<input name="date_start" type="datetime-local" required></label>
+          <label>Тип мероприятия<select name="event_type" id="event-type-select"></select></label>
+        </div>
+
+        <div class="row2">
+          <label>Жанр<input name="genre" id="genre-input" list="genre-list" maxlength="60" placeholder="например, джаз"></label>
+          <label>Площадка<select name="venue_id" required id="venue-select"></select></label>
+          <label>Зал<input name="hall" placeholder="Большой зал"></label>
+        </div>
+
+        <div class="row3">
+          <label>Цена от<input name="price_min" type="number" min="0" step="50"></label>
+          <label>Цена до<input name="price_max" type="number" min="0" step="50"></label>
+          <label class="check"><input name="is_free" type="checkbox"> Бесплатно</label>
+        </div>
+
+        <div class="row2">
+          <label>Возраст<input name="age_limit" placeholder="6+"></label>
+          <label>Теги<input name="tags" placeholder="Пушкинская карта, Премьера"></label>
+        </div>
+
+        <fieldset class="genres">
+          <legend>Жанровые метки <span class="hint">— можно несколько</span></legend>
+          <div class="genres__box" id="genres-box"></div>
+        </fieldset>
+
+        <label>Ссылка на билеты<input name="ticket_url" type="url" placeholder="https://…"></label>
+        <label>Описание<textarea name="description" rows="4"></textarea></label>
+
+        <p class="hint" id="source-hint"></p>
+
+        <div class="editor__actions">
+          <button class="btn btn--primary" type="submit" id="btn-save">Сохранить</button>
+          <button class="btn btn--ok" type="button" id="btn-publish">Опубликовать</button>
+          <button class="btn btn--ghost" type="button" id="btn-message">Написать площадке</button>
+          <button class="btn btn--danger" type="button" id="btn-reject">Отклонить</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <div class="modal" id="stats-modal" hidden>
+    <div class="modal__box modal__box--wide">
+      <h2>Статистика афиши</h2>
+      <p class="hint" id="stats-summary">загрузка…</p>
+      <table class="stats-table" id="stats-table">
+        <thead><tr><th>Событие</th><th>Когда</th><th>Смотрели</th><th>Купить</th><th>CTR</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="btn-stats-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="orgs-modal" hidden>
+    <div class="modal__box modal__box--wide">
+      <h2>Организаторы площадок</h2>
+      <p class="hint">Заявки на регистрацию. После одобрения площадка сможет сама подавать события — они попадут в черновики.</p>
+      <div class="venue-requests" id="venue-requests"></div>
+      <div class="orgs-list" id="orgs-list"></div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="btn-orgs-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="venues-modal" hidden>
+    <div class="modal__box modal__box--wide">
+      <h2>Площадки</h2>
+      <p class="hint">Координаты проще всего скопировать из Яндекс.Карт: правая кнопка мыши по зданию → «Что здесь».</p>
+      <div class="venues-grid">
+        <div class="venues-list" id="venues-list"></div>
+        <form class="venue-form" id="venue-form" autocomplete="off">
+          <input type="hidden" name="id">
+          <label>Название<input name="name" required maxlength="160"></label>
+          <label>Короткое имя<input name="short_name" maxlength="60"></label>
+          <label>Адрес<input name="address" required maxlength="160"></label>
+          <div class="row2">
+            <label>Широта<input name="lat" required inputmode="decimal" placeholder="55.4408"></label>
+            <label>Долгота<input name="lng" required inputmode="decimal" placeholder="65.3411"></label>
+          </div>
+          <label>Телефон<input name="phone" maxlength="60"></label>
+          <label>Сайт<input name="site_url" maxlength="200" placeholder="https://"></label>
+          <label>Часы работы для событий<input name="hours" placeholder="ежедневно 10:00–18:00"></label>
+          <label>Администрация<input name="office_hours" placeholder="пн–пт 9:00–18:00"></label>
+          <div class="modal__actions">
+            <button class="btn btn--primary" type="submit">Сохранить</button>
+            <button class="btn btn--ghost" type="button" id="btn-venue-new">Новая площадка</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="btn-venues-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <form class="modal__box" id="login-form">
+      <h2>Вход в админку</h2>
+      <p>Доступ выдаёт владелец. Добавить администратора:
+        <code>python tools/admin_server.py --add-user логин</code></p>
+      <label>Логин<input name="login" required autocomplete="username" minlength="3"></label>
+      <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="modal__error" id="login-error" hidden></p>
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="submit">Войти</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

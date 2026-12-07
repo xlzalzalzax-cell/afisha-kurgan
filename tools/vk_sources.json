@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "id": "kodnt45",
+      "name": "КОДНТ",
+      "url": "https://vk.com/kodnt45",
+      "venue_id": "ven-kodnt"
+    },
+    {
+      "id": "komo45",
+      "name": "Курганское областное музейное объединение",
+      "url": "https://vk.com/komo45",
+      "venue_id": "ven-kraved"
+    },
+    {
+      "id": "kokm45",
+      "name": "Краеведческий музей",
+      "url": "https://vk.com/kokm45",
+      "venue_id": "ven-kraved"
+    },
+    {
+      "id": "national_culture45",
+      "name": "КОДНТ · Национальная культура Зауралья",
+      "url": "https://vk.com/national_culture45",
+      "venue_id": "ven-kodnt"
+    }
+  ]
+}

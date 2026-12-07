@@ -1,0 +1,14 @@
+# Данные парсера и локальные артефакты
+tools/raw/
+tools/out/
+
+# Служебное
+.tmp/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Локальные инструменты
+tools/bin/

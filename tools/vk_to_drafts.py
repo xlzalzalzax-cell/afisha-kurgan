@@ -304,7 +304,7 @@ def build_event(post: dict, source: dict, today: date) -> dict | None:
         "is_free": free and price is None,
         "price_text": f"от {price} ₽" if price else ("бесплатно" if free else None),
         "age_limit": None,
-        "description": text[:600],
+        "description": text[:4000],
         "image_url": post.get("image") or None,
         "ticket_url": None,
         "ticket_partner": "ВКонтакте",

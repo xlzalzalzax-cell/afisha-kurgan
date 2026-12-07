@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EVENTS = ROOT / "app" / "data" / "events.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AfishaKurganBot/0.1"
 
+MAX_DESC = 4000
 BAD_PHRASES = (
     "купить билет", "заказать билет", "оставить отзыв", "поделиться",
     "загрузка", "политика конфиденциальности", "все права защищены",
@@ -83,13 +84,13 @@ def description_from(page: str) -> str:
         for node in nodes:
             text = clean(node.text_content())
             if len(text) >= 60 and not any(b in text.lower() for b in BAD_PHRASES):
-                return text[:600]
+                return text[:MAX_DESC]
 
     # 3. первый содержательный абзац
     for node in tree.xpath("//p"):
         text = clean(node.text_content())
         if len(text) >= 60 and not any(b in text.lower() for b in BAD_PHRASES):
-            return text[:600]
+            return text[:MAX_DESC]
     return ""
 
 
@@ -97,11 +98,16 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--refresh", action="store_true", help="обновить и обрезанные описания (600+)")
     args = ap.parse_args()
 
     data = json.loads(EVENTS.read_text(encoding="utf-8"))
     events = data["events"]
-    missing = [e for e in events if not (e.get("description") or "").strip()]
+    if args.refresh:
+        missing = [e for e in events if not (e.get("description") or "").strip()
+                   or len((e.get("description") or "")) >= 600]
+    else:
+        missing = [e for e in events if not (e.get("description") or "").strip()]
     if args.limit:
         missing = missing[: args.limit]
 
@@ -133,7 +139,9 @@ def main() -> int:
     by_id = {e["id"]: e for e in events}
     for event_id, text in found.items():
         if event_id in by_id:
-            by_id[event_id]["description"] = text
+            old = by_id[event_id].get("description") or ""
+            if len(text) > len(old):
+                by_id[event_id]["description"] = text
     EVENTS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"записано в {EVENTS}")
     return 0

@@ -419,7 +419,7 @@ class Handler(BaseHTTPRequestHandler):
             "price_max": num("price_max"),
             "is_free": bool(payload.get("is_free")),
             "age_limit": (str(payload.get("age_limit") or "").strip() or None),
-            "description": (str(payload.get("description") or "").strip()[:1500] or None),
+            "description": (str(payload.get("description") or "").strip()[:4000] or None),
             "ticket_url": (str(payload.get("ticket_url") or "").strip() or None),
             "image_url": (str(payload.get("image_url") or "").strip() or None),
             "source": "organizer",

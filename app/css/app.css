@@ -2707,3 +2707,16 @@ html.theme-dark .weather-band .wb-glow,
 .pcard__fav svg { width: 14px; height: 14px; }
 
 .pcard__price--unknown { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+/* Возврат к 2 колонкам и прежним размерам */
+.list-scroll.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pcard { min-height: 0; height: var(--pcard-h, 330px); border-radius: 20px; }
+.pcard__poster { aspect-ratio: 4 / 5; }
+.pcard__body { padding: 10px 11px 12px; gap: 4px; }
+.pcard__title { font-size: 13.5px; font-weight: 680; line-height: 1.25; }
+.pcard__meta { font-size: 11px; }
+.pcard__price { font-size: 15px; }
+.pcard__price--unknown { font-size: 12px; }
+.pcard__date { left: 10px; top: 10px; padding: 4px 9px; font-size: 11.5px; border-radius: 10px; }
+.pcard__fav { width: 36px; height: 36px; top: 9px; right: 9px; }
+.pcard__fav svg { width: 16px; height: 16px; }

@@ -22,6 +22,8 @@
     editing: null,
     editingKind: 'draft',
     sources: [],
+    postSources: [],
+    sourceScope: 'events',
   };
 
   /* ── Вход ──────────────────────────────────────────── */
@@ -390,6 +392,7 @@
     form.tags.value = (record.tags || []).join(', ');
     form.ticket_url.value = record.ticket_url || '';
     form.description.value = record.description || '';
+    if (form.announce) form.announce.value = record.announce || '';
     renderGenreBox(record.genres || []);
 
     const src = record.source_url
@@ -427,6 +430,7 @@
       genres: readGenres(),
       ticket_url: form.ticket_url.value,
       description: form.description.value,
+      announce: form.announce ? form.announce.value : '',
     };
   }
 
@@ -911,9 +915,26 @@
 
   const SOURCE_KINDS = ['Афиша', 'ВКонтакте', 'Музей', 'Билеты', 'Площадка', 'Другое'];
 
+  function sourceList() {
+    return state.sourceScope === 'posts' ? state.postSources : state.sources;
+  }
+
+  function renderSourceTabs() {
+    const tabs = $('#source-tabs');
+    if (!tabs) return;
+    tabs.querySelectorAll('[data-source-scope]').forEach((btn) => {
+      const active = btn.dataset.sourceScope === state.sourceScope;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+      const n = btn.dataset.sourceScope === 'posts' ? state.postSources.length : state.sources.length;
+      btn.textContent = (btn.dataset.sourceScope === 'posts' ? 'Для постов' : 'Для событий') + (n ? ` · ${n}` : '');
+    });
+  }
+
   function fillSourceForm(item = {}) {
     const form = $('#source-form');
     form.id.value = item.id || '';
+    form.scope.value = state.sourceScope;
     form.name.value = item.name || '';
     form.url.value = item.url || '';
     form.kind.value = SOURCE_KINDS.includes(item.kind) ? item.kind : 'Другое';
@@ -923,11 +944,14 @@
 
   function renderSources() {
     const list = $('#sources-list');
-    if (!state.sources.length) {
-      list.innerHTML = '<p class="hint">Пока нет источников — добавьте первый справа.</p>';
+    const items = sourceList();
+    if (!items.length) {
+      list.innerHTML = state.sourceScope === 'posts'
+        ? '<p class="hint">Пока нет источников для постов — добавьте первый справа.</p>'
+        : '<p class="hint">Пока нет источников — добавьте первый справа.</p>';
       return;
     }
-    list.innerHTML = state.sources.map((s) => `
+    list.innerHTML = items.map((s) => `
       <div class="source-row">
         <div class="source-row__main">
           <b>${esc(s.name)}</b>
@@ -942,15 +966,20 @@
       </div>`).join('');
   }
 
+  function applySources(data) {
+    state.sources = data.items || [];
+    state.postSources = data.post_items || [];
+    renderSourceTabs();
+    renderSources();
+  }
+
   async function openSources() {
     const modal = $('#sources-modal');
     modal.hidden = false;
     $('#sources-list').innerHTML = '<p class="hint">Загрузка…</p>';
-    fillSourceForm({});
     try {
-      const data = await api('/api/sources');
-      state.sources = data.items || [];
-      renderSources();
+      applySources(await api('/api/sources'));
+      fillSourceForm({});
     } catch (err) {
       $('#sources-list').innerHTML = `<p class="modal__error">${esc(err.message)}</p>`;
     }
@@ -961,6 +990,7 @@
     const form = ev.target;
     const body = {
       action: form.id.value ? 'update' : 'add',
+      scope: state.sourceScope,
       id: form.id.value || undefined,
       name: form.name.value.trim(),
       url: form.url.value.trim(),
@@ -969,9 +999,8 @@
       active: form.active.checked,
     };
     try {
-      const data = await api('/api/sources', { method: 'POST', body });
-      state.sources = data.items || [];
-      renderSources();
+      await api('/api/sources', { method: 'POST', body });
+      applySources(await api('/api/sources'));
       fillSourceForm({});
       toast(body.action === 'update' ? 'Источник обновлён' : 'Источник добавлен');
     } catch (err) {
@@ -980,17 +1009,53 @@
   }
 
   async function deleteSource(id) {
-    const item = state.sources.find((s) => s.id === id);
+    const item = sourceList().find((s) => s.id === id);
     if (!item) return;
     if (!(await askConfirm(`Удалить источник «${item.name}»?`, { danger: true, yes: 'Удалить' }))) return;
     try {
-      const data = await api('/api/sources', { method: 'POST', body: { action: 'delete', id } });
-      state.sources = data.items || [];
-      renderSources();
+      await api('/api/sources', { method: 'POST', body: { action: 'delete', id, scope: state.sourceScope } });
+      applySources(await api('/api/sources'));
       fillSourceForm({});
       toast('Источник удалён');
     } catch (err) {
       toast('Ошибка: ' + err.message, 6000);
+    }
+  }
+
+  /* ── Текст для поста ──────────────────────────────── */
+
+  function buildPostText(record) {
+    const venue = state.venues.find((v) => v.id === record.venue_id);
+    const when = record.date_start ? fmtDate(record.date_start) : '';
+    const price = money(record);
+    const lines = [record.title, ''];
+    if (when) lines.push('Когда: ' + when);
+    if (venue) lines.push('Где: ' + (venue.short_name || venue.name));
+    if (price && price !== '—') lines.push('Цена: ' + price);
+    if (record.age_limit) lines.push('Возраст: ' + record.age_limit);
+    if (record.description) lines.push('', record.description.slice(0, 500).trim());
+    if (record.id) lines.push('', 'Подробнее: https://afisha-kurgan.ru/#/event/' + record.id);
+    lines.push('', '#Курган #АфишаКургана');
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  function makePost() {
+    const record = state.editing || {};
+    const text = buildPostText({ ...record, ...readForm() });
+    $('#form').announce.value = text;
+    toast('Текст собран — можно поправить и скопировать');
+  }
+
+  async function copyPost() {
+    const value = $('#form').announce.value.trim();
+    if (!value) { toast('Сначала соберите текст'); return; }
+    try {
+      await navigator.clipboard.writeText(value);
+      toast('Пост скопирован');
+    } catch (_) {
+      $('#form').announce.select();
+      document.execCommand('copy');
+      toast('Пост скопирован');
     }
   }
 
@@ -1081,8 +1146,18 @@
   });
   $('#btn-sources').addEventListener('click', openSources);
   $('#btn-sources-close').addEventListener('click', () => { $('#sources-modal').hidden = true; });
+  $('#source-tabs').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-source-scope]');
+    if (!btn) return;
+    state.sourceScope = btn.dataset.sourceScope === 'posts' ? 'posts' : 'events';
+    renderSourceTabs();
+    renderSources();
+    fillSourceForm({});
+  });
   $('#source-form').addEventListener('submit', saveSource);
   $('#btn-source-new').addEventListener('click', () => fillSourceForm({}));
+  $('#btn-make-post').addEventListener('click', makePost);
+  $('#btn-copy-post').addEventListener('click', copyPost);
   $('#sources-list').addEventListener('click', (ev) => {
     const edit = ev.target.closest('[data-source-edit]');
     if (edit) {

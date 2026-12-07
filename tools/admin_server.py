@@ -233,6 +233,18 @@ DEFAULT_SOURCES = [
 ]
 
 
+DEFAULT_POST_SOURCES = [
+    {"id": "post-filarmonia", "name": "Филармония — афиша", "url": "https://filarmonia.ktko45.ru/klassika/", "kind": "Афиша", "note": "Программы концертов, солисты, даты", "active": True, "scope": "posts"},
+    {"id": "post-drama", "name": "Театр драмы — афиша", "url": "https://drama.ktko45.ru/playbill/", "kind": "Афиша", "note": "Спектакли, премьеры, актёры", "active": True, "scope": "posts"},
+    {"id": "post-komo", "name": "Музейное объединение", "url": "https://komo45.ru/", "kind": "Музей", "note": "Выставки и события музеев", "active": True, "scope": "posts"},
+    {"id": "post-kodnt", "name": "КОДНТ — ВКонтакте", "url": "https://vk.com/kodnt45", "kind": "ВКонтакте", "note": "Народное творчество, концерты, фото", "active": True, "scope": "posts"},
+    {"id": "post-kassir", "name": "Kassir.ru — Курган", "url": "https://kurgan.kassir.ru/", "kind": "Билеты", "note": "Цены, площадки, продажи", "active": True, "scope": "posts"},
+    {"id": "post-quicktickets", "name": "QuickTickets — Курган", "url": "https://quicktickets.ru/", "kind": "Билеты", "note": "Детские спектакли и концерты", "active": True, "scope": "posts"},
+    {"id": "post-gdnt", "name": "ГДНТ — ВКонтакте", "url": "https://vk.ru/publicgdntd", "kind": "ВКонтакте", "note": "Городские праздники и концерты", "active": True, "scope": "posts"},
+    {"id": "post-svoboda", "name": "Бар «Свобода» — ВКонтакте", "url": "https://vk.ru/svobodakurgan", "kind": "ВКонтакте", "note": "Вечеринки, диджеи, анонсы", "active": True, "scope": "posts"},
+]
+
+
 class Store:
     def __init__(self, data_dir: Path, out_dir: Path):
         self.data_dir = data_dir
@@ -268,17 +280,24 @@ class Store:
     @property
     def sources_path(self): return self.out_dir / "sources.json"
 
-    def sources(self) -> list[dict]:
-        data = read_json(self.sources_path, None)
+    @property
+    def post_sources_path(self): return self.out_dir / "post-sources.json"
+
+    def sources(self, scope: str = "events") -> list[dict]:
+        posts = scope == "posts"
+        path = self.post_sources_path if posts else self.sources_path
+        defaults = DEFAULT_POST_SOURCES if posts else DEFAULT_SOURCES
+        data = read_json(path, None)
         items = data.get("items") if isinstance(data, dict) else None
         if not isinstance(items, list):
             stamp = now_iso()
-            items = [{**item, "created_at": stamp, "updated_at": stamp} for item in DEFAULT_SOURCES]
-            write_json(self.sources_path, {"items": items})
+            items = [{**item, "created_at": stamp, "updated_at": stamp} for item in defaults]
+            write_json(path, {"items": items})
         return items
 
-    def save_sources(self, items: list[dict]) -> None:
-        write_json(self.sources_path, {"items": items})
+    def save_sources(self, items: list[dict], scope: str = "events") -> None:
+        path = self.post_sources_path if scope == "posts" else self.sources_path
+        write_json(path, {"items": items})
 
     @property
     def upload_dir(self) -> Path:
@@ -1431,7 +1450,8 @@ class Api:
 
     def sources_save(self, body: dict, user: dict) -> tuple[int, dict]:
         action = (body.get("action") or "add").strip()
-        items = self.store.sources()
+        scope = "posts" if (body.get("scope") or "").strip() == "posts" else "events"
+        items = self.store.sources(scope)
 
         if action == "delete":
             source_id = str(body.get("id") or "")
@@ -1439,8 +1459,8 @@ class Api:
             if not found:
                 return 404, {"error": "источник не найден"}
             items = [s for s in items if s.get("id") != source_id]
-            self.store.save_sources(items)
-            self.store.log("source_delete", {"id": source_id, "url": found.get("url")}, user)
+            self.store.save_sources(items, scope)
+            self.store.log("source_delete", {"id": source_id, "url": found.get("url"), "scope": scope}, user)
             return 200, {"ok": True, "items": items}
 
         name = (body.get("name") or "").strip()
@@ -1487,9 +1507,9 @@ class Api:
             }
             items.append(result)
 
-        self.store.save_sources(items)
+        self.store.save_sources(items, scope)
         self.store.log("source_" + ("update" if action == "update" else "add"),
-                       {"id": result["id"], "url": url}, user)
+                       {"id": result["id"], "url": url, "scope": scope}, user)
         return 200, {"ok": True, "item": result, "items": items}
 
     def handle(self, method: str, path: str, body: dict, user: dict | None) -> tuple[int, dict]:
@@ -1583,7 +1603,8 @@ class Api:
             if method == "GET" and path == "/api/sources":
                 if not self.is_admin(user):
                     return 403, {"error": "источники доступны только администратору"}
-                return 200, {"items": self.store.sources()}
+                return 200, {"items": self.store.sources("events"),
+                             "post_items": self.store.sources("posts")}
             if method == "POST" and path == "/api/sources":
                 if not self.is_admin(user):
                     return 403, {"error": "менять источники может только администратор"}

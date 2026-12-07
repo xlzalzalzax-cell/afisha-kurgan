@@ -86,6 +86,11 @@
 
         <label>Ссылка на билеты<input name="ticket_url" type="url" placeholder="https://…"></label>
         <label>Описание<textarea name="description" rows="4"></textarea></label>
+        <label>Текст для поста<textarea name="announce" rows="5" maxlength="1500" placeholder="Короткий текст для ВК/Telegram: что, когда, где, почему идти"></textarea></label>
+        <div class="editor__actions">
+          <button class="btn btn--ghost btn--mini" type="button" id="btn-make-post">Собрать из события</button>
+          <button class="btn btn--ghost btn--mini" type="button" id="btn-copy-post">Копировать пост</button>
+        </div>
 
         <p class="hint" id="source-hint"></p>
 
@@ -159,11 +164,16 @@
   <div class="modal" id="sources-modal" hidden>
     <div class="modal__box modal__box--wide">
       <h2>Источники информации</h2>
-      <p class="hint">Откуда берём события и куда смотреть, когда афиша обновилась. Ссылки можно добавлять, править и отключать — на импорт это пока не влияет, это справочник для команды.</p>
+      <p class="hint">Откуда берём события и материалы для постов. Ссылки можно добавлять, править и отключать — это справочник для команды.</p>
+      <div class="source-tabs" id="source-tabs">
+        <button class="chip is-active" type="button" data-source-scope="events">Для событий</button>
+        <button class="chip" type="button" data-source-scope="posts">Для постов</button>
+      </div>
       <div class="sources-grid">
         <div class="sources-list" id="sources-list"></div>
         <form class="source-form" id="source-form" autocomplete="off">
           <input type="hidden" name="id">
+          <input type="hidden" name="scope" value="events">
           <label>Название<input name="name" required maxlength="120" placeholder="Например, Филармония"></label>
           <label>Ссылка<input name="url" type="url" required maxlength="500" placeholder="https://"></label>
           <div class="row2">

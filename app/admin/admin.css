@@ -487,3 +487,8 @@ button { cursor: pointer; }
 
 .confirm__input { width: 100%; min-height: 74px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font: inherit; }
 .item__reason { color: #b03060; }
+
+/* Вкладки источников и текста для постов */
+.source-tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+.source-tabs .chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+#btn-make-post, #btn-copy-post { margin-right: 8px; }

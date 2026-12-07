@@ -450,7 +450,7 @@
     const content = el.list.clientWidth - 32;
     if (content <= 0) return;
     const column = (content - 16) / 3;
-    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 100)}px`);
+    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 120)}px`);
   }
 
   function renderList() {
@@ -463,7 +463,16 @@
     const card = (e, opts) => (state.listMode === 'grid' ? productCardHTML(e) : cardHTML(e, opts));
 
     if (state.listMode === 'grid') {
-      el.list.innerHTML = events.map((e) => productCardHTML(e)).join('');
+      if (state.sort === 'date') {
+        el.list.innerHTML = S.groupByDay(events, state.now).map((g) => `
+          <div class="day-head">
+            <h2>${esc(g.date)}</h2><span>${esc(g.label)}</span>
+            <em>${g.items.length} ${esc(S.plural(g.items.length, 'событие', 'события', 'событий'))}</em>
+          </div>
+          ${g.items.map((x) => productCardHTML(x)).join('')}`).join('');
+      } else {
+        el.list.innerHTML = events.map((e) => productCardHTML(e)).join('');
+      }
       sizeGridCards();
       return;
     }

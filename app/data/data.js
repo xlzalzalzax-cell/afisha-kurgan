@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T02:27:45+05:00",
-  "events_total": 123,
+  "generated_at": "2026-12-08T02:33:21+05:00",
+  "events_total": 134,
   "venues_total": 25,
-  "ticket_links": 122
+  "ticket_links": 133
  },
  "venues": [
   {
@@ -77,6 +77,28 @@ window.AFISHA_DATA = {
    "status": "published",
    "hours": "касса: ежедневно 9:00–20:30",
    "office_hours": "администрация: пн–пт 9:00–18:00"
+  },
+  {
+   "id": "ven-ultra-cinema",
+   "name": "Кинотеатр Ultra Cinema",
+   "short_name": "Ultra Cinema",
+   "map_label": "Ultra Cinema",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
+   "lat": 55.42674,
+   "lng": 65.28155,
+   "halls": [
+    "8 залов"
+   ],
+   "phone": "+7 (3522) 22-89-87",
+   "site_url": "http://kurgan.ultra-cinema.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
+   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
+   "photo_url": null,
+   "accent": "#1f6fb2",
+   "status": "published",
+   "hours": "ежедневно 10:00–00:00"
   },
   {
    "id": "ven-dkzh",
@@ -550,28 +572,6 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
-  },
-  {
-   "id": "ven-ultra-cinema",
-   "name": "Кинотеатр Ultra Cinema",
-   "short_name": "Ultra Cinema",
-   "map_label": "Ultra Cinema",
-   "kind": "cinema",
-   "kind_label": "Кинотеатр",
-   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
-   "lat": 55.42674,
-   "lng": 65.28155,
-   "halls": [
-    "8 залов"
-   ],
-   "phone": "+7 (3522) 22-89-87",
-   "site_url": "http://kurgan.ultra-cinema.ru",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
-   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
-   "photo_url": null,
-   "accent": "#1f6fb2",
-   "status": "published",
-   "hours": "ежедневно 10:00–00:00"
   }
  ],
  "events": [
@@ -963,6 +963,222 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-ultra-be05403a",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:15:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: биография. Продолжительность: 1 ч 38 мин. Сеансы сегодня: 10:15 · 12:15 · 21:05 · 23:10.",
+   "image_url": "https://s2ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-2785c010",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:15:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 320,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: приключения, семейный. Продолжительность: 1 ч 28 мин. Сеансы сегодня: 10:15 · 14:15.",
+   "image_url": "https://s1ru1.kinoplan24.ru/199/0406060507b9a5476beb6a3b/vertikalnyj_poster_6.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-736869bb",
+   "title": "Дворняшка",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:20:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: анимация. Продолжительность: 1 ч 30 мин. Сеансы сегодня: 10:20.",
+   "image_url": "https://s1ru1.kinoplan24.ru/893/0406060507c6d51c71d76be1/vertikalnyj_poster_4h5_6.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25763",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25763",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-10f1b526",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:30:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: комедия, фэнтези. Продолжительность: 2 ч 4 мин. Сеансы сегодня: 10:30 · 12:50 · 15:15 · 16:45 · 18:45 · 21:35.",
+   "image_url": "https://s1ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-f553d085",
+   "title": "Ведьмин лес",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:55:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: приключения, фэнтези, анимация. Продолжительность: 2 ч 17 мин. Сеансы сегодня: 10:55 · 16:05.",
+   "image_url": "https://s2ru1.kinoplan24.ru/498/0406060507d841324e6154fe/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25652",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25652",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-ead34178",
+   "title": "Александр I",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T12:05:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: документально-художественный. Продолжительность: 1 ч 46 мин. Сеансы сегодня: 12:05.",
+   "image_url": "https://s2ru1.kinoplan24.ru/919/0406060507d5230ab5d160df/vertikalnyj_poster_12.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25432",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25432",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-99ef60c6",
+   "title": "Дива",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T12:10:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: фэнтези, драма. Продолжительность: 2 ч 11 мин. Сеансы сегодня: 12:10 · 14:20 · 19:55.",
+   "image_url": "https://s2ru1.kinoplan24.ru/1163/0406060507c9d65e35263808/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-ea502cb5",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T13:35:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: приключения, триллер, фэнтези. Продолжительность: 2 ч 46 мин. Сеансы сегодня: 13:35 · 14:45 · 17:50 · 19:05 · 20:55 · 22:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "«Курьер»",
    "genre": "Спектакль",
    "date_start": "2026-12-08T14:00:00+05:00",
@@ -992,6 +1208,87 @@ window.AFISHA_DATA = {
     "Драма",
     "Музыка"
    ]
+  },
+  {
+   "id": "ev-cinema-ultra-8aa583e4",
+   "title": "Гарри Поттер и Дары Смерти: Часть 2 предс.обсл.&Взгляд северного ветра Взгляд северного ветра",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T16:50:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 350,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: фэнтези. Продолжительность: 2 ч 10 мин. Сеансы сегодня: 16:50.",
+   "image_url": "https://s2ru1.kinoplan24.ru/1014/0406060507c04cd68a51b488/10083475.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10083475",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/10083475",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-2e18b8e9",
+   "title": "Скрудж предс.обсл.&Взгляд северного ветра",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T17:40:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: фэнтези, приключения, комедия. Продолжительность: 2 ч . Сеансы сегодня: 17:40 · 22:30.",
+   "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-84ca6742",
+   "title": "Вершина",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T19:15:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: триллер, драма. Продолжительность: 1 ч 59 мин. Сеансы сегодня: 19:15.",
+   "image_url": "https://s1ru1.kinoplan24.ru/581/0406060507ceaeed957ba6ab/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "«Курьер»",

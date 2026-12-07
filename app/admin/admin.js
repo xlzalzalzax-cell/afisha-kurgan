@@ -931,7 +931,7 @@
 
   /* ── Источники информации ──────────────────────────── */
 
-  const SOURCE_KINDS = ['Афиша', 'ВКонтакте', 'Музей', 'Билеты', 'Площадка', 'Другое'];
+  const SOURCE_KINDS = ['Афиша', 'ВКонтакте', 'Музей', 'Билеты', 'Кино', 'Площадка', 'Другое'];
 
   function sourceList() {
     return state.sourceScope === 'posts' ? state.postSources : state.sources;

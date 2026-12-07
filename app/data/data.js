@@ -2,7 +2,7 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T01:29:57+05:00",
+  "generated_at": "2026-12-08T01:37:37+05:00",
   "events_total": 123,
   "venues_total": 19,
   "ticket_links": 122
@@ -570,7 +570,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -584,6 +584,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -632,7 +634,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -646,6 +648,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -796,7 +800,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "История крохотного воробьишки Пудика по одноимённому произведению Максима Горького. У Пудика есть большая мечта — научиться летать. Кукольный спектакль о смелости и первых открытиях, 35 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/290/photo.jpg?1711520896",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e290",
    "ticket_partner": "QuickTickets",
@@ -810,6 +814,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -978,7 +983,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -992,6 +997,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1035,7 +1041,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "История крохотного воробьишки Пудика по одноимённому произведению Максима Горького. У Пудика есть большая мечта — научиться летать. Кукольный спектакль о смелости и первых открытиях, 35 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/290/photo.jpg?1711520896",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e290",
    "ticket_partner": "QuickTickets",
@@ -1049,6 +1055,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1095,7 +1102,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -1109,6 +1116,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1186,7 +1194,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -1200,6 +1208,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1244,7 +1253,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "История крохотного воробьишки Пудика по одноимённому произведению Максима Горького. У Пудика есть большая мечта — научиться летать. Кукольный спектакль о смелости и первых открытиях, 35 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/290/photo.jpg?1711520896",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e290",
    "ticket_partner": "QuickTickets",
@@ -1258,6 +1267,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1273,7 +1283,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Концертная программа артистов Курганской филармонии о воинской славе России. В программе — произведения о полководцах и защитниках Отечества: от Куликовской битвы и 1812 года до Великой Отечественной войны. Участвуют Оксана Иванова-Берг, Нина Тимирбаева, Степан Кучин, Наталья Мальцева, Лейла Рубан и другие.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/78/photo.jpg?1794565904",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e78",
    "ticket_partner": "QuickTickets",
@@ -1302,7 +1312,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -1316,6 +1326,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1360,7 +1371,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Игровой спектакль для самых маленьких: артисты знакомят малышей с окружающей природой и сменой времён года. Цветы просыпаются, порхают бабочки, плавают рыбки — и всё это в уютном гнёздышке. Для детей от 10 месяцев до 2,5 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/353/photo.jpg?1777285567",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e353",
    "ticket_partner": "QuickTickets",
@@ -1448,7 +1459,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -1462,6 +1473,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:47+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1477,7 +1489,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "История крохотного воробьишки Пудика по одноимённому произведению Максима Горького. У Пудика есть большая мечта — научиться летать. Кукольный спектакль о смелости и первых открытиях, 35 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/290/photo.jpg?1711520896",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e290",
    "ticket_partner": "QuickTickets",
@@ -1491,6 +1503,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1506,7 +1519,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Спектакль по мотивам сказки А. Толстого «Прожорливый башмак». История о старом башмаке, который никак не может насытиться, — с куклами, музыкой и мягким юмором. Для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/14/photo.jpg?1788332653",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e14",
    "ticket_partner": "QuickTickets",
@@ -1520,6 +1533,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1535,7 +1549,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "История крохотного воробьишки Пудика по одноимённому произведению Максима Горького. У Пудика есть большая мечта — научиться летать. Кукольный спектакль о смелости и первых открытиях, 35 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/290/photo.jpg?1711520896",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e290",
    "ticket_partner": "QuickTickets",
@@ -1549,6 +1563,7 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
     "Детям"
    ]
   },
@@ -1564,7 +1579,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Игровой спектакль для самых маленьких: артисты знакомят малышей с окружающей природой и сменой времён года. Цветы просыпаются, порхают бабочки, плавают рыбки — и всё это в уютном гнёздышке. Для детей от 10 месяцев до 2,5 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/353/photo.jpg?1777285567",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e353",
    "ticket_partner": "QuickTickets",
@@ -1682,7 +1697,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -1722,9 +1737,8 @@ window.AFISHA_DATA = {
    "status": "published",
    "created_at": "2026-12-05T18:27:04+05:00",
    "updated_at": "2026-12-05T19:57:10+05:00",
-   "description": null,
+   "description": "Экскурсия по Курганскому театру драмы: история театра, путешествие по закулисью, гримёрные артистов и театральные цеха. Возможность увидеть храм Мельпомены изнутри и узнать, как создаётся спектакль. 1 час, 6+.",
    "genres": [
-    "Спектакль",
     "Экскурсия"
    ]
   },
@@ -1801,7 +1815,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -1829,7 +1843,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Яркая интерпретация сказки Корнея Чуковского о Мухе-Цокотухе и смельчаке-комарe. Музыкальный кукольный спектакль с праздником, гостями и спасением именинницы. Для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/329/photo.jpg?1727003427",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e329",
    "ticket_partner": "QuickTickets",
@@ -1843,6 +1857,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Музыка",
     "Детям"
    ]
   },
@@ -1858,7 +1874,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -1872,8 +1888,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -1919,7 +1935,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -1979,7 +1995,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -1993,8 +2009,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2010,7 +2026,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Яркая интерпретация сказки Корнея Чуковского о Мухе-Цокотухе и смельчаке-комарe. Музыкальный кукольный спектакль с праздником, гостями и спасением именинницы. Для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/329/photo.jpg?1727003427",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e329",
    "ticket_partner": "QuickTickets",
@@ -2024,6 +2040,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Музыка",
     "Детям"
    ]
   },
@@ -2039,7 +2057,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2053,8 +2071,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2070,7 +2088,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Яркая интерпретация сказки Корнея Чуковского о Мухе-Цокотухе и смельчаке-комарe. Музыкальный кукольный спектакль с праздником, гостями и спасением именинницы. Для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/329/photo.jpg?1727003427",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e329",
    "ticket_partner": "QuickTickets",
@@ -2084,6 +2102,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Музыка",
     "Детям"
    ]
   },
@@ -2131,7 +2151,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2145,8 +2165,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2162,7 +2182,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2176,8 +2196,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2284,7 +2304,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Яркая интерпретация сказки Корнея Чуковского о Мухе-Цокотухе и смельчаке-комарe. Музыкальный кукольный спектакль с праздником, гостями и спасением именинницы. Для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/329/photo.jpg?1727003427",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e329",
    "ticket_partner": "QuickTickets",
@@ -2298,6 +2318,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Музыка",
     "Детям"
    ]
   },
@@ -2345,7 +2367,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2359,8 +2381,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2410,7 +2432,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Яркая интерпретация сказки Корнея Чуковского о Мухе-Цокотухе и смельчаке-комарe. Музыкальный кукольный спектакль с праздником, гостями и спасением именинницы. Для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/329/photo.jpg?1727003427",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e329",
    "ticket_partner": "QuickTickets",
@@ -2424,6 +2446,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Музыка",
     "Детям"
    ]
   },
@@ -2439,7 +2463,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Спектакль-игра, в котором обычные предметы становятся волшебными: шарф превращается в собачку, ложечки — в танцующих фей, клубочки пряжи — в котят. Тёплый семейный спектакль для самых маленьких.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/347/photo.jpg?1762085914",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e347",
    "ticket_partner": "QuickTickets",
@@ -2557,7 +2581,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2571,8 +2595,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2622,7 +2646,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "6+",
-   "description": "",
+   "description": "Рождественская сказка по мотивам истории Э. Т. А. Гофмана и музыки П. И. Чайковского. Девочка Мари, оживший Щелкунчик и битва с Мышиным королём — о том, что мечта делает нас отважными. Кукольный спектакль для детей с 6 лет, 50 минут.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/18/photo.jpg?1638730439",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e18",
    "ticket_partner": "QuickTickets",
@@ -2636,8 +2660,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
-    "Балет",
     "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2653,7 +2677,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Спектакль-игра, в котором обычные предметы становятся волшебными: шарф превращается в собачку, ложечки — в танцующих фей, клубочки пряжи — в котят. Тёплый семейный спектакль для самых маленьких.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/347/photo.jpg?1762085914",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e347",
    "ticket_partner": "QuickTickets",
@@ -2713,7 +2737,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -2805,7 +2829,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -2819,6 +2843,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -2866,7 +2892,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -2880,6 +2906,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -2895,7 +2923,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -2986,7 +3014,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -3078,7 +3106,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -3106,7 +3134,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -3120,6 +3148,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:48+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -3164,7 +3194,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -3178,6 +3208,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -3225,7 +3257,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -3253,7 +3285,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -3267,6 +3299,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -3314,7 +3348,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -3328,6 +3362,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -3343,7 +3379,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Мальчик Дима мечтает стать дрессировщиком слонов. Ему предстоит отстоять мечту, выдержать насмешки одноклассников и встретить необыкновенного слонёнка Сэма. История о смелости и верности себе.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/354/photo.jpg?1796024401",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e354",
    "ticket_partner": "QuickTickets",
@@ -3357,6 +3393,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Приключения",
     "Детям"
    ]
   },
@@ -3401,7 +3439,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -3415,6 +3453,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -3495,7 +3535,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -3523,7 +3563,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -3537,6 +3577,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -3584,7 +3626,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "0+",
-   "description": "",
+   "description": "Новогодняя история о том, как Ёжик и Медвежонок наряжали ёлку и встретили гостей с другой планеты. За чашкой чая они говорили о звёздах, пели и плясали под балалайку. Добрая сказка о дружбе и чудесах для детей с 3 лет.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-teatr-kukol-guliver/e/346/photo.jpg?1766645789",
    "ticket_url": "https://quicktickets.ru/kurgan-teatr-kukol-guliver/e346",
    "ticket_partner": "QuickTickets",
@@ -3598,6 +3640,8 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-05T20:30:49+05:00",
    "genres": [
     "Спектакль",
+    "Сказка",
+    "Новый год",
     "Детям"
    ]
   },
@@ -3793,7 +3837,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",
@@ -3850,7 +3894,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "price_text": null,
    "age_limit": "12+",
-   "description": "",
+   "description": "Праздничный концерт артистов Курганской филармонии: коллективы «Ирония судьбы», «Арго», «Электросети», «Респект», Матвей Диденко, Кирилл Кулижинских и другие. Прозвучат известные советские и зарубежные песни и мелодии 70–80-х годов. Ведущий — Игорь Ломакин. 1 час 30 минут без антракта.",
    "image_url": "https://quicktickets.ru/files/o/kurgan-filarmoniya/e/8/photo.jpg?1791804896",
    "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/e8",
    "ticket_partner": "QuickTickets",

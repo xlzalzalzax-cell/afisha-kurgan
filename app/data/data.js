@@ -2,9 +2,9 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T02:00:59+05:00",
+  "generated_at": "2026-12-08T02:16:08+05:00",
   "events_total": 123,
-  "venues_total": 19,
+  "venues_total": 23,
   "ticket_links": 122
  },
  "venues": [
@@ -28,7 +28,8 @@ window.AFISHA_DATA = {
    "description": "Главная концертная площадка города: симфонические программы, органные вечера, балет и эстрадные концерты. Большой и Камерный залы.",
    "photo_url": null,
    "accent": "#4c5bd4",
-   "status": "published"
+   "status": "published",
+   "hours": "касса: ежедневно 9:00–20:00"
   },
   {
    "id": "ven-gulliver",
@@ -50,7 +51,8 @@ window.AFISHA_DATA = {
    "description": "Кукольные спектакли для детей и семей — от классических сказок до экспериментальных постановок.",
    "photo_url": null,
    "accent": "#2f8f6b",
-   "status": "published"
+   "status": "published",
+   "hours": "касса: вт–пт 11:30–18:30, сб–вс 10:00–15:00; пн — выходной"
   },
   {
    "id": "ven-drama",
@@ -72,7 +74,9 @@ window.AFISHA_DATA = {
    "description": "Старейший театр Зауралья: классика, современная драматургия, детские спектакли и премьеры сезона.",
    "photo_url": null,
    "accent": "#b4483c",
-   "status": "published"
+   "status": "published",
+   "hours": "касса: ежедневно 9:00–20:30",
+   "office_hours": "администрация: пн–пт 9:00–18:00"
   },
   {
    "id": "ven-dkzh",
@@ -94,7 +98,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#6b6f8f",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30"
+   "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30",
+   "hours": "пн–пт 9:00–18:00, перерыв 12:30–13:30"
   },
   {
    "id": "ven-svoboda",
@@ -115,7 +120,8 @@ window.AFISHA_DATA = {
    "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
    "photo_url": null,
    "accent": "#d4416b",
-   "status": "published"
+   "status": "published",
+   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
   },
   {
    "id": "ven-dkm",
@@ -137,7 +143,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#8f6b4a",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–17:00, перерыв 12:00–13:00"
+   "office_hours": "администрация: пн–пт 9:00–17:00, перерыв 12:00–13:00",
+   "hours": "пн–пт 9:00–17:00, перерыв 12:00–13:00"
   },
   {
    "id": "ven-ledovyi",
@@ -158,7 +165,8 @@ window.AFISHA_DATA = {
    "description": "Крупнейшая концертная арена города: стадионные шоу, гастроли и спортивные события.",
    "photo_url": null,
    "accent": "#3f6f9f",
-   "status": "published"
+   "status": "published",
+   "hours": "ежедневно 8:00–23:00"
   },
   {
    "id": "ven-sovremennik",
@@ -180,7 +188,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#7d4a8f",
    "status": "published",
-   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00"
+   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00",
+   "hours": "пн–пт 8:30–17:30, обед 12:00–13:00"
   },
   {
    "id": "ven-sputnik",
@@ -202,7 +211,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#8f4a4a",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00"
+   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00",
+   "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
   },
   {
    "id": "ven-cheremushki",
@@ -224,7 +234,51 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#6d7a4a",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–20:00"
+   "office_hours": "администрация: пн–пт 9:00–20:00",
+   "hours": "пн–пт 9:00–20:00"
+  },
+  {
+   "id": "ven-cinema-rio",
+   "name": "Кинотеатр «Купол» в ТРЦ «РИО»",
+   "short_name": "Кинотеатр «Купол»",
+   "map_label": "Купол",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Невежина, 3/10, 2 этаж",
+   "lat": 55.4279155,
+   "lng": 65.2885595,
+   "halls": [],
+   "phone": "+7 (3522) 48-28-48",
+   "site_url": "http://kupol360.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4279155,65.2885595&rtt=auto",
+   "description": "Кинотеатр и планетарий в ТРЦ «РИО»: большие экраны, премьеры и сеансы выходного дня.",
+   "photo_url": null,
+   "accent": "#8e44ad",
+   "status": "published",
+   "hours": "ежедневно 10:00–22:00"
+  },
+  {
+   "id": "ven-cinema-rossiya",
+   "name": "Кинотеатр «Россия»",
+   "short_name": "Кинотеатр «Россия»",
+   "map_label": "Россия",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Володарского, 75",
+   "lat": 55.4391453,
+   "lng": 65.3386601,
+   "halls": [
+    "Большой зал",
+    "Малый зал"
+   ],
+   "phone": "+7 (3522) 605-250",
+   "site_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4391453,65.3386601&rtt=auto",
+   "description": "Главный кинотеатр Зауралья: премьеры, российское и зарубежное кино, детские сеансы.",
+   "photo_url": null,
+   "accent": "#c0392b",
+   "status": "published",
+   "hours": "ежедневно 9:00–21:00"
   },
   {
    "id": "ven-gckid",
@@ -246,7 +300,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#4a7d8f",
    "status": "published",
-   "office_hours": "администрация: пн–пт 8:30–17:30, сб–вс выходной"
+   "office_hours": "администрация: пн–пт 8:30–17:30, сб–вс выходной",
+   "hours": "пн–пт 8:30–17:30; сб–вс — выходной"
   },
   {
    "id": "ven-gdk-gorkogo",
@@ -268,7 +323,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#8f4a7d",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной"
+   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной",
+   "hours": "пн–пт 9:00–21:00"
   },
   {
    "id": "ven-gdnt",
@@ -290,7 +346,28 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#c2703f",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной"
+   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной",
+   "hours": "ежедневно 9:00–18:00"
+  },
+  {
+   "id": "ven-karaoke-eli-peli",
+   "name": "Караоке-бар «Ели-Пели»",
+   "short_name": "«Ели-Пели»",
+   "map_label": "Ели-Пели",
+   "kind": "karaoke",
+   "kind_label": "Караоке-бар",
+   "address": "ул. Советская, 123, 2 этаж",
+   "lat": 55.4396523,
+   "lng": 65.3550388,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4396523,65.3550388&rtt=auto",
+   "description": "Караоке-бар в центре Кургана: песни, закуски и компании до утра.",
+   "photo_url": null,
+   "accent": "#e91e63",
+   "status": "published",
+   "hours": "пн–чт, вс 18:00–05:00; пт–сб 18:00–06:00"
   },
   {
    "id": "ven-kc-kurgan",
@@ -312,7 +389,8 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#4a8f6b",
    "status": "published",
-   "office_hours": "администрация: пн–пт 8:30–17:30, сб–вс выходной"
+   "office_hours": "администрация: пн–пт 8:30–17:30, сб–вс выходной",
+   "hours": "пн–пт 8:30–17:30"
   },
   {
    "id": "ven-kodnt",
@@ -382,7 +460,8 @@ window.AFISHA_DATA = {
    "description": "Частный независимый театр, основан в 2017 году: камерные спектакли, тренинги и тематические вечера.",
    "photo_url": null,
    "accent": "#5a8fc0",
-   "status": "published"
+   "status": "published",
+   "hours": "по сеансам — уточняйте у театра"
   },
   {
    "id": "ven-kraeved",
@@ -427,7 +506,28 @@ window.AFISHA_DATA = {
    "description": "Частный профессиональный театр кукол на 14 мест: камерные спектакли для детей и взрослых.",
    "photo_url": null,
    "accent": "#c05a7a",
-   "status": "published"
+   "status": "published",
+   "hours": "по сеансам — уточняйте у театра"
+  },
+  {
+   "id": "ven-rio-bowling",
+   "name": "Боулинг и бильярд в ТРЦ «РИО»",
+   "short_name": "Боулинг «РИО»",
+   "map_label": "Боулинг",
+   "kind": "entertainment",
+   "kind_label": "Развлечения",
+   "address": "ул. Невежина, 3/10, ТРЦ «РИО»",
+   "lat": 55.4281692,
+   "lng": 65.2892724,
+   "halls": [],
+   "phone": "+7 (3522) 48-28-48",
+   "site_url": "https://rio45.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4281692,65.2892724&rtt=auto",
+   "description": "Боулинг, бильярд и спорт-бар в ТРЦ «РИО» — для встреч с друзьями и выходных.",
+   "photo_url": null,
+   "accent": "#2d9c6b",
+   "status": "published",
+   "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
   }
  ],
  "events": [

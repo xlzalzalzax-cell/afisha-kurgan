@@ -230,6 +230,8 @@
     { id: 'theatre', label: 'Театры', kinds: ['theatre', 'puppet_theatre'] },
     { id: 'museum', label: 'Музеи', kinds: ['museum'] },
     { id: 'bar', label: 'Бары', kinds: ['bar'] },
+    { id: 'karaoke', label: 'Караоке', kinds: ['karaoke'] },
+    { id: 'entertainment', label: 'Развлечения', kinds: ['entertainment'] },
     { id: 'concert', label: 'Концертные залы', kinds: ['concert_hall'] },
     { id: 'house', label: 'ДК и центры', kinds: ['culture_house', 'culture_center', 'folk_house'] },
     { id: 'sport', label: 'Спорткомплексы', kinds: ['sport_palace'] },

@@ -154,6 +154,8 @@ def main() -> int:
             return event["id"], ""
         if "kassir.ru" in url:
             return event["id"], kassir_text(page)
+        if "gulliver.ktko45.ru" in url:
+            return event["id"], page_text(page, "//div[contains(@class,'performance-content-item')]//div[contains(@class,'col-md-7')]//p") or description_from(page)
         if "drama.ktko45.ru" in url:
             return event["id"], page_text(page, "//div[contains(@class,'repertoire-detail__text')]") or description_from(page)
         if "filarmonia.ktko45.ru" in url:

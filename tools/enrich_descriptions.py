@@ -95,14 +95,14 @@ def description_from(page: str) -> str:
     return ""
 
 
-def kassir_text(page: str) -> str:
-    """Описание события с Kassir.ru: берём полный текст блока контента, а не SEO-мета."""
+def page_text(page: str, xpath: str) -> str:
+    """Полный текст блока страницы с сохранением абзацев."""
     try:
         tree = lxml_html.fromstring(page)
     except Exception:
         return ""
     best = ""
-    for node in tree.xpath("//div[contains(@class,'content-block')]"):
+    for node in tree.xpath(xpath):
         raw = etree.tostring(node, encoding="unicode")
         raw = re.sub(r"<br\s*/?>", "\n", raw)
         raw = re.sub(r"</(p|div|li|h[1-6]|tr)>", "\n", raw)
@@ -112,6 +112,11 @@ def kassir_text(page: str) -> str:
         if len(text) > len(best):
             best = text
     return best[:MAX_DESC]
+
+
+def kassir_text(page: str) -> str:
+    """Описание события с Kassir.ru: берём полный текст блока контента, а не SEO-мета."""
+    return page_text(page, "//div[contains(@class,'content-block')]")
 
 
 def main() -> int:
@@ -127,7 +132,9 @@ def main() -> int:
         desc = (e.get("description") or "").strip()
         src = e.get("source_url") or ""
         seo_meta = "kassir.ru" in src and ("купить билеты" in desc.lower() or len(desc) < 400)
-        return not desc or len(desc) >= 600 or seo_meta
+        fragment = desc.startswith(("Режиссёр", "Премьерный показ", "Стоимость:"))
+        short_local = ("drama.ktko45.ru" in src or "filarmonia.ktko45.ru" in src) and len(desc) < 300
+        return not desc or len(desc) >= 600 or seo_meta or fragment or short_local
 
     if args.refresh:
         missing = [e for e in events if needs_refresh(e)]
@@ -147,6 +154,10 @@ def main() -> int:
             return event["id"], ""
         if "kassir.ru" in url:
             return event["id"], kassir_text(page)
+        if "drama.ktko45.ru" in url:
+            return event["id"], page_text(page, "//div[contains(@class,'repertoire-detail__text')]") or description_from(page)
+        if "filarmonia.ktko45.ru" in url:
+            return event["id"], page_text(page, "//div[contains(@class,'tob-description-text')]") or description_from(page)
         return event["id"], description_from(page)
 
     found = {}

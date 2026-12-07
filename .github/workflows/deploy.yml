@@ -1,0 +1,75 @@
+﻿name: Deploy site to VPS
+
+# Публикация сайта при пуше в main.
+# Секреты репозитория (Settings → Secrets and variables → Actions):
+#   VPS_HOST      — IP или домен сервера, например 85.198.101.95
+#   VPS_USER      — пользователь SSH (root)
+#   VPS_SSH_KEY   — приватный ключ целиком (-----BEGIN ... KEY-----)
+#   SITE_DOMAIN   — домен для проверки, например afisha-kurgan.ru
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "tools/build_data.py"
+      - "tools/deploy/ci_stage.py"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-afisha-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Собрать data.js из events.json
+        run: python tools/build_data.py
+
+      - name: Подготовить файлы с меткой сборки
+        run: python tools/deploy/ci_stage.py --out build/app
+
+      - name: Настроить SSH
+        env:
+          VPS_HOST: "${{ secrets.VPS_HOST }}"
+          VPS_SSH_KEY: "${{ secrets.VPS_SSH_KEY }}"
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Залить сайт на VPS
+        env:
+          VPS_HOST: "${{ secrets.VPS_HOST }}"
+          VPS_USER: "${{ secrets.VPS_USER || 'root' }}"
+        run: |
+          rsync -az --delete --checksum \
+            --exclude 'uploads/' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            build/app/ "$VPS_USER@$VPS_HOST:/var/www/afisha/"
+
+      - name: Права и проверка
+        env:
+          VPS_HOST: "${{ secrets.VPS_HOST }}"
+          VPS_USER: "${{ secrets.VPS_USER || 'root' }}"
+          SITE_DOMAIN: "${{ secrets.SITE_DOMAIN }}"
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" \
+            "chown -R www-data:www-data /var/www/afisha"
+
+          echo "Проверяю https://$SITE_DOMAIN/health.txt"
+          curl -fsS --retry 5 --retry-delay 3 "https://$SITE_DOMAIN/health.txt"
+
+      - name: Итог
+        run: echo "Опубликовано https://${{ secrets.SITE_DOMAIN }}/"

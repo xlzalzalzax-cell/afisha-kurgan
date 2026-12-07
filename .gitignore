@@ -12,3 +12,6 @@ Thumbs.db
 
 # Локальные инструменты
 tools/bin/
+
+# Артефакты CI
+build/

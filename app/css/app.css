@@ -2697,13 +2697,13 @@ html.theme-dark .weather-band .wb-glow,
   border-radius: 14px;
 }
 .pcard__poster { aspect-ratio: 4 / 5; }
-.pcard__body { padding: 8px 9px 10px; gap: 3px; }
-.pcard__title { font-size: 13px; line-height: 1.22; }
-.pcard__meta { font-size: 10.5px; line-height: 1.25; }
+.pcard__body { padding: 9px 10px 11px; gap: 4px; }
+.pcard__title { font-size: 14.5px; line-height: 1.22; }
+.pcard__meta { font-size: 12px; line-height: 1.28; }
 .pcard__meta--venue { color: var(--muted); }
-.pcard__price { font-size: 13px; }
+.pcard__price { font-size: 15px; }
 .pcard__date { left: 6px; top: 6px; padding: 2px 6px; font-size: 10px; border-radius: 7px; }
 .pcard__fav { width: 28px; height: 28px; top: 6px; right: 6px; }
 .pcard__fav svg { width: 14px; height: 14px; }
 
-.pcard__price--unknown { font-size: 10px; font-weight: 600; color: var(--muted); }
+.pcard__price--unknown { font-size: 11px; font-weight: 600; color: var(--muted); }

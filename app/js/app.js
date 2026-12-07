@@ -450,7 +450,7 @@
     const content = el.list.clientWidth - 32;
     if (content <= 0) return;
     const column = (content - 16) / 3;
-    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 120)}px`);
+    el.list.style.setProperty('--pcard-h', `${Math.round(column * 1.25 + 122)}px`);
   }
 
   function renderList() {

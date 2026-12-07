@@ -388,7 +388,10 @@
              onerror="this.remove()">`
       : '';
     const when = S.periodLabel(e, state.now) || S.fmtDayShort(e.date_start);
-    const price = e.is_free ? 'Бесплатно' : (e.price_min != null ? `от ${e.price_min} ₽` : '');
+    const price = e.is_free ? 'Бесплатно'
+      : e.price_min != null ? `от ${e.price_min} ₽`
+        : (e.ticket_url ? 'Цена на сайте' : '');
+    const priceClass = price === 'Цена на сайте' ? ' pcard__price--unknown' : '';
     const parts = S.parts(e.date_start);
     const dateBadge = `${parts.d} ${S.MONTHS[parts.m - 1].slice(0, 3)}`;
     return `<div class="pcard" role="button" tabindex="0" data-event="${esc(e.id)}" aria-label="${esc(e.title)}">
@@ -399,8 +402,9 @@
       </span>
       <span class="pcard__body">
         <span class="pcard__title">${esc(e.title)}</span>
-        <span class="pcard__meta">${esc(when)} · ${esc(S.eventTime(e))} · ${esc(S.venueName(e))}</span>
-        ${price ? `<span class="pcard__price">${esc(price)}</span>` : ''}
+        <span class="pcard__meta pcard__meta--when">${esc(when)} · ${esc(S.eventTime(e))}</span>
+        <span class="pcard__meta pcard__meta--venue">${esc(S.venueName(e))}</span>
+        ${price ? `<span class="pcard__price${priceClass}">${esc(price)}</span>` : ''}
       </span>
     </div>`;
   }
@@ -466,10 +470,7 @@
         parts.push(head(meta[0], meta[1], events.length));
         parts.push(...events.map((x) => productCardHTML(x)));
       } else {
-        for (const g of S.groupByDay(events, state.now)) {
-          parts.push(head(g.date, g.label, `${g.items.length} ${S.plural(g.items.length, 'событие', 'события', 'событий')}`));
-          parts.push(...g.items.map((x) => productCardHTML(x)));
-        }
+        parts.push(...events.map((x) => productCardHTML(x)));
       }
       el.list.innerHTML = parts.join('');
       return;

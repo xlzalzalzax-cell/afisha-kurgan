@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T02:33:21+05:00",
-  "events_total": 134,
+  "generated_at": "2026-12-08T03:14:58+05:00",
+  "events_total": 143,
   "venues_total": 25,
-  "ticket_links": 133
+  "ticket_links": 142
  },
  "venues": [
   {
@@ -99,6 +99,29 @@ window.AFISHA_DATA = {
    "accent": "#1f6fb2",
    "status": "published",
    "hours": "ежедневно 10:00–00:00"
+  },
+  {
+   "id": "ven-cinema-rossiya",
+   "name": "Кинотеатр «Россия»",
+   "short_name": "Кинотеатр «Россия»",
+   "map_label": "Россия",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Володарского, 75",
+   "lat": 55.4391453,
+   "lng": 65.3386601,
+   "halls": [
+    "Большой зал",
+    "Малый зал"
+   ],
+   "phone": "+7 (3522) 605-250",
+   "site_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4391453,65.3386601&rtt=auto",
+   "description": "Главный кинотеатр Зауралья: премьеры, российское и зарубежное кино, детские сеансы.",
+   "photo_url": null,
+   "accent": "#c0392b",
+   "status": "published",
+   "hours": "ежедневно 9:00–21:00"
   },
   {
    "id": "ven-dkzh",
@@ -278,29 +301,6 @@ window.AFISHA_DATA = {
    "accent": "#8e44ad",
    "status": "published",
    "hours": "ежедневно 10:00–22:00"
-  },
-  {
-   "id": "ven-cinema-rossiya",
-   "name": "Кинотеатр «Россия»",
-   "short_name": "Кинотеатр «Россия»",
-   "map_label": "Россия",
-   "kind": "cinema",
-   "kind_label": "Кинотеатр",
-   "address": "ул. Володарского, 75",
-   "lat": 55.4391453,
-   "lng": 65.3386601,
-   "halls": [
-    "Большой зал",
-    "Малый зал"
-   ],
-   "phone": "+7 (3522) 605-250",
-   "site_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4391453,65.3386601&rtt=auto",
-   "description": "Главный кинотеатр Зауралья: премьеры, российское и зарубежное кино, детские сеансы.",
-   "photo_url": null,
-   "accent": "#c0392b",
-   "status": "published",
-   "hours": "ежедневно 9:00–21:00"
   },
   {
    "id": "ven-gckid",
@@ -933,6 +933,33 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-rossiya-171a4573",
+   "title": "Дворняшка",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T09:50:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: мультфильм, комедия, приключения, семейный. Сеансы сегодня: 09:50.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-qt-2026-12-08-682135025",
    "title": "Воробьишко",
    "genre": "Спектакль",
@@ -963,6 +990,33 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-rossiya-e63db679",
+   "title": "Тайная комната и чудо света",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T10:00:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: анимация. Сеансы сегодня: 10:00.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-ultra-be05403a",
    "title": "Мазерати",
    "genre": "Кино",
@@ -978,7 +1032,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "age_limit": "18+",
    "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: биография. Продолжительность: 1 ч 38 мин. Сеансы сегодня: 10:15 · 12:15 · 21:05 · 23:10.",
-   "image_url": "https://s2ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
+   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
    "ticket_url": "https://kurgan.ultra-cinema.ru/film/24738",
    "ticket_partner": "Ultra Cinema",
    "source": "ultra-cinema",
@@ -1098,6 +1152,60 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-rossiya-2c2dfdf2",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T11:30:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: семейный, приключения. Сеансы сегодня: 11:30.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-ecdc70e6",
+   "title": "Ведьмин лес",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T11:40:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: мультфильм, фэнтези. Сеансы сегодня: 11:40.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-ultra-ead34178",
    "title": "Александр I",
    "genre": "Кино",
@@ -1145,6 +1253,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Ultra Cinema",
    "source": "ultra-cinema",
    "source_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-b8296439",
+   "title": "Дива",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T13:10:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: драма, фэнтези. Сеансы сегодня: 13:10.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
    "tags": [
     "Кино"
    ],
@@ -1210,6 +1345,87 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-rossiya-b2fbf050",
+   "title": "Александр I",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T14:10:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: документально-художественный. Сеансы сегодня: 14:10.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-2880a826",
+   "title": "Очень сказочные дела (Прокатная версия)",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T15:40:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: комедия, фэнтези. Сеансы сегодня: 15:40 · 19:50.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-347ebf36",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T16:10:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: приключения, фэнтези, триллер. Сеансы сегодня: 16:10 · 19:10.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-ultra-8aa583e4",
    "title": "Гарри Поттер и Дары Смерти: Часть 2 предс.обсл.&Взгляд северного ветра Взгляд северного ветра",
    "genre": "Кино",
@@ -1251,12 +1467,39 @@ window.AFISHA_DATA = {
    "price_max": 370,
    "is_free": false,
    "age_limit": "12+",
-   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: фэнтези, приключения, комедия. Продолжительность: 2 ч . Сеансы сегодня: 17:40 · 22:30.",
+   "description": "Фильм в прокате кинотеатра Ultra Cinema. Жанр: фэнтези, приключения, комедия. Продолжительность: 2 ч. Сеансы сегодня: 17:40 · 22:30.",
    "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
    "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
    "ticket_partner": "Ultra Cinema",
    "source": "ultra-cinema",
    "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-d7ea8d5c",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-08T18:00:00+05:00",
+   "date_end": "2026-12-08T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Россия». Жанр: биография, драма, спорт. Сеансы сегодня: 18:00.",
+   "image_url": null,
+   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
    "tags": [
     "Кино"
    ],

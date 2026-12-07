@@ -19,6 +19,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from lxml import etree
 from lxml import html as lxml_html
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,6 +95,25 @@ def description_from(page: str) -> str:
     return ""
 
 
+def kassir_text(page: str) -> str:
+    """Описание события с Kassir.ru: берём полный текст блока контента, а не SEO-мета."""
+    try:
+        tree = lxml_html.fromstring(page)
+    except Exception:
+        return ""
+    best = ""
+    for node in tree.xpath("//div[contains(@class,'content-block')]"):
+        raw = etree.tostring(node, encoding="unicode")
+        raw = re.sub(r"<br\s*/?>", "\n", raw)
+        raw = re.sub(r"</(p|div|li|h[1-6]|tr)>", "\n", raw)
+        text = lxml_html.fromstring("<div>" + raw + "</div>").text_content()
+        lines = [" ".join(line.split()) for line in text.splitlines()]
+        text = "\n\n".join(line for line in lines if line)
+        if len(text) > len(best):
+            best = text
+    return best[:MAX_DESC]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
@@ -103,9 +123,14 @@ def main() -> int:
 
     data = json.loads(EVENTS.read_text(encoding="utf-8"))
     events = data["events"]
+    def needs_refresh(e: dict) -> bool:
+        desc = (e.get("description") or "").strip()
+        src = e.get("source_url") or ""
+        seo_meta = "kassir.ru" in src and ("купить билеты" in desc.lower() or len(desc) < 400)
+        return not desc or len(desc) >= 600 or seo_meta
+
     if args.refresh:
-        missing = [e for e in events if not (e.get("description") or "").strip()
-                   or len((e.get("description") or "")) >= 600]
+        missing = [e for e in events if needs_refresh(e)]
     else:
         missing = [e for e in events if not (e.get("description") or "").strip()]
     if args.limit:
@@ -120,6 +145,8 @@ def main() -> int:
         page = fetch(url)
         if not page:
             return event["id"], ""
+        if "kassir.ru" in url:
+            return event["id"], kassir_text(page)
         return event["id"], description_from(page)
 
     found = {}

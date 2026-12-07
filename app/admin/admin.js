@@ -392,6 +392,11 @@
     form.tags.value = (record.tags || []).join(', ');
     form.ticket_url.value = record.ticket_url || '';
     form.description.value = record.description || '';
+    if (form.performers) {
+      form.performers.value = (record.performers || [])
+        .map((p) => [p.name, p.role, p.genre, p.note].filter(Boolean).join(' | '))
+        .join('\n');
+    }
     if (form.announce) form.announce.value = record.announce || '';
     renderGenreBox(record.genres || []);
 
@@ -409,6 +414,18 @@
   function closeEditor() {
     $('#editor').hidden = true;
     state.editing = null;
+  }
+
+  function parsePerformers(text) {
+    return String(text || '').split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .slice(0, 20)
+      .map((line) => {
+        const parts = line.split('|').map((p) => p.trim());
+        return { name: parts[0] || '', role: parts[1] || '', genre: parts[2] || '', note: parts[3] || '' };
+      })
+      .filter((p) => p.name);
   }
 
   function readForm() {
@@ -430,6 +447,7 @@
       genres: readGenres(),
       ticket_url: form.ticket_url.value,
       description: form.description.value,
+      performers: parsePerformers(form.performers ? form.performers.value : ''),
       announce: form.announce ? form.announce.value : '',
     };
   }

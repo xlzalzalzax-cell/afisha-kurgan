@@ -1978,6 +1978,20 @@
     return names[e.source] || e.source;
   }
 
+  function performersHTML(e) {
+    const list = Array.isArray(e.performers) ? e.performers.filter((p) => p && p.name) : [];
+    if (!list.length) return '';
+    return `<div class="desc-box performers">
+      <div class="desc-box__label">Исполнители</div>
+      ${list.map((p) => `<div class="performer">
+        <b>${esc(p.name)}</b>
+        ${p.role ? `<span class="performer__role">${esc(p.role)}</span>` : ''}
+        ${p.genre ? `<span class="performer__genre">${esc(p.genre)}</span>` : ''}
+        ${p.note ? `<p>${esc(p.note)}</p>` : ''}
+      </div>`).join('')}
+    </div>`;
+  }
+
   function openEventSheet(e) {
     const v = S.eventVenue(e);
     const img = e.image_url
@@ -2011,6 +2025,7 @@
         ${tags ? `<div class="tagline" style="margin-bottom:12px">${tags}</div>` : ''}
         <div class="section-label">Информация</div>
         ${metaGrid(e)}
+        ${performersHTML(e)}
         ${e.description ? `<div class="desc-box"><div class="desc-box__label">Описание</div><p class="desc">${esc(e.description)}</p></div>` : ''}
         <div class="section-label">Дополнительно</div>
         <div class="rows">

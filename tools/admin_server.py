@@ -44,7 +44,7 @@ SESSION_TTL = 12 * 3600
 EDITABLE = (
     "title", "genre", "genres", "date_start", "venue_id", "hall", "price_min", "price_max",
     "is_free", "age_limit", "description", "ticket_url", "ticket_partner",
-    "image_url", "source_url", "tags", "announce",
+    "image_url", "source_url", "tags", "announce", "performers",
 )
 
 LOCK = threading.Lock()
@@ -599,6 +599,26 @@ class Store:
                 if isinstance(value, str):
                     value = [t.strip() for t in value.split(",") if t.strip()]
                 value = [str(t).strip() for t in (value or []) if str(t).strip()]
+            elif key == "performers":
+                rows = value
+                if isinstance(value, str):
+                    rows = [line.split("|") for line in value.splitlines() if line.strip()]
+                cleaned = []
+                for row in (rows or [])[:20]:
+                    if isinstance(row, dict):
+                        name = str(row.get("name") or "").strip()
+                        role = str(row.get("role") or "").strip()
+                        genre = str(row.get("genre") or "").strip()
+                        note = str(row.get("note") or "").strip()
+                    else:
+                        parts = [str(p).strip() for p in row]
+                        parts += [""] * (4 - len(parts))
+                        name, role, genre, note = parts[:4]
+                    if not name:
+                        continue
+                    cleaned.append({"name": name[:120], "role": role[:120],
+                                    "genre": genre[:80], "note": note[:300]})
+                value = cleaned
             elif isinstance(value, str):
                 value = value.strip() or None
             out[key] = value

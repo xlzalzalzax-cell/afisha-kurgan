@@ -367,13 +367,21 @@
   }
 
   function venueEvents(venueId, now) {
-    return ALL_EVENTS.filter((e) => e.venue_id === venueId && !isPast(e.date_start, now));
+    const today = nowParts(now || new Date()).key;
+    return ALL_EVENTS.filter((e) => {
+      if (e.venue_id !== venueId) return false;
+      // Выставка/фестиваль идёт до date_end — она ещё актуальна, даже если началась раньше.
+      const endDay = (e.date_end || e.date_start || '').slice(0, 10);
+      return endDay >= today;
+    });
   }
 
   function venueCounts(now) {
     const counts = new Map();
+    const today = nowParts(now || new Date()).key;
     for (const e of ALL_EVENTS) {
-      if (isPast(e.date_start, now)) continue;
+      const endDay = (e.date_end || e.date_start || '').slice(0, 10);
+      if (endDay < today) continue;
       counts.set(e.venue_id, (counts.get(e.venue_id) || 0) + 1);
     }
     return counts;

@@ -45,6 +45,7 @@ def main() -> int:
     ap.add_argument("--file", default=str(DRAFTS))
     ap.add_argument("--source", default="vk")
     ap.add_argument("--api-prefix", default="/admin/api")
+    ap.add_argument("--replace-source", action="store_true")
     args = ap.parse_args()
 
     base = args.url.rstrip("/")
@@ -79,7 +80,7 @@ def main() -> int:
 
     try:
         result = post_json(base + args.api_prefix + "/drafts/import",
-                           {"source": args.source, "events": events},
+                           {"source": args.source, "events": events, "replace_source": args.replace_source},
                            {"X-Admin-Token": token})
     except Exception as exc:  # noqa: BLE001
         print(f"не удалось импортировать черновики: {exc}")

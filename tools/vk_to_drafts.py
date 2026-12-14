@@ -66,15 +66,19 @@ PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORE
 FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
 
 WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
-REPORT_RE = re.compile(r"прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
-PROMO_RE = re.compile(r"скидк|распродаж|чёрная пятница|черная пятница|акци[яи]|бонус|кэшбэк|кешбэк|товар|магазин|покупк|доставк|ваканси|трудоустройств|коллекц[ия]|гардероб|обув|одежд|парфюм|витрин|заказ|подборк|подарк|розыгрыш|лотере|приз|пожарн|безопасност|гирлянд", re.IGNORECASE)
+REPORT_RE = re.compile(r"наполнен|наполнилась|прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
+PROMO_RE = re.compile(r"корпоратив|скидк|распродаж|чёрная пятница|черная пятница|акци[яи]|бонус|кэшбэк|кешбэк|товар|магазин|покупк|доставк|ваканси|трудоустройств|коллекц[ия]|гардероб|обув|одежд|парфюм|витрин|заказ|подборк|подарк|розыгрыш|лотере|приз|пожарн|безопасност|гирлянд", re.IGNORECASE)
 STRONG_EVENT_RE = re.compile(r"концерт|спектакл|выставк|фестивал|мастер-класс|экскурси|представлени|ярмарк|лекци|встреч|премьер|показ|квест|баттл|турнир|чемпионат|цирк|театральн|выступлени", re.IGNORECASE)
 GREETING_RE = re.compile(r"поздравляем|с праздником|с днём|спасибо", re.IGNORECASE)
+PARTICIPANT_RE = re.compile(r"знакомить вас с участниками|продолжаем знакомить|рассказываем ещё о|сегодня в центре внимания|на ярмарке вы сможете|также на ярмарке|подробности, участники|книжно-культурный центр", re.IGNORECASE)
+INVITE_RE = re.compile(r"приглашаем|приглашает|вход свободн|вход по|билет|запис[ьа]|регистрац|начало|старт|состоится|пройдёт|пройдет|ждём|ждем", re.IGNORECASE)
+DIGEST_RE = re.compile(r"важные даты|собрали для вас|календарь|дайджест|афиша на|афиша месяца|афиша декабря|афиша выходных|рубрика|будни краеведческого", re.IGNORECASE)
+HEADER_RE = re.compile(r"^\s*(официальное сообщество|действия|запись закреплена|показать ещё|показать еще)\s*$", re.IGNORECASE)
 JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
-                        r"^\d+[\s\d.,:]*$|^[\W_]+$|^ещё \d+ автор|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
+                        r"^\d+[\s\d.,:]*$|^[\W_]+$|^ещё \d+ автор|^сначала|^\d+\s*(?:д|ч|мин)\s*назад|\bназад$|^телефон|^подробности|^рубрика|^будни|^на ярмарке|^также на ярмарке|^и, конечно|^в программе|^мы с радостью|^от\s+[А-ЯЁа-яё]|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
 
 
-def clean(text: str) -> str:
+def clean(text: str, source_name: str = "") -> str:
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"#\S+", "", text)
     text = re.sub(r"[ \t]+", " ", text)
@@ -82,9 +86,27 @@ def clean(text: str) -> str:
         "действия", "официальное сообщество", "запись закреплена",
         "показать ещё", "показать еще", "выбор реакции",
         "написать комментарий...", "отправить реакцию «лайк»",
+        "курганский областной дом народного творчества",
+        "курганское областное музейное объединение",
+        "краеведческий музей",
     }
+    source_norm = re.sub(r"[^a-zа-яё0-9]+", "", source_name.lower())
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    return "\n".join(line for line in lines if line.lower() not in noise)
+    result = []
+    for index, line in enumerate(lines):
+        low = line.lower()
+        if low in noise:
+            continue
+        if 'qtickets' in low or '.events/' in low or '.ru/' in low or '.com/' in low:
+            continue
+        if index < 3:
+            line_norm = re.sub(r"[^a-zа-яё0-9]+", "", low)
+            if line_norm in {re.sub(r"[^a-zа-яё0-9]+", "", n) for n in noise}:
+                continue
+            if source_norm and source_norm in line_norm and len(line) < 90:
+                continue
+        result.append(line)
+    return "\n".join(result)
 
 
 def month_number(word: str) -> int | None:
@@ -249,29 +271,41 @@ def parse_time(text: str) -> tuple[int, int] | None:
 
 
 def pick_title(text: str, source_name: str = "") -> str:
-    lines = [line.strip("«»\"' —-") for line in text.splitlines() if line.strip()]
+    lines = [line.strip("«»\"' —-•") for line in text.splitlines() if line.strip()]
     skip_names = {source_name.lower(), "курганский областной дом народного творчества",
                   "курганское областное музейное объединение", "краеведческий музей"}
+    source_norm = re.sub(r"[^a-zа-яё0-9]+", "", source_name.lower())
 
     def suitable(line: str) -> bool:
         if len(line) < 8 or len(line) > 120:
+            return False
+        if line.endswith(":"):
             return False
         if JUNK_TITLE.search(line):
             return False
         if line.lower() in skip_names:
             return False
+        if source_norm:
+            line_norm = re.sub(r"[^a-zа-яё0-9]+", "", line.lower())
+            if source_norm in line_norm and len(line) < 100:
+                return False
         if DATE_TEXT.search(line) or DATE_NUM.search(line) or TIME_RE.search(line):
             return False
         if PRICE_RE.search(line) or FREE_RE.search(line):
             return False
+        if re.search(r"^(спасибо|поздравляем|с праздником|с днём|дорогие|уважаемые|внимание)\b", line, re.IGNORECASE):
+            return False
         return True
 
-    for line in lines[:8]:
-        if suitable(line) and EVENT_WORDS.search(line):
+    candidates = [line for line in lines[:10] if suitable(line)]
+    for line in candidates:
+        if STRONG_EVENT_RE.search(line):
             return line
-    for line in lines[:6]:
-        if suitable(line):
+    for line in candidates:
+        if EVENT_WORDS.search(line):
             return line
+    for line in candidates[:6]:
+        return line
     return lines[0][:100] if lines else ""
 
 
@@ -324,7 +358,7 @@ def detect_venue(text: str) -> str | None:
 
 
 def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
-    text = clean((post.get("text") or "") + "\n" + (post.get("ocr_text") or ""))
+    text = clean((post.get("text") or "") + "\n" + (post.get("ocr_text") or ""), source.get("name") or "")
     if not text:
         return None, "пустой текст"
 
@@ -356,8 +390,29 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
     if REPORT_RE.search(text):
         return None, "новостной отчёт, а не анонс"
 
-    if (PROMO_RE.search(text) or GREETING_RE.search(text)) and not STRONG_EVENT_RE.search(text):
-        return None, "реклама или поздравление, а не анонс"
+    if DIGEST_RE.search(text):
+        return None, "общая афиша или подборка, а не отдельное событие"
+
+    if PARTICIPANT_RE.search(text):
+        return None, "пост об участнике или подробностях, а не отдельное событие"
+
+    strong = bool(STRONG_EVENT_RE.search(text))
+    promo = bool(PROMO_RE.search(text))
+    greeting = bool(GREETING_RE.search(text))
+    invite = bool(INVITE_RE.search(text))
+    detected_venue = detect_venue(text)
+    context = bool(clock or price_match or free or invite or detected_venue)
+    if greeting and not invite:
+        return None, "поздравление, а не анонс"
+    if promo and not strong:
+        return None, "реклама или памятка, а не анонс"
+    if promo and not invite:
+        return None, "рекламный анонс без приглашения"
+    if not strong:
+        if not context:
+            return None, "слабое слово события без подтверждения"
+        if promo:
+            return None, "реклама или памятка, а не анонс"
 
     if clock:
         hour, minute = clock

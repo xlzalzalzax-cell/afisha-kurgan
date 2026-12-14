@@ -880,6 +880,12 @@ class Api:
             return 400, {"error": "нужен список events"}
         source = str(body.get("source") or "vk").strip()[:40] or "vk"
         drafts = self.store.drafts()
+        replace_source = bool(body.get("replace_source"))
+        removed = 0
+        if replace_source:
+            before = len(drafts)
+            drafts = [d for d in drafts if str(d.get("source") or "") != source]
+            removed = before - len(drafts)
         published = self.store.published()
         known_ids = {d.get("id") for d in drafts} | {e.get("id") for e in published}
         known_keys = {(str(d.get("title") or "").strip().lower(),
@@ -918,9 +924,9 @@ class Api:
             write_json(self.store.drafts_path, {"generated_at": now_iso(), "count": len(drafts),
                                                 "events": drafts})
         self.store.log("import_drafts", {"source": source, "accepted": len(accepted),
-                                         "skipped": len(skipped)}, user)
+                                         "skipped": len(skipped), "removed": removed}, user)
         return 200, {"ok": True, "accepted": len(accepted), "skipped": skipped,
-                     "total": len(drafts)}
+                     "removed": removed, "total": len(drafts)}
 
     def suggest(self, body: dict) -> tuple[int, dict]:
         """Публичная предложка: заявка от жителя попадает в черновики на проверку."""

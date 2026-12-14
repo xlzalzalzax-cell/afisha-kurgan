@@ -2,9 +2,9 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T22:20:02+05:00",
-  "events_total": 183,
-  "venues_total": 27,
+  "generated_at": "2026-12-14T22:31:52+05:00",
+  "events_total": 207,
+  "venues_total": 31,
   "ticket_links": 137
  },
  "venues": [
@@ -165,6 +165,48 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 10:00–22:00"
   },
   {
+   "id": "ven-museum-history",
+   "name": "Музей истории города Кургана",
+   "short_name": "Музей истории Кургана",
+   "map_label": "Музей истории",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Куйбышева, 59",
+   "lat": 55.4347098,
+   "lng": 65.3486488,
+   "halls": [],
+   "phone": null,
+   "site_url": "https://komo45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4347098,65.3486488&rtt=auto",
+   "description": "Музей истории города Кургана: экспозиции об истории города, выставки, лекции и мастер-классы; здесь работает Усадьба Деда Мороза.",
+   "photo_url": null,
+   "accent": "#7a4b3a",
+   "status": "published"
+  },
+  {
+   "id": "ven-sovremennik",
+   "name": "Центр культуры и досуга «Современник»",
+   "short_name": "Современник",
+   "map_label": "Современник",
+   "kind": "culture_center",
+   "kind_label": "Центр культуры",
+   "address": "3-й микрорайон, 25",
+   "lat": 55.4634256,
+   "lng": 65.2659033,
+   "halls": [
+    "Большой зал"
+   ],
+   "phone": "+7 (3522) 47-90-90",
+   "site_url": "https://vk.ru/sovremennikkurgan",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4634256,65.2659033&rtt=auto",
+   "description": "Крупный культурный центр Заозёрного: концерты, кино, детские программы. Афиша — в сообществе ВК.",
+   "photo_url": null,
+   "accent": "#7d4a8f",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00",
+   "hours": "пн–пт 8:30–17:30, обед 12:00–13:00"
+  },
+  {
    "id": "ven-troitskaya",
    "name": "Троицкая площадь",
    "short_name": "Троицкая площадь",
@@ -206,6 +248,72 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 10:00–00:00"
   },
   {
+   "id": "ven-decembrists",
+   "name": "Дом-музей декабристов",
+   "short_name": "Дом-музей декабристов",
+   "map_label": "Дом-музей декабристов",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Климова, 80а",
+   "lat": 55.4346063,
+   "lng": 65.3534952,
+   "halls": [],
+   "phone": null,
+   "site_url": "https://komo45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4346063,65.3534952&rtt=auto",
+   "description": "Мемориальный дом-музей декабристов в Кургане: выставки, экскурсии, концерты и новогодние программы.",
+   "photo_url": null,
+   "accent": "#4a6b7a",
+   "status": "published"
+  },
+  {
+   "id": "ven-gdk-gorkogo",
+   "name": "Городской Дом культуры им. М. Горького",
+   "short_name": "ГДК им. Горького",
+   "map_label": "Горького",
+   "kind": "culture_house",
+   "kind_label": "Дом культуры",
+   "address": "ул. Дзержинского, 1А",
+   "lat": 55.4524111,
+   "lng": 65.3233614,
+   "halls": [
+    "Зрительный зал"
+   ],
+   "phone": "+7 (3522) 25-77-32",
+   "site_url": "https://vk.ru/dk.gorky",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4524111,65.3233614&rtt=auto",
+   "description": "Дом культуры в северной части города: концерты, кружки, детские программы. Афиша — в сообществе ВК.",
+   "photo_url": null,
+   "accent": "#8f4a7d",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной",
+   "hours": "пн–пт 9:00–21:00"
+  },
+  {
+   "id": "ven-kohm",
+   "name": "Курганский областной художественный музей им. Г. А. Травникова",
+   "short_name": "Художественный музей",
+   "map_label": "Художественный",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Максима Горького, 129",
+   "lat": 55.4410115,
+   "lng": 65.3535482,
+   "halls": [
+    "Основная экспозиция",
+    "Выставочные залы"
+   ],
+   "phone": "+7 (3522) 46-55-63",
+   "site_url": "https://kohm.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4410115,65.3535482&rtt=auto",
+   "description": "Постоянная экспозиция русского искусства и временные выставки. Работает ежедневно, касса до 17:30.",
+   "photo_url": null,
+   "accent": "#8a6a3f",
+   "status": "published",
+   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
+   "hours_short": "10:00–18:00, пт до 19:00"
+  },
+  {
    "id": "ven-dkzh",
    "name": "Дворец культуры железнодорожников",
    "short_name": "ДКЖ",
@@ -227,6 +335,95 @@ window.AFISHA_DATA = {
    "status": "published",
    "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30",
    "hours": "пн–пт 9:00–18:00, перерыв 12:30–13:30"
+  },
+  {
+   "id": "ven-kraeved",
+   "name": "Курганский областной краеведческий музей",
+   "short_name": "Краеведческий музей",
+   "map_label": "Краеведческий",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Пушкина, 137",
+   "lat": 55.4405133,
+   "lng": 65.3373662,
+   "halls": [
+    "Постоянная экспозиция"
+   ],
+   "phone": "+7 (3522) 46-65-60",
+   "site_url": "https://komo45.ru/museums/kraevedceskii-muzei/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4405133,65.3373662&rtt=auto",
+   "description": "Краеведческая экспозиция об истории Зауралья. Закрыт на капитальный ремонт — следите за новостями музея.",
+   "photo_url": null,
+   "accent": "#5b6b7a",
+   "status": "published",
+   "temporarily_closed": false,
+   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
+   "hours_short": "10:00–18:00, пт до 19:00"
+  },
+  {
+   "id": "ven-kyukhelbekera",
+   "name": "Дом-музей В. К. Кюхельбекера",
+   "short_name": "Дом-музей Кюхельбекера",
+   "map_label": "Дом-музей Кюхельбекера",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Куйбышева, 19",
+   "lat": 55.4310046,
+   "lng": 65.3408426,
+   "halls": [],
+   "phone": null,
+   "site_url": "https://komo45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4310046,65.3408426&rtt=auto",
+   "description": "Дом-музей декабриста В. К. Кюхельбекера: экспозиции, экскурсии, музыкальные и новогодние программы.",
+   "photo_url": null,
+   "accent": "#5b4a7a",
+   "status": "published"
+  },
+  {
+   "id": "ven-sputnik",
+   "name": "Центр культуры и досуга «Спутник»",
+   "short_name": "Спутник",
+   "map_label": "Спутник",
+   "kind": "culture_center",
+   "kind_label": "Центр культуры",
+   "address": "ул. Карбышева, 12А (Рябково)",
+   "lat": 55.4881661,
+   "lng": 65.3162447,
+   "halls": [
+    "Зрительный зал"
+   ],
+   "phone": "+7 (3522) 43-59-48",
+   "site_url": "http://centrsputnik45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4881661,65.3162447&rtt=auto",
+   "description": "Центр культуры и досуга в Рябково: концерты, кружки и праздники для жителей северных микрорайонов.",
+   "photo_url": null,
+   "accent": "#8f4a4a",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00",
+   "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
+  },
+  {
+   "id": "ven-cheremushki",
+   "name": "Культурный центр «Черёмушки»",
+   "short_name": "Черёмушки",
+   "map_label": "Черёмушки",
+   "kind": "culture_center",
+   "kind_label": "Культурный центр",
+   "address": "мкр. Черёмухово, ул. Октябрьская, 1",
+   "lat": 55.3536611,
+   "lng": 65.2504448,
+   "halls": [
+    "Зрительный зал"
+   ],
+   "phone": null,
+   "site_url": "https://vk.ru/club194731933",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.3536611,65.2504448&rtt=auto",
+   "description": "Культурный центр в микрорайоне Черёмухово: концерты, кружки и праздники для жителей южной части города.",
+   "photo_url": null,
+   "accent": "#6d7a4a",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–20:00",
+   "hours": "пн–пт 9:00–20:00"
   },
   {
    "id": "ven-dkm",
@@ -277,54 +474,6 @@ window.AFISHA_DATA = {
    "office_hours": "администрация: пн–пт 9:00–18:00, обед 13:00–14:00"
   },
   {
-   "id": "ven-kohm",
-   "name": "Курганский областной художественный музей им. Г. А. Травникова",
-   "short_name": "Художественный музей",
-   "map_label": "Художественный",
-   "kind": "museum",
-   "kind_label": "Музей",
-   "address": "ул. Максима Горького, 129",
-   "lat": 55.4410115,
-   "lng": 65.3535482,
-   "halls": [
-    "Основная экспозиция",
-    "Выставочные залы"
-   ],
-   "phone": "+7 (3522) 46-55-63",
-   "site_url": "https://kohm.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4410115,65.3535482&rtt=auto",
-   "description": "Постоянная экспозиция русского искусства и временные выставки. Работает ежедневно, касса до 17:30.",
-   "photo_url": null,
-   "accent": "#8a6a3f",
-   "status": "published",
-   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
-   "hours_short": "10:00–18:00, пт до 19:00"
-  },
-  {
-   "id": "ven-kraeved",
-   "name": "Курганский областной краеведческий музей",
-   "short_name": "Краеведческий музей",
-   "map_label": "Краеведческий",
-   "kind": "museum",
-   "kind_label": "Музей",
-   "address": "ул. Пушкина, 137",
-   "lat": 55.4405133,
-   "lng": 65.3373662,
-   "halls": [
-    "Постоянная экспозиция"
-   ],
-   "phone": "+7 (3522) 46-65-60",
-   "site_url": "https://komo45.ru/museums/kraevedceskii-muzei/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4405133,65.3373662&rtt=auto",
-   "description": "Краеведческая экспозиция об истории Зауралья. Закрыт на капитальный ремонт — следите за новостями музея.",
-   "photo_url": null,
-   "accent": "#5b6b7a",
-   "status": "published",
-   "temporarily_closed": false,
-   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
-   "hours_short": "10:00–18:00, пт до 19:00"
-  },
-  {
    "id": "ven-ledovyi",
    "name": "Ледовый дворец им. Н. В. Парышева",
    "short_name": "Ледовый дворец",
@@ -347,73 +496,23 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 8:00–23:00"
   },
   {
-   "id": "ven-sovremennik",
-   "name": "Центр культуры и досуга «Современник»",
-   "short_name": "Современник",
-   "map_label": "Современник",
-   "kind": "culture_center",
-   "kind_label": "Центр культуры",
-   "address": "3-й микрорайон, 25",
-   "lat": 55.4634256,
-   "lng": 65.2659033,
-   "halls": [
-    "Большой зал"
-   ],
-   "phone": "+7 (3522) 47-90-90",
-   "site_url": "https://vk.ru/sovremennikkurgan",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4634256,65.2659033&rtt=auto",
-   "description": "Крупный культурный центр Заозёрного: концерты, кино, детские программы. Афиша — в сообществе ВК.",
-   "photo_url": null,
-   "accent": "#7d4a8f",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00",
-   "hours": "пн–пт 8:30–17:30, обед 12:00–13:00"
-  },
-  {
-   "id": "ven-sputnik",
-   "name": "Центр культуры и досуга «Спутник»",
-   "short_name": "Спутник",
-   "map_label": "Спутник",
-   "kind": "culture_center",
-   "kind_label": "Центр культуры",
-   "address": "ул. Карбышева, 12А (Рябково)",
-   "lat": 55.4881661,
-   "lng": 65.3162447,
-   "halls": [
-    "Зрительный зал"
-   ],
-   "phone": "+7 (3522) 43-59-48",
-   "site_url": "http://centrsputnik45.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4881661,65.3162447&rtt=auto",
-   "description": "Центр культуры и досуга в Рябково: концерты, кружки и праздники для жителей северных микрорайонов.",
-   "photo_url": null,
-   "accent": "#8f4a4a",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00",
-   "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
-  },
-  {
-   "id": "ven-cheremushki",
-   "name": "Культурный центр «Черёмушки»",
-   "short_name": "Черёмушки",
-   "map_label": "Черёмушки",
-   "kind": "culture_center",
-   "kind_label": "Культурный центр",
-   "address": "мкр. Черёмухово, ул. Октябрьская, 1",
-   "lat": 55.3536611,
-   "lng": 65.2504448,
-   "halls": [
-    "Зрительный зал"
-   ],
+   "id": "ven-ryabkovo-elka",
+   "name": "Площадь у ёлки в Рябково",
+   "short_name": "Рябково, площадь у ёлки",
+   "map_label": "Рябково, ёлка",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "ул. Карбышева, 12а, микрорайон Рябково",
+   "lat": 55.4965753,
+   "lng": 65.3103867,
+   "halls": [],
    "phone": null,
-   "site_url": "https://vk.ru/club194731933",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.3536611,65.2504448&rtt=auto",
-   "description": "Культурный центр в микрорайоне Черёмухово: концерты, кружки и праздники для жителей южной части города.",
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4965753,65.3103867&rtt=auto",
+   "description": "Площадь у главной ёлки микрорайона Рябково в Кургане.",
    "photo_url": null,
-   "accent": "#6d7a4a",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–20:00",
-   "hours": "пн–пт 9:00–20:00"
+   "accent": "#2f7f8f",
+   "status": "published"
   },
   {
    "id": "ven-cinema-rio",
@@ -458,29 +557,6 @@ window.AFISHA_DATA = {
    "status": "published",
    "office_hours": "администрация: пн–пт 8:30–17:30, сб–вс выходной",
    "hours": "пн–пт 8:30–17:30; сб–вс — выходной"
-  },
-  {
-   "id": "ven-gdk-gorkogo",
-   "name": "Городской Дом культуры им. М. Горького",
-   "short_name": "ГДК им. Горького",
-   "map_label": "Горького",
-   "kind": "culture_house",
-   "kind_label": "Дом культуры",
-   "address": "ул. Дзержинского, 1А",
-   "lat": 55.4524111,
-   "lng": 65.3233614,
-   "halls": [
-    "Зрительный зал"
-   ],
-   "phone": "+7 (3522) 25-77-32",
-   "site_url": "https://vk.ru/dk.gorky",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4524111,65.3233614&rtt=auto",
-   "description": "Дом культуры в северной части города: концерты, кружки, детские программы. Афиша — в сообществе ВК.",
-   "photo_url": null,
-   "accent": "#8f4a7d",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, сб–вс выходной",
-   "hours": "пн–пт 9:00–21:00"
   },
   {
    "id": "ven-gdnt",
@@ -614,6 +690,162 @@ window.AFISHA_DATA = {
   }
  ],
  "events": [
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 16,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-history-kozel-2026-12-01",
+   "title": "Многоликий козёл: какие образы зверей хранит мировая культура?",
+   "date_start": "2026-12-01T10:00:00+05:00",
+   "venue_id": "ven-museum-history",
+   "description": "Интерактивная лекция и мастер-класс.",
+   "genre": "Лекция",
+   "genres": [
+    "Лекция",
+    "Мастер-класс"
+   ],
+   "tags": [
+    "Лекция",
+    "Мастер-класс"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-history.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по заявкам",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-decembrists-excursion-2026-12-01",
+   "title": "Декабристы в Кургане",
+   "date_start": "2026-12-01T10:00:00+05:00",
+   "venue_id": "ven-decembrists",
+   "description": "Обзорная экскурсия по Дому-музею декабристов.",
+   "genre": "Экскурсия",
+   "genres": [
+    "Экскурсия",
+    "История"
+   ],
+   "tags": [
+    "Экскурсия",
+    "История"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-decembrists.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по заявкам для групп от 10 человек",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-decembrists-newyear-2026-12-01",
+   "title": "Новогодние программы Дома-музея декабристов",
+   "date_start": "2026-12-01T10:00:00+05:00",
+   "venue_id": "ven-decembrists",
+   "description": "Новогодние программы для групп от 10 человек: «Приключения новогоднего валенка» 6+, «Ёлка в доме Нарышкиных» 6+, «Вечер со вкусом Нового года» 14+, «В преддверии Нового года» 6+, «Викторианская ёлка» 18+, «Новогодний вечер в доме аристократа» 18+.",
+   "genre": "Новый год",
+   "genres": [
+    "Новый год",
+    "Детям",
+    "История"
+   ],
+   "tags": [
+    "Новый год",
+    "Детям",
+    "История"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-decembrists.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-kraeved-newyear-2026-12-01",
+   "title": "Новогодние программы Краеведческого музея",
+   "date_start": "2026-12-01T10:00:00+05:00",
+   "venue_id": "ven-kraeved",
+   "description": "Декабрьские программы: сказочное путешествие «По родному краю — в Новый год» 6+, новогодний праздник «Боевая ёлка» 12+, праздничное путешествие «Новогодний хоровод отмечаем круглый год» 16+, экскурсия «От Афганистана до Спецоперации» 12+.",
+   "genre": "Экскурсия",
+   "genres": [
+    "Экскурсия",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Экскурсия",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-127783447_14670",
+   "image_url": "/media/events/kraeved-newyear.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "time_note": "приём работ 21 декабря 09:00–17:00",
+   "date_end": "2026-12-27T17:00:00+05:00",
+   "hall": null,
+   "id": "ev-sputnik-2026-12-04",
+   "title": "Конкурс-выставка «Ёлочные чудеса»",
+   "date_start": "2026-12-04T09:00:00+05:00",
+   "venue_id": "ven-sputnik",
+   "description": "Конкурс декоративно-прикладного творчества, посвящённый Новому году. Приём заявок до 19 декабря, приём работ 21 декабря с 09:00 до 17:00.",
+   "genre": "Конкурс",
+   "genres": [
+    "Конкурс",
+    "Новый год",
+    "Детям"
+   ],
+   "tags": [
+    "Конкурс",
+    "Новый год",
+    "Детям"
+   ],
+   "source_url": "https://vk.com/wall-206860016_11839",
+   "image_url": "/media/events/sputnik-contest.jpg"
+  },
   {
    "id": "ev-vk-2026-12-27-520559057",
    "title": "Выставка-конкурс «Ёлочные чудеса»",
@@ -928,6 +1160,38 @@ window.AFISHA_DATA = {
     "Спектакль",
     "Музыка"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-art-masterclasses-2026-12-07",
+   "title": "Новогодние мастер-классы",
+   "date_start": "2026-12-07T10:00:00+05:00",
+   "venue_id": "ven-kohm",
+   "description": "Новогодние мастер-классы в Художественном музее им. Г. А. Травникова.",
+   "genre": "Мастер-класс",
+   "genres": [
+    "Мастер-класс",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Мастер-класс",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-art.jpg"
   },
   {
    "title": "Акмаль",
@@ -1481,6 +1745,68 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "time_note": "будни Вт–Пт 16:00–19:00; выходные и праздники 2–10 января 12:00–19:00",
+   "date_end": "2027-01-10T19:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-usadba-2026-12-12",
+   "title": "Усадьба Деда Мороза",
+   "date_start": "2026-12-12T10:00:00+05:00",
+   "venue_id": "ven-museum-history",
+   "description": "В новогодней Усадьбе Деда Мороза гостей ждут Дед Мороз, Снегурочка, новогодние мастер-классы. Адрес: ул. Куйбышева, 59. Расписание: будни Вт–Пт 16:00–19:00; выходные и праздники 2–10 января 12:00–19:00.",
+   "genre": "Новый год",
+   "genres": [
+    "Новый год",
+    "Детям"
+   ],
+   "tags": [
+    "Новый год",
+    "Детям"
+   ],
+   "source_url": "https://vk.com/wall-213609400_4029",
+   "image_url": "/media/events/komo-history.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-art-residence-2026-12-12",
+   "title": "Новогодние мастер-классы арт-резиденции «Город мастеров»",
+   "date_start": "2026-12-12T10:00:00+05:00",
+   "venue_id": "ven-museum-history",
+   "description": "Новогодние мастер-классы арт-резиденции «Город мастеров» в Музее истории города Кургана.",
+   "genre": "Мастер-класс",
+   "genres": [
+    "Мастер-класс",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Мастер-класс",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-history.jpg"
+  },
+  {
    "title": "Игорь Парфёнов и музыка ХХ века",
    "genre": "Концерт",
    "date_start": "2026-12-12T12:00:00+05:00",
@@ -1976,6 +2302,36 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-14T16:06:30+05:00"
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-art-masterskaya-2026-12-14",
+   "title": "В Новогодней мастерской",
+   "date_start": "2026-12-14T10:00:00+05:00",
+   "venue_id": "ven-kohm",
+   "description": "Игровая программа в Художественном музее им. Г. А. Травникова.",
+   "genre": "Детям",
+   "genres": [
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-art.jpg"
+  },
+  {
    "id": "ev-cinema-rossiya-72b39121",
    "title": "Сказочные выходные",
    "genre": "Кино",
@@ -2414,6 +2770,66 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 8,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2027-01-09T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-kyukhelbekera-campaign-2026-12-15",
+   "title": "Новогодняя кампания в Доме-музее В. К. Кюхельбекера",
+   "date_start": "2026-12-15T10:00:00+05:00",
+   "venue_id": "ven-kyukhelbekera",
+   "description": "Новогодняя кампания: игра-приключение «Новогоднее путешествие во времени» 8+, Рождественский бал у Кюхельбекера 8+, художественный мастер-класс по росписи ёлочных шаров 8+. По записи; часть программ по Пушкинской карте.",
+   "genre": "Новый год",
+   "genres": [
+    "Новый год",
+    "Детям"
+   ],
+   "tags": [
+    "Новый год",
+    "Детям"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-kyukhelbekera.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": "по записи",
+   "date_end": "2026-12-30T18:00:00+05:00",
+   "hall": null,
+   "id": "ev-komo-history-loshadka-2026-12-15",
+   "title": "Новогодняя история Лошадки и Козы",
+   "date_start": "2026-12-15T10:00:00+05:00",
+   "venue_id": "ven-museum-history",
+   "description": "Интерактивная праздничная программа для детей.",
+   "genre": "Детям",
+   "genres": [
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-history.jpg"
+  },
+  {
    "title": "«Царевна-лягушка»",
    "genre": "Спектакль",
    "date_start": "2026-12-15T12:30:00+05:00",
@@ -2563,6 +2979,36 @@ window.AFISHA_DATA = {
     "Новый год",
     "Детям"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-komo-decembrists-2026-12-16",
+   "title": "День в истории: 14 декабря 1825 года",
+   "date_start": "2026-12-16T16:00:00+05:00",
+   "venue_id": "ven-decembrists",
+   "description": "Мероприятие в Доме-музее декабристов, посвящённое истории 14 декабря 1825 года.",
+   "genre": "Лекция",
+   "genres": [
+    "Лекция",
+    "История"
+   ],
+   "tags": [
+    "Лекция",
+    "История"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-decembrists.jpg"
   },
   {
    "title": "Спектакль «Фаина. Птица, парящая в клетке»",
@@ -2807,6 +3253,38 @@ window.AFISHA_DATA = {
    "price_min": 500,
    "price_max": 500,
    "ticket_url": null
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-sputnik-2026-12-17",
+   "title": "Открытие главной ёлки Рябково",
+   "date_start": "2026-12-17T18:00:00+05:00",
+   "venue_id": "ven-ryabkovo-elka",
+   "description": "Открытие главной ёлки микрорайона Рябково: программа «Карусель новогодних чудес», театрализованное представление, игры и хороводы с Дедом Морозом и Снегурочкой, фотозона, сюрпризы.",
+   "genre": "Праздник",
+   "genres": [
+    "Праздник",
+    "Новый год",
+    "Детям"
+   ],
+   "tags": [
+    "Праздник",
+    "Новый год",
+    "Детям"
+   ],
+   "source_url": "https://vk.com/wall-206860016_11909",
+   "image_url": "/media/events/sputnik-tree.jpg"
   },
   {
    "title": "«Царевна-лягушка»",
@@ -3249,6 +3727,68 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 16,
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-komo-history-lecture-2026-12-19",
+   "title": "Борьба за новый быт",
+   "date_start": "2026-12-19T16:00:00+05:00",
+   "venue_id": "ven-museum-history",
+   "description": "Лекция «Борьба за новый быт: как менялась повседневная жизнь курганцев в 1920-е годы».",
+   "genre": "Лекция",
+   "genres": [
+    "Лекция",
+    "История"
+   ],
+   "tags": [
+    "Лекция",
+    "История"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-history.jpg"
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 18,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-komo-decembrists-2026-12-19",
+   "title": "Званый вечер в доме аристократа",
+   "date_start": "2026-12-19T16:00:00+05:00",
+   "venue_id": "ven-decembrists",
+   "description": "Мероприятие в Доме-музее декабристов: званый вечер в доме аристократа.",
+   "genre": "Вечер",
+   "genres": [
+    "Вечер",
+    "История",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечер",
+    "История",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-decembrists.jpg"
+  },
+  {
    "id": "ev-qt-2026-12-19-23266767",
    "title": "Ку-ку",
    "genre": "Спектакль",
@@ -3619,6 +4159,38 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 3,
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "time_note": "10:00 и 13:00",
+   "date_end": "2026-12-25T13:00:00+05:00",
+   "hall": null,
+   "id": "ev-gdk-zamorozhennoe-2026-12-21",
+   "title": "Замороженное время",
+   "date_start": "2026-12-21T10:00:00+05:00",
+   "venue_id": "ven-gdk-gorkogo",
+   "description": "Новогодний спектакль для детей: сказочное путешествие в страну Ленивию, где правит Лодырь Первый; Снегурочка и трое друзей спасают Новый год.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-108932599_6565",
+   "image_url": "/media/events/dk-gorky-play.jpg"
+  },
+  {
    "title": "Большой рождественский концерт",
    "genre": "Концерт",
    "date_start": "2026-12-21T12:00:00+05:00",
@@ -3771,6 +4343,38 @@ window.AFISHA_DATA = {
     "Приключения",
     "Детям"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "time_note": "11:00 и 14:00",
+   "date_end": "2026-12-29T14:00:00+05:00",
+   "hall": null,
+   "id": "ev-sovremennik-skazka-2026-12-23",
+   "title": "Сказка про чудеса и царевну-несмеяну",
+   "date_start": "2026-12-23T11:00:00+05:00",
+   "venue_id": "ven-sovremennik",
+   "description": "Новогоднее театрализованное представление для детей. В посте указан приём коллективных заявок.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-21574210_12613",
+   "image_url": "/media/events/sovremennik-play.jpg"
   },
   {
    "title": "Стойкий оловянный солдатик",
@@ -4478,6 +5082,38 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 6,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-komo-kyukhelbekera-concert-2026-12-26",
+   "title": "Хороша ты, матушка-зима!",
+   "date_start": "2026-12-26T15:00:00+05:00",
+   "venue_id": "ven-kyukhelbekera",
+   "description": "Концерт вокальной группы «Элегия».",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка",
+    "Новый год"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-196742386_6560",
+   "image_url": "/media/events/komo-kyukhelbekera.jpg"
+  },
+  {
    "id": "ev-qt-2026-12-26-919234374",
    "title": "Ёжик и Медвежонок",
    "genre": "Спектакль",
@@ -4507,6 +5143,36 @@ window.AFISHA_DATA = {
     "Новый год",
     "Детям"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "time_note": null,
+   "date_end": "2026-12-26T19:30:00+05:00",
+   "hall": null,
+   "id": "ev-gdk-retro-2026-12-26",
+   "title": "Новогодний ретро-вечер",
+   "date_start": "2026-12-26T17:00:00+05:00",
+   "venue_id": "ven-gdk-gorkogo",
+   "description": "Новогодний ретро-вечер в ДК им. М. Горького. Подробности в афише.",
+   "genre": "Вечер",
+   "genres": [
+    "Вечер",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечер",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-108932599_6587",
+   "image_url": "/media/events/dk-gorky-retro.jpg"
   },
   {
    "title": "«Танцуют все!»",
@@ -4725,6 +5391,38 @@ window.AFISHA_DATA = {
     "Сказка",
     "Детям"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 0,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-cheremushki-2026-12-27",
+   "title": "Приключения в новогоднем лесу",
+   "date_start": "2026-12-27T14:00:00+05:00",
+   "venue_id": "ven-cheremushki",
+   "description": "Новогоднее сказочное представление для детей и родителей: волшебная сказка, дружный хоровод, игровая программа со сказочными героями и встреча с Дедом Морозом у ёлки.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-194731933_5171",
+   "image_url": "/media/events/cheremushki.jpg"
   },
   {
    "id": "ev-qt-2026-12-27-605164325",
@@ -5327,6 +6025,38 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "time_note": "11:00 и 14:00",
+   "date_end": "2027-01-04T14:00:00+05:00",
+   "hall": null,
+   "id": "ev-sovremennik-skazka-2027-01-03",
+   "title": "Сказка про чудеса и царевну-несмеяну",
+   "date_start": "2027-01-03T11:00:00+05:00",
+   "venue_id": "ven-sovremennik",
+   "description": "Новогоднее театрализованное представление для детей. В посте указан приём коллективных заявок.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-21574210_12613",
+   "image_url": "/media/events/sovremennik-play.jpg"
+  },
+  {
    "id": "ev-route-20270103",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -5355,6 +6085,38 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 3,
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "time_note": "12:00",
+   "date_end": "2027-01-06T12:00:00+05:00",
+   "hall": null,
+   "id": "ev-gdk-zamorozhennoe-2027-01-04",
+   "title": "Замороженное время",
+   "date_start": "2027-01-04T12:00:00+05:00",
+   "venue_id": "ven-gdk-gorkogo",
+   "description": "Новогодний спектакль для детей: сказочное путешествие в страну Ленивию; Снегурочка и трое друзей спасают Новый год.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-108932599_6565",
+   "image_url": "/media/events/dk-gorky-play.jpg"
   },
   {
    "id": "ev-route-20270104",
@@ -5573,6 +6335,38 @@ window.AFISHA_DATA = {
    "organizer_address": "Севастополь, Фиолентовское шоссе, 1/2"
   },
   {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 3,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-sovremennik-zvezdy-2027-01-09",
+   "title": "Кто зажигает звёзды?",
+   "date_start": "2027-01-09T14:00:00+05:00",
+   "venue_id": "ven-sovremennik",
+   "description": "Семейный новогодний спектакль театра драм «МЫ» о дружбе, чудесах и поиске волшебника, который зажигает звёзды.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "tags": [
+    "Спектакль",
+    "Детям",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-21574210_12683",
+   "image_url": "/media/events/sovremennik-zvezdy.jpg"
+  },
+  {
    "id": "ev-route-20270109",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -5630,6 +6424,36 @@ window.AFISHA_DATA = {
     "Спектакль",
     "Драма"
    ]
+  },
+  {
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "age_limit": 16,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "time_note": null,
+   "date_end": null,
+   "hall": null,
+   "id": "ev-sovremennik-diagnoz-2027-01-09",
+   "title": "Диагноз: женаты",
+   "date_start": "2027-01-09T19:00:00+05:00",
+   "venue_id": "ven-sovremennik",
+   "description": "Спектакль театра драм «МЫ»: приём у семейного терапевта для зрителей; история про идеальную семью, тайны и сложный выбор.",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль",
+    "Театр"
+   ],
+   "tags": [
+    "Спектакль",
+    "Театр"
+   ],
+   "source_url": "https://vk.com/wall-21574210_12681",
+   "image_url": "/media/events/sovremennik-diagnoz.jpg"
   },
   {
    "id": "ev-route-20270110",

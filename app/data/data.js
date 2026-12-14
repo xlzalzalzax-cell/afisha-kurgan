@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T22:38:52+05:00",
-  "events_total": 207,
+  "generated_at": "2026-12-14T22:45:39+05:00",
+  "events_total": 204,
   "venues_total": 31,
-  "ticket_links": 137
+  "ticket_links": 134
  },
  "venues": [
   {
@@ -184,29 +184,6 @@ window.AFISHA_DATA = {
    "status": "published"
   },
   {
-   "id": "ven-sovremennik",
-   "name": "Центр культуры и досуга «Современник»",
-   "short_name": "Современник",
-   "map_label": "Современник",
-   "kind": "culture_center",
-   "kind_label": "Центр культуры",
-   "address": "3-й микрорайон, 25",
-   "lat": 55.4634256,
-   "lng": 65.2659033,
-   "halls": [
-    "Большой зал"
-   ],
-   "phone": "+7 (3522) 47-90-90",
-   "site_url": "https://vk.ru/sovremennikkurgan",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4634256,65.2659033&rtt=auto",
-   "description": "Крупный культурный центр Заозёрного: концерты, кино, детские программы. Афиша — в сообществе ВК.",
-   "photo_url": null,
-   "accent": "#7d4a8f",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00",
-   "hours": "пн–пт 8:30–17:30, обед 12:00–13:00"
-  },
-  {
    "id": "ven-troitskaya",
    "name": "Троицкая площадь",
    "short_name": "Троицкая площадь",
@@ -265,6 +242,29 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#4a6b7a",
    "status": "published"
+  },
+  {
+   "id": "ven-sovremennik",
+   "name": "Центр культуры и досуга «Современник»",
+   "short_name": "Современник",
+   "map_label": "Современник",
+   "kind": "culture_center",
+   "kind_label": "Центр культуры",
+   "address": "3-й микрорайон, 25",
+   "lat": 55.4634256,
+   "lng": 65.2659033,
+   "halls": [
+    "Большой зал"
+   ],
+   "phone": "+7 (3522) 47-90-90",
+   "site_url": "https://vk.ru/sovremennikkurgan",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4634256,65.2659033&rtt=auto",
+   "description": "Крупный культурный центр Заозёрного: концерты, кино, детские программы. Афиша — в сообществе ВК.",
+   "photo_url": null,
+   "accent": "#7d4a8f",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 8:30–17:30, обед 12:00–13:00",
+   "hours": "пн–пт 8:30–17:30, обед 12:00–13:00"
   },
   {
    "id": "ven-gdk-gorkogo",
@@ -381,29 +381,6 @@ window.AFISHA_DATA = {
    "status": "published"
   },
   {
-   "id": "ven-sputnik",
-   "name": "Центр культуры и досуга «Спутник»",
-   "short_name": "Спутник",
-   "map_label": "Спутник",
-   "kind": "culture_center",
-   "kind_label": "Центр культуры",
-   "address": "ул. Карбышева, 12А (Рябково)",
-   "lat": 55.4881661,
-   "lng": 65.3162447,
-   "halls": [
-    "Зрительный зал"
-   ],
-   "phone": "+7 (3522) 43-59-48",
-   "site_url": "http://centrsputnik45.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4881661,65.3162447&rtt=auto",
-   "description": "Центр культуры и досуга в Рябково: концерты, кружки и праздники для жителей северных микрорайонов.",
-   "photo_url": null,
-   "accent": "#8f4a4a",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00",
-   "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
-  },
-  {
    "id": "ven-cheremushki",
    "name": "Культурный центр «Черёмушки»",
    "short_name": "Черёмушки",
@@ -489,6 +466,29 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#2f7f8f",
    "status": "published"
+  },
+  {
+   "id": "ven-sputnik",
+   "name": "Центр культуры и досуга «Спутник»",
+   "short_name": "Спутник",
+   "map_label": "Спутник",
+   "kind": "culture_center",
+   "kind_label": "Центр культуры",
+   "address": "ул. Карбышева, 12А (Рябково)",
+   "lat": 55.4881661,
+   "lng": 65.3162447,
+   "halls": [
+    "Зрительный зал"
+   ],
+   "phone": "+7 (3522) 43-59-48",
+   "site_url": "http://centrsputnik45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4881661,65.3162447&rtt=auto",
+   "description": "Центр культуры и досуга в Рябково: концерты, кружки и праздники для жителей северных микрорайонов.",
+   "photo_url": null,
+   "accent": "#8f4a4a",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–18:00, обед 12:00–13:00",
+   "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
   },
   {
    "id": "ven-cinema-rio",
@@ -845,32 +845,6 @@ window.AFISHA_DATA = {
    ],
    "source_url": "https://vk.com/wall-206860016_11839",
    "image_url": "/media/events/sputnik-contest.jpg"
-  },
-  {
-   "id": "ev-vk-2026-12-27-520559057",
-   "title": "Выставка-конкурс «Ёлочные чудеса»",
-   "genre": "Выставка",
-   "date_start": "2026-12-04T10:00:00+05:00",
-   "venue_id": "ven-sputnik",
-   "hall": null,
-   "price_min": null,
-   "price_max": null,
-   "is_free": true,
-   "price_text": null,
-   "age_limit": "0+",
-   "description": "Конкурс декоративно-прикладного творчества: ёлочные игрушки своими руками. Работы принимаются с 4 по 27 декабря, заявки — до 19 декабря. Вход свободный.",
-   "image_url": "https://sun1-57.vkuserphoto.ru/s/v1/ig2/Wxs2Ma6JSNJv0jo1ENYVvdL2055zFdh9inaXsG6rAAtTRAyPF9jUPwOSAPBHnnenCD-MP7LLq5tOoVZCFi67xV-H.jpg?quality=95&crop=7,7,1592,1592&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&u=XUn8ej_hdrBusp-ECgMiDX4HxICjt2wbUbafnDH_zIc&cs=100x100",
-   "ticket_url": "https://vk.ru/wall-206860016_11839",
-   "ticket_partner": "ВКонтакте",
-   "source": "vk",
-   "source_url": "https://vk.ru/wall-206860016_11839",
-   "tags": [],
-   "status": "published",
-   "created_at": "2026-12-05T15:19:30.024Z",
-   "updated_at": "2026-12-05T20:21:33+05:00",
-   "genres": [
-    "Выставка"
-   ]
   },
   {
    "id": "ev-hypercity-dino-2026-12-05",
@@ -3474,36 +3448,6 @@ window.AFISHA_DATA = {
    ]
   },
   {
-   "id": "ev-vk-2026-12-18-234010229",
-   "title": "Новогодняя вечеринка с группой «Краски»",
-   "genre": "Концерт",
-   "date_start": "2026-12-18T20:00:00+05:00",
-   "venue_id": "ven-svoboda",
-   "hall": null,
-   "price_min": 500,
-   "price_max": null,
-   "is_free": false,
-   "price_text": "от 500 ₽",
-   "age_limit": "18+",
-   "description": "Золотой состав группы «Краски» (Ольга Гусева) с новогодней программой: «Оранжевое солнце», «Он не знает ничего», «Старший брат» и другие хиты. Клуб-бар «Свобода», вход с 20:00.",
-   "image_url": "https://sun3-21.vkuserphoto.ru/s/v1/ig2/2gtrWhSsITEVhiIUrTrpTwaXrOaNzHgw-WvnRlI2D2hOIYzx3Rk79lpvOCbWb8qsLomC6F3tsTA8_x3hj5yqxx3N.jpg?quality=95&crop=0,0,1254,1254&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&u=wA7RJhDb7LkZ6q8wHd01SWXMksmKSJdu_21-ft8cxMo&cs=100x100",
-   "ticket_url": "https://vk.ru/wall-204743050_101725",
-   "ticket_partner": "ВКонтакте",
-   "source": "vk",
-   "source_url": "https://vk.ru/wall-204743050_101725",
-   "tags": [
-    "Премьера"
-   ],
-   "status": "published",
-   "created_at": "2026-12-05T15:19:30.024Z",
-   "updated_at": "2026-12-05T20:21:33+05:00",
-   "genres": [
-    "Концерт",
-    "Музыка",
-    "Новый год"
-   ]
-  },
-  {
    "genre": "Корпоратив",
    "genres": [
     "Корпоратив",
@@ -3866,7 +3810,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "КОДНТ: библиотеки и музеи",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -3940,7 +3884,7 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Шоу-балет MANHATTAN: энергия, драйв и зрелищные выступления.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": null
+   "image_url": "/media/events/svoboda-corporate.jpg"
   },
   {
    "id": "ev-hypercity-fair-2026-12-20",
@@ -4146,7 +4090,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Альменевский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -4914,7 +4858,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Шествие Дедов Морозов",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -4956,7 +4900,7 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": null
+   "image_url": "/media/events/svoboda-corporate.jpg"
   },
   {
    "id": "ev-qt-2026-12-26-703588594",
@@ -5223,7 +5167,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Далматовский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5327,7 +5271,7 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": null
+   "image_url": "/media/events/svoboda-corporate.jpg"
   },
   {
    "id": "ev-qt-2026-12-27-450965281",
@@ -5503,7 +5447,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5562,7 +5506,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5655,7 +5599,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5771,7 +5715,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5858,7 +5802,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -5925,7 +5869,7 @@ window.AFISHA_DATA = {
     "Новый год"
    ],
    "source_url": "https://vk.com/wall-204743050_101739",
-   "image_url": null,
+   "image_url": "/media/events/svoboda-opohmel.jpg",
    "price_min": 300,
    "price_max": 300,
    "ticket_url": null
@@ -6012,7 +5956,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6074,7 +6018,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Мокроусовский, Варгашинский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6136,7 +6080,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Шадринск, Притобольный",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6166,7 +6110,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Щучанский, Белозерский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6196,7 +6140,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Мишкинский, Юргамышский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6256,7 +6200,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6286,7 +6230,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Шатровский, Каргапольский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6384,7 +6328,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Половинский, Шумихинский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6395,35 +6339,6 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
-  },
-  {
-   "id": "ev-vk-2027-01-09-777861689",
-   "title": "Спектакль «Диагноз: женаты» · театр «МЫ»",
-   "genre": "Спектакль",
-   "date_start": "2027-01-09T19:00:00+05:00",
-   "venue_id": "ven-sovremennik",
-   "hall": null,
-   "price_min": null,
-   "price_max": null,
-   "is_free": false,
-   "price_text": null,
-   "age_limit": "16+",
-   "description": "Тюменский театр драмы «МЫ» привозит премьеру: приём у семейного терапевта для зрителей. История о том, о чём в семье проще молчать.",
-   "image_url": "https://sun1-85.vkuserphoto.ru/s/v1/ig2/1O7mLKHHTQkmqz36TVj9_q4v1Ih-GON1gDFyrz2r0EK6xEFzSHzRWCZE1l8EH7zWJp0M6QUy3roxeOEerwExoUsc.jpg?quality=95&crop=35,0,1020,1020&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&u=xMrePYs0OhEeiDVRC6qI7kd0wex_DUzh_ir2eijHn9Q&cs=100x100",
-   "ticket_url": "https://vk.ru/wall-21574210_12681",
-   "ticket_partner": "ВКонтакте",
-   "source": "vk",
-   "source_url": "https://vk.ru/wall-21574210_12681",
-   "tags": [
-    "Время уточняется"
-   ],
-   "status": "published",
-   "created_at": "2026-12-05T15:19:30.024Z",
-   "updated_at": "2026-12-05T20:22:05+05:00",
-   "genres": [
-    "Спектакль",
-    "Драма"
-   ]
   },
   {
    "source": "vk",
@@ -6473,7 +6388,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Сафакулевский, Целинный",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6503,7 +6418,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Макушинский, Лебяжьевский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6533,7 +6448,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Куртамышский, Петуховский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6563,7 +6478,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Кетовский, Шадринский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6625,7 +6540,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6655,7 +6570,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Частоозерский, Звериноголовский",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6685,7 +6600,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6715,7 +6630,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6745,7 +6660,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "г. Курган",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6775,7 +6690,7 @@ window.AFISHA_DATA = {
    "age_limit": null,
    "description": null,
    "district": "Катайский: КОКС, музеи, библиотеки",
-   "image_url": null,
+   "image_url": "/media/events/kodnt-route.jpg",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",

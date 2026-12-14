@@ -25,6 +25,7 @@ VK_DIR = ROOT / "out" / "vk"
 DRAFTS = ROOT / "out" / "drafts.json"
 EVENTS = ROOT.parent / "app" / "data" / "events.json"
 DIAGNOSTICS = ROOT / "out" / "vk-diagnostics.json"
+STATE = ROOT / "out" / "vk-state.json"
 TZ = timezone(timedelta(hours=5))
 
 MONTHS = {
@@ -320,7 +321,7 @@ def detect_venue(text: str) -> str | None:
 
 
 def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
-    text = clean(post.get("text") or "")
+    text = clean((post.get("text") or "") + "\n" + (post.get("ocr_text") or ""))
     if not text:
         return None, "пустой текст"
 
@@ -408,6 +409,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge", action="store_true", help="добавить в tools/out/drafts.json")
     ap.add_argument("--explain", action="store_true", help="показать причины отклонения постов")
+    ap.add_argument("--ignore-state", action="store_true", help="проверить все посты, не глядя на чекпойнт")
     args = ap.parse_args()
 
     sources = {}
@@ -420,6 +422,36 @@ def main() -> int:
     known = {(e.get("title", "").strip().lower(), (e.get("date_start") or "")[:10]) for e in existing}
 
     today = datetime.now(TZ).date()
+    now_iso = datetime.now(TZ).isoformat(timespec="seconds")
+    state = {}
+    if STATE.exists():
+        try:
+            state = json.loads(STATE.read_text(encoding="utf-8"))
+        except Exception:
+            state = {}
+    last_run = None
+    if state.get("last_run"):
+        try:
+            last_run = datetime.fromisoformat(state["last_run"])
+        except Exception:
+            last_run = None
+    seen = {sid: dict((entry or {}).get("seen") or {}) for sid, entry in state.get("sources", {}).items()}
+    processed_now: dict[str, set] = {}
+
+    def post_key(post: dict) -> str:
+        return str(post.get("url") or "")[:300] or str(abs(hash(post.get("text") or "")))
+
+    def should_process(source_id: str, post: dict) -> bool:
+        if args.ignore_state or last_run is None:
+            return True
+        prev = seen.get(source_id, {}).get(post_key(post))
+        if not prev:
+            return True
+        try:
+            return datetime.fromisoformat(prev) >= last_run - timedelta(days=1)
+        except Exception:
+            return True
+
     found: list[dict] = []
     diagnostics: list[dict] = []
     reasons: dict[str, int] = {}
@@ -427,6 +459,10 @@ def main() -> int:
 
     def process(post: dict, source: dict) -> None:
         nonlocal accepted
+        source_id = str(source.get("id") or "unknown")
+        if not should_process(source_id, post):
+            return
+        processed_now.setdefault(source_id, set()).add(post_key(post))
         event, reason = build_event_detailed(post, source, today)
         if not event:
             diagnostics.append({"source": source.get("id"), "url": post.get("url"),
@@ -500,6 +536,13 @@ def main() -> int:
                                        "accepted": accepted, "rejected": len(diagnostics),
                                        "reasons": reasons, "items": diagnostics}, ensure_ascii=False, indent=1),
                            encoding="utf-8")
+    for source_id, keys in processed_now.items():
+        seen.setdefault(source_id, {})
+        for key in keys:
+            seen[source_id][key] = now_iso
+    state = {"last_run": now_iso,
+             "sources": {sid: {"seen": entries} for sid, entries in seen.items()}}
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"сохранено: {out}")
 
     if args.merge and found:

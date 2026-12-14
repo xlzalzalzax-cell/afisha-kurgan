@@ -255,10 +255,12 @@
       if (!matchesQuery(e, query)) return false;
       if (!matchesFilters(e, active, now, userPos, radiusKm)) return false;
 
-      // диапазон дат (включительно, по календарным дням)
-      const day = (e.date_start || '').slice(0, 10);
-      if (dateFrom && day < dateFrom) return false;
-      if (dateTo && day > dateTo) return false;
+      // диапазон дат (включительно, по календарным дням):
+      // событие попадает в день, если оно идёт в этот день, а не только начинается в него
+      const startDay = (e.date_start || '').slice(0, 10);
+      const endDay = (e.date_end || e.date_start || '').slice(0, 10);
+      if (dateFrom && endDay < dateFrom) return false;
+      if (dateTo && startDay > dateTo) return false;
 
       // выбранные площадки
       if (venues && !venues.has(e.venue_id)) return false;

@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-14T16:06:30+05:00",
  "city": "Курган",
- "count": 173,
+ "count": 177,
  "events": [
   {
    "external_id": "filarmonia-12532",
@@ -5352,6 +5352,134 @@
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-kraski-2026-12-18",
+   "title": "Ольга Гусева, золотой состав группы «Краски»",
+   "date_start": "2026-12-18T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Ольга Гусева, золотой состав группы «Краски»: «Оранжевое солнце», «Он не знает ничего», «Старший брат», «Сегодня к маме я приехала домой», «Я люблю тебя, Сергей» и другие хиты.",
+   "source_url": "https://vk.com/wall-204743050_101725",
+   "image_url": "/media/events/svoboda-kraski.jpg"
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-manhattan-2026-12-19",
+   "title": "Шоу-балет MANHATTAN",
+   "date_start": "2026-12-19T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Шоу-балет MANHATTAN: энергия, драйв и зрелищные выступления.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-soldi-2026-12-25",
+   "title": "Танцевальный проект SOLDI",
+   "date_start": "2026-12-25T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-soldi-2026-12-26",
+   "title": "Танцевальный проект SOLDI",
+   "date_start": "2026-12-26T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
   }
  ]
 }

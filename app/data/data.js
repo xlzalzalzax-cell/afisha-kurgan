@@ -2,8 +2,8 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T22:04:05+05:00",
-  "events_total": 173,
+  "generated_at": "2026-12-14T22:17:59+05:00",
+  "events_total": 177,
   "venues_total": 27,
   "ticket_links": 136
  },
@@ -143,6 +143,28 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 10:00–22:00"
   },
   {
+   "id": "ven-svoboda",
+   "name": "Бар-клуб «Свобода»",
+   "short_name": "Свобода",
+   "map_label": "Свобода",
+   "kind": "bar",
+   "kind_label": "Бар-клуб",
+   "address": "ул. Советская, 107а, 2 этаж",
+   "lat": 55.4386523,
+   "lng": 65.3529177,
+   "halls": [
+    "Основной зал"
+   ],
+   "phone": null,
+   "site_url": "https://vk.ru/svobodakurgan",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4386523,65.3529177&rtt=auto",
+   "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
+   "photo_url": null,
+   "accent": "#d4416b",
+   "status": "published",
+   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
+  },
+  {
    "id": "ven-troitskaya",
    "name": "Троицкая площадь",
    "short_name": "Троицкая площадь",
@@ -205,28 +227,6 @@ window.AFISHA_DATA = {
    "status": "published",
    "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30",
    "hours": "пн–пт 9:00–18:00, перерыв 12:30–13:30"
-  },
-  {
-   "id": "ven-svoboda",
-   "name": "Бар-клуб «Свобода»",
-   "short_name": "Свобода",
-   "map_label": "Свобода",
-   "kind": "bar",
-   "kind_label": "Бар-клуб",
-   "address": "ул. Советская, 107а, 2 этаж",
-   "lat": 55.4386523,
-   "lng": 65.3529177,
-   "halls": [
-    "Основной зал"
-   ],
-   "phone": null,
-   "site_url": "https://vk.ru/svobodakurgan",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4386523,65.3529177&rtt=auto",
-   "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
-   "photo_url": null,
-   "accent": "#d4416b",
-   "status": "published",
-   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
   },
   {
    "id": "ven-dkm",
@@ -2996,6 +2996,38 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-kraski-2026-12-18",
+   "title": "Ольга Гусева, золотой состав группы «Краски»",
+   "date_start": "2026-12-18T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Ольга Гусева, золотой состав группы «Краски»: «Оранжевое солнце», «Он не знает ничего», «Старший брат», «Сегодня к маме я приехала домой», «Я люблю тебя, Сергей» и другие хиты.",
+   "source_url": "https://vk.com/wall-204743050_101725",
+   "image_url": "/media/events/svoboda-kraski.jpg"
+  },
+  {
    "id": "ev-qt-2026-12-19-364146683",
    "title": "Муха-Цокотуха",
    "genre": "Спектакль",
@@ -3307,6 +3339,38 @@ window.AFISHA_DATA = {
    "organizer": "ИП Волик Михаил Александрович",
    "organizer_inn": "245904917048/ 323246800154125",
    "organizer_address": "-"
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-manhattan-2026-12-19",
+   "title": "Шоу-балет MANHATTAN",
+   "date_start": "2026-12-19T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Шоу-балет MANHATTAN: энергия, драйв и зрелищные выступления.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
   },
   {
    "id": "ev-hypercity-fair-2026-12-20",
@@ -4229,6 +4293,38 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-soldi-2026-12-25",
+   "title": "Танцевальный проект SOLDI",
+   "date_start": "2026-12-25T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
+  },
+  {
    "id": "ev-qt-2026-12-26-703588594",
    "title": "В Стране слонов",
    "genre": "Спектакль",
@@ -4504,6 +4600,38 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "genre": "Корпоратив",
+   "genres": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "tags": [
+    "Корпоратив",
+    "Новый год",
+    "Вечеринка"
+   ],
+   "status": "published",
+   "announce": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-soldi-2026-12-26",
+   "title": "Танцевальный проект SOLDI",
+   "date_start": "2026-12-26T20:00:00+05:00",
+   "date_end": null,
+   "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
+   "source_url": "https://vk.com/wall-204743050_101740",
+   "image_url": null
   },
   {
    "id": "ev-qt-2026-12-27-450965281",

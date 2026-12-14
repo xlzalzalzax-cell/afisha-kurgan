@@ -104,6 +104,7 @@
   const GOING_KEY = 'afisha-going';
   const HISTORY_KEY = 'afisha-history';
   const PROFILE_KEY = 'afisha-profile';
+  const FRIENDS_KEY = 'afisha-friends';
 
   const readSet = (key) => {
     try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (_) { return new Set(); }
@@ -117,6 +118,8 @@
 
   let GOING = readSet(GOING_KEY);
   let HISTORY = readList(HISTORY_KEY);
+  let FRIENDS = readSet(FRIENDS_KEY);
+  let friendsCache = new Map();
 
   function profileName() {
     try { return (JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}').name) || ''; } catch (_) { return ''; }
@@ -135,7 +138,7 @@
     if (GOING.has(id)) GOING.delete(id); else GOING.add(id);
     writeSet(GOING_KEY, GOING);
     renderProfile();
-    scheduleSync();
+    ensureSyncCode().then(() => scheduleSync()).catch(() => {});
     syncPushEvents();
     return GOING.has(id);
   }
@@ -931,6 +934,13 @@
           : `<p class="pempty">Пока пусто. Найдите событие по душе — оно появится здесь.</p>
              <div class="profile-actions"><button class="btn btn--primary" type="button" data-profile-action="show-list">Смотреть афишу</button></div>`}
       </section>
+      <section class="psection">
+        <h2>Друзья</h2>
+        <p class="pempty" data-friends-summary>${FRIENDS.size ? `Друзей: ${FRIENDS.size}` : 'Пока нет друзей. Добавьте по коду или пригласите ссылкой.'}</p>
+        <div class="profile-actions">
+          <button class="btn btn--ghost btn--ghost-wide" type="button" data-profile-action="friends">Друзья и «кто идёт»</button>
+        </div>
+      </section>
       <div class="profile-quick">
         <button class="btn btn--ghost" type="button" data-profile-action="share">Поделиться афишей</button>
         <button class="btn btn--ghost" type="button" data-profile-action="share-list">Мои планы</button>
@@ -1294,6 +1304,115 @@
     if (!code) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => { syncSave(code).catch(() => { /* тихо */ }); }, 2500);
+  }
+
+  /* ── Друзья: по коду синхронизации ───────────────────── */
+
+  function ensureSyncCode() {
+    const code = syncCode();
+    if (code) return Promise.resolve(code);
+    return syncSave().then((res) => {
+      try { localStorage.setItem(SYNC_KEY, res.code); } catch (_) { /* noop */ }
+      return res.code;
+    });
+  }
+
+  async function loadFriends() {
+    const codes = [...FRIENDS];
+    const next = new Map();
+    await Promise.all(codes.map(async (code) => {
+      try {
+        const res = await fetch('/api/sync/load?code=' + encodeURIComponent(code));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.profile) next.set(code, data.profile);
+      } catch (_) { /* тихо */ }
+    }));
+    friendsCache = next;
+    updateFriendsUI();
+  }
+
+  const friendName = (code) => {
+    const profile = friendsCache.get(code);
+    return (profile && profile.name) || 'Без имени';
+  };
+
+  function friendsGoingNames(id) {
+    return [...FRIENDS]
+      .map((code) => friendsCache.get(code))
+      .filter((profile) => profile && Array.isArray(profile.going) && profile.going.includes(id))
+      .map((profile) => profile.name || 'Без имени');
+  }
+
+  function friendsListHTML() {
+    if (!FRIENDS.size) return '<p class="pempty">Друзей пока нет.</p>';
+    return [...FRIENDS].map((code) => `<div class="friend-row">
+      <span>${esc(friendName(code))}</span><code>${esc(code)}</code>
+      <button type="button" data-friend-del="${esc(code)}" aria-label="Удалить друга">×</button>
+    </div>`).join('');
+  }
+
+  function updateFriendsUI() {
+    document.querySelectorAll('[data-friends-going]').forEach((node) => {
+      const names = friendsGoingNames(node.dataset.friendsGoing);
+      node.hidden = !names.length;
+      node.innerHTML = names.length ? `Друзья идут: <b>${names.map(esc).join(', ')}</b>` : '';
+    });
+    document.querySelectorAll('[data-friends-summary]').forEach((node) => {
+      node.textContent = FRIENDS.size
+        ? `Друзей: ${FRIENDS.size} · ${[...FRIENDS].map(friendName).join(', ')}`
+        : 'Пока нет друзей. Добавьте по коду или пригласите ссылкой.';
+    });
+    document.querySelectorAll('[data-friends-list]').forEach((node) => {
+      node.innerHTML = friendsListHTML();
+    });
+  }
+
+  function friendsSheetHTML(code) {
+    const link = code ? `${location.origin}/?friend=${encodeURIComponent(code)}` : '';
+    return `<div class="venue-head venue-head--compact">
+        <div class="venue-top"><span class="venue-kind">Друзья</span></div>
+        <h1 class="venue-title" id="sheet-title">Друзья и «кто идёт»</h1>
+        <div class="venue-addr">Добавьте друзей по коду — увидите, на какие события они идут.</div>
+      </div>
+      <div class="sheet__body">
+        ${code ? `<div class="friends-code">
+          <span>Мой код</span><b>${esc(code)}</b>
+          <button class="btn btn--ghost btn--mini" type="button" data-friend-copy="${esc(link)}">Скопировать ссылку</button>
+        </div>` : `<p class="pempty">Код ещё не создан — он появится автоматически, когда вы отметите «Я иду».</p>
+          <div class="profile-actions"><button class="btn btn--ghost btn--mini" type="button" data-friend-make>Создать код</button></div>`}
+        <form id="friend-form" class="friend-form" autocomplete="off">
+          <input name="code" placeholder="Код друга, 8 символов" maxlength="12" required>
+          <button class="btn btn--primary" type="submit">Добавить</button>
+        </form>
+        <div class="friends-list" data-friends-list>${friendsListHTML()}</div>
+      </div>`;
+  }
+
+  function openFriendsSheet() {
+    openSheet(friendsSheetHTML(syncCode()), '', document.activeElement);
+    loadFriends();
+  }
+
+  async function addFriend(codeValue) {
+    const code = String(codeValue || '').trim().toLowerCase();
+    if (!/^[a-z0-9]{8}$/.test(code)) { toast('Код друга — 8 букв или цифр'); return false; }
+    if (code === syncCode()) { toast('Это ваш код'); return false; }
+    try {
+      const res = await fetch('/api/sync/load?code=' + encodeURIComponent(code));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'код не найден');
+      FRIENDS.add(code);
+      writeSet(FRIENDS_KEY, FRIENDS);
+      friendsCache.set(code, data.profile || {});
+      await loadFriends();
+      if (document.getElementById('friend-form')) openSheet(friendsSheetHTML(syncCode()), '', document.activeElement);
+      toast('Друг добавлен: ' + friendName(code));
+      return true;
+    } catch (err) {
+      toast('Не получилось: ' + err.message, 4000);
+      return false;
+    }
   }
 
   /* ── Диалоги приложения (вместо системных prompt/confirm) ── */
@@ -2062,6 +2181,35 @@
     const open = box.classList.toggle('is-open');
     btn.textContent = open ? 'Свернуть описание' : 'Развернуть описание';
   });
+  document.addEventListener('click', (ev) => {
+    const make = ev.target.closest('[data-friend-make]');
+    if (make) {
+      ensureSyncCode().then(() => openFriendsSheet()).catch(() => toast('Не удалось создать код — проверьте интернет'));
+      return;
+    }
+    const del = ev.target.closest('[data-friend-del]');
+    if (del) {
+      FRIENDS.delete(del.dataset.friendDel);
+      writeSet(FRIENDS_KEY, FRIENDS);
+      loadFriends();
+      toast('Друг удалён');
+      return;
+    }
+    const copy = ev.target.closest('[data-friend-copy]');
+    if (copy) {
+      const link = copy.dataset.friendCopy;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => toast('Ссылка скопирована')).catch(() => toast(link));
+      else toast(link);
+    }
+  });
+  document.addEventListener('submit', async (ev) => {
+    if (ev.target && ev.target.id === 'friend-form') {
+      ev.preventDefault();
+      const code = ev.target.code.value;
+      await addFriend(code);
+      return;
+    }
+  });
   document.addEventListener('submit', async (ev) => {
     const form = ev.target;
     if (!form || form.id !== 'suggest-form') return;
@@ -2218,6 +2366,7 @@
         ${metaGrid(e)}
         ${performersHTML(e)}
         ${e.description ? descBoxHTML(e) : ''}
+        <div class="friends-going" data-friends-going="${esc(e.id)}" hidden></div>
         <div class="section-label">Дополнительно</div>
         <div class="rows">
           <button class="row row--link" type="button" data-venue="${esc(e.venue_id)}">
@@ -2250,6 +2399,8 @@
 
     openSheet(html, footer, document.activeElement);
     el.sheet.classList.add('sheet--poster');
+    updateFriendsUI();
+    loadFriends();
     track('view', e.id);
     rememberView(e.id);
     loadGoingCounts();
@@ -2755,6 +2906,10 @@
       }
       if (action === 'suggest') {
         openSuggestSheet();
+        return;
+      }
+      if (action === 'friends') {
+        openFriendsSheet();
         return;
       }
       if (action === 'clear-history') {
@@ -3282,6 +3437,13 @@
     initMap();
     applyRoute();
     setupAutoUpdate();
+    loadFriends();
+    const friendParam = new URLSearchParams(location.search).get('friend');
+    if (friendParam) {
+      addFriend(friendParam).finally(() => {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) { /* noop */ }
+      });
+    }
 
     setInterval(() => { state.now = new Date(); renderChips(); }, 60_000);
     document.addEventListener('visibilitychange', () => {

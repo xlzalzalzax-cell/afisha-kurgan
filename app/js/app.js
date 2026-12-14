@@ -2078,13 +2078,28 @@
     AfishaMap.setMode(state.mapMode);
     if (state.mapMode === 'events') {
       const all = currentEvents().filter((e) => S.eventVenue(e));
-      // на карте — только ближайший день с событиями, иначе метки нечитаемы
-      const nearest = all.length
-        ? all.map((e) => e.date_start.slice(0, 10)).sort()[0]
-        : null;
-      const dayEvents = nearest ? all.filter((e) => e.date_start.slice(0, 10) === nearest) : [];
-      state.mapDay = nearest;
-      AfishaMap.setEvents(dayEvents.map((e) => ({ ...e, venue: S.eventVenue(e) })), (id) => navigate(`#/event/${id}`));
+      // на карте — события, которые идут сегодня; если сегодня пусто — ближайший будущий день
+      const todayKey = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Yekaterinburg' });
+      const activeOn = (e, key) => {
+        const start = (e.date_start || '').slice(0, 10);
+        const end = (e.date_end || e.date_start || '').slice(0, 10);
+        return start <= key && key <= end;
+      };
+      let dayKey = todayKey;
+      let dayEvents = all.filter((e) => activeOn(e, dayKey));
+      if (!dayEvents.length) {
+        const future = all.map((e) => (e.date_start || '').slice(0, 10)).filter((k) => k >= todayKey).sort();
+        if (future.length) {
+          dayKey = future[0];
+          dayEvents = all.filter((e) => activeOn(e, dayKey));
+        }
+      }
+      state.mapDay = dayKey;
+      AfishaMap.setEvents(dayEvents.map((e) => ({
+        ...e,
+        venue: S.eventVenue(e),
+        time: S.eventTime(e).replace(/^ежедневно\s*/i, ''),
+      })), (id) => navigate(`#/event/${id}`));
     }
     if (el.btnPins) {
       el.btnPins.textContent = state.mapMode === 'events' ? 'Площадки' : 'События';

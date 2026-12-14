@@ -230,7 +230,7 @@
       return {
         id: e.id,
         title: e.title,
-        time: (e.date_start || '').slice(11, 16),
+        time: e.time || e.time_note || (e.date_start || '').slice(11, 16),
         lat: v.lat,
         lng: v.lng,
         accent: v.accent || '#3f4bc8',

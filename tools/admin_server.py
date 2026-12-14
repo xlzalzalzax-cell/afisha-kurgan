@@ -307,6 +307,13 @@ class Store:
     @property
     def source_checks_path(self): return self.out_dir / "source-checks.json"
 
+    @property
+    def source_groups_path(self): return self.out_dir / "source-groups.json"
+
+    def source_groups(self) -> list[dict]:
+        data = read_json(self.source_groups_path, None)
+        return data.get("groups", []) if isinstance(data, dict) else []
+
     def sources(self, scope: str = "events") -> list[dict]:
         posts = scope == "posts"
         path = self.post_sources_path if posts else self.sources_path
@@ -1716,6 +1723,10 @@ class Api:
         venue_id = (body.get("venue_id") or "").strip()
         if venue_id and venue_id not in {v.get("id") for v in self.store.venues()}:
             return 400, {"error": "неизвестная площадка"}
+        group_id = (body.get("group_id") or "").strip()
+        groups = {g.get("id") for g in self.store.source_groups()}
+        if group_id and groups and group_id not in groups:
+            return 400, {"error": "неизвестная группа правил"}
 
         if not name:
             return 400, {"error": "укажите название источника"}
@@ -1738,7 +1749,8 @@ class Api:
             if not found:
                 return 404, {"error": "источник не найден"}
             found.update({"name": name, "url": url, "kind": kind, "note": note,
-                          "active": active, "venue_id": venue_id, "updated_at": stamp})
+                          "active": active, "venue_id": venue_id, "group_id": group_id,
+                          "updated_at": stamp})
             result = found
         else:
             result = {
@@ -1749,6 +1761,7 @@ class Api:
                 "note": note,
                 "active": active,
                 "venue_id": venue_id,
+                "group_id": group_id,
                 "created_at": stamp,
                 "updated_at": stamp,
             }
@@ -1859,6 +1872,10 @@ class Api:
                 if not self.is_admin(user):
                     return 403, {"error": "менять источники может только администратор"}
                 return self.sources_save(body, user)
+            if method == "GET" and path == "/api/source-groups":
+                if not self.is_admin(user):
+                    return 403, {"error": "правила источников доступны только администратору"}
+                return 200, {"groups": self.store.source_groups()}
             if method == "POST" and path == "/api/sources/check":
                 if not self.is_admin(user):
                     return 403, {"error": "проверять источники может только администратор"}

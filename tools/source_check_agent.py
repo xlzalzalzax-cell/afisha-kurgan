@@ -125,6 +125,17 @@ def run_concerts(base: str) -> str:
     return "Концерты: данные обновлены"
 
 
+def run_aggregators(base: str, source_id: str = "") -> str:
+    py = sys.executable
+    cmd = [py, "-X", "utf8", str(ROOT / "aggregators_update.py"), "--url", base]
+    if source_id:
+        cmd += ["--source-id", source_id]
+    rc, out = run(cmd, 600)
+    if rc != 0:
+        return f"Агрегаторы: ошибка ({rc}) {out[-300:]}"
+    return "Агрегаторы: новые события отправлены на проверку"
+
+
 def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
     source_id = request.get("source_id") or "all"
     scope = request.get("scope") or "events"
@@ -141,6 +152,7 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
             notes.append("ВК: обновлено" if rc == 0 else f"ВК: ошибка ({rc}) {out[-200:]}")
         except Exception as exc:
             notes.append(f"ВК: ошибка {type(exc).__name__}")
+        notes.append(run_aggregators(base))
         for s in items:
             if s.get("id") not in CONCERT_SOURCES and s.get("id") not in VK_SLUGS and s.get("url"):
                 notes.append(url_check(s["url"]))
@@ -154,6 +166,8 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
     slug = vk_slug_for(found)
     if slug:
         return "ok", run_vk(slug, base)
+    if found and found.get("group_id") == "events-html":
+        return "ok", run_aggregators(base, found.get("id") or "")
     if found and found.get("url"):
         return "ok", url_check(found["url"])
     return "error", "Неизвестный источник"

@@ -22,6 +22,7 @@
     editing: null,
     editingKind: 'draft',
     sources: [],
+    sourceGroups: [],
   };
 
   /* ── Вход ──────────────────────────────────────────── */
@@ -949,6 +950,13 @@
       .map((v) => `<option value="${esc(v.id)}">${esc(v.short_name || v.name)}</option>`).join('');
   }
 
+  function fillSourceGroups() {
+    const select = $('#source-form').group_id;
+    if (!select) return;
+    select.innerHTML = '<option value="">Без группы</option>' + state.sourceGroups
+      .map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+  }
+
   function fillSourceForm(item = {}) {
     const form = $('#source-form');
     form.id.value = item.id || '';
@@ -957,8 +965,14 @@
     form.url.value = item.url || '';
     form.kind.value = SOURCE_KINDS.includes(item.kind) ? item.kind : 'Другое';
     if (form.venue_id) form.venue_id.value = item.venue_id || '';
+    if (form.group_id) form.group_id.value = item.group_id || '';
     form.note.value = item.note || '';
     form.active.checked = item.active !== false;
+  }
+
+  function sourceGroupName(id) {
+    const group = state.sourceGroups.find((g) => g.id === id);
+    return group ? group.name : '';
   }
 
   function sourceCheckLabel(s) {
@@ -993,7 +1007,7 @@
         <div class="source-row__main">
           <b>${esc(s.name)}</b>
           <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>
-          <span>${esc(s.kind || 'Другое')}${s.venue_id ? ' · ' + esc(venueName(s.venue_id)) : ''}${s.note ? ' · ' + esc(s.note) : ''}</span>
+          <span>${esc(s.kind || 'Другое')}${s.venue_id ? ' · ' + esc(venueName(s.venue_id)) : ''}${s.group_id ? ' · правила: ' + esc(sourceGroupName(s.group_id)) : ''}${s.note ? ' · ' + esc(s.note) : ''}</span>
           <small class="source-row__check source-row__check--${esc(s.last_check_status || 'never')}">${esc(sourceCheckLabel(s))}</small>
         </div>
         <span class="source-status ${s.active === false ? 'source-status--off' : ''}">${s.active === false ? 'выключен' : 'используется'}</span>
@@ -1054,8 +1068,11 @@
     modal.hidden = false;
     $('#sources-list').innerHTML = '<p class="hint">Загрузка…</p>';
     try {
-      applySources(await api('/api/sources'));
+      const [sourcesData, groupsData] = await Promise.all([api('/api/sources'), api('/api/source-groups')]);
+      state.sourceGroups = groupsData.groups || [];
+      applySources(sourcesData);
       fillSourceVenues();
+      fillSourceGroups();
       fillSourceForm({});
       if (sourceList().some((s) => s.last_check_status === 'queued' || s.last_check_status === 'running')) startSourcePolling();
     } catch (err) {
@@ -1075,6 +1092,7 @@
       kind: form.kind.value,
       note: form.note.value.trim(),
       venue_id: form.venue_id ? form.venue_id.value : '',
+      group_id: form.group_id ? form.group_id.value : '',
       active: form.active.checked,
     };
     try {

@@ -1,0 +1,72 @@
+{
+  "groups": [
+    {
+      "id": "events-html",
+      "name": "Афиши и агрегаторы",
+      "kind": "Афиша",
+      "parser": "html_events",
+      "rules": {
+        "mode": "draft",
+        "horizon_days": 365,
+        "require_date": true,
+        "require_venue": true,
+        "skip_genres": ["Кино"],
+        "extractors": ["json-ld", "yandex", "afishagoroda", "kassy", "afisha45"],
+        "dedupe": "title+datetime+venue",
+        "missing_event_policy": "review"
+      },
+      "description": "Один набор правил для любых страниц-афиш: берём события, проверяем дату, место, дубли и отправляем новые записи на проверку."
+    },
+    {
+      "id": "events-vk",
+      "name": "ВКонтакте",
+      "kind": "ВКонтакте",
+      "parser": "vk",
+      "rules": {
+        "mode": "draft",
+        "image_first": true,
+        "description": "post",
+        "missing_event_policy": "review"
+      },
+      "description": "Общие правила разбора постов ВК: изображение → текст → дата/место → черновик."
+    },
+    {
+      "id": "events-tickets",
+      "name": "Билетные сайты",
+      "kind": "Билеты",
+      "parser": "tickets",
+      "rules": {
+        "mode": "publish",
+        "horizon_days": 365,
+        "verify_event_page": true,
+        "missing_event_policy": "review"
+      },
+      "description": "Общие правила для Kassir и QuickTickets: обновляем существующие, новые публикуем, исчезнувшие проверяем по странице события."
+    },
+    {
+      "id": "events-ktko",
+      "name": "Афиши учреждений",
+      "kind": "Афиша",
+      "parser": "ktko",
+      "rules": {
+        "mode": "publish",
+        "horizon_days": 365,
+        "verify_event_page": true,
+        "missing_event_policy": "review"
+      },
+      "description": "Общие правила для сайтов учреждений культуры: филармония, театр драмы и другие."
+    },
+    {
+      "id": "events-cinema",
+      "name": "Кинотеатры",
+      "kind": "Кино",
+      "parser": "cinema",
+      "rules": {
+        "mode": "publish",
+        "horizon_days": 31,
+        "sessions_per_day": true
+      },
+      "description": "Общие правила сбора киносеансов по всем кинотеатрам."
+    }
+  ]
+}

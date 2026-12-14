@@ -25,6 +25,7 @@ TZ = timezone(timedelta(hours=5))
 DRAFTS = ROOT / "out" / "drafts-vk.json"
 DIAGNOSTICS = ROOT / "out" / "vk-diagnostics.json"
 JOURNAL = ROOT / "out" / "vk-import.log"
+CREDENTIALS = ROOT / "bin" / "admin_import.json"
 
 
 def post_json(url: str, payload: dict, headers: dict | None = None) -> dict:
@@ -48,12 +49,20 @@ def main() -> int:
 
     base = args.url.rstrip("/")
     token = args.token.strip()
+    login, password = args.login, args.password
+    if not token and (not login or not password) and CREDENTIALS.exists():
+        try:
+            saved = json.loads(CREDENTIALS.read_text(encoding="utf-8-sig"))
+            login = login or saved.get("login", "")
+            password = password or saved.get("password", "")
+        except Exception:
+            pass
     if not token:
-        if not args.login or not args.password:
+        if not login or not password:
             print("нужны логин и пароль админки: --login/--password или AFISHA_ADMIN_LOGIN/AFISHA_ADMIN_PASSWORD")
             return 2
         try:
-            login_data = post_json(base + args.api_prefix + "/login", {"login": args.login, "password": args.password})
+            login_data = post_json(base + args.api_prefix + "/login", {"login": login, "password": password})
             token = login_data.get("token") or ""
         except Exception as exc:  # noqa: BLE001
             print(f"не удалось войти в админку: {exc}")

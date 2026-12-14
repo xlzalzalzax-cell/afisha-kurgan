@@ -65,8 +65,9 @@ PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORE
 FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
 
 WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
+REPORT_RE = re.compile(r"прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|наградил|ключевые моменты|собрали для вас важные даты", re.IGNORECASE)
 JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
-                        r"^\d+[\s\d.,:]*$|^[\W_]+$|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
+                        r"^\d+[\s\d.,:]*$|^[\W_]+$|^ещё \d+ автор|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
 
 
 def clean(text: str) -> str:
@@ -95,7 +96,7 @@ def resolve_date(year: int, month: int, day: int, today: date, allow_next_year: 
         candidate = date(year, month, day)
     except ValueError:
         return None
-    if candidate >= today - timedelta(days=2):
+    if candidate >= today:
         return candidate
     if not allow_next_year:
         return None
@@ -191,7 +192,7 @@ def parse_period(text: str, today: date) -> tuple[date, date] | None:
                 end = date(today.year, month, second)
             except ValueError:
                 return None
-            if end < today - timedelta(days=2):
+            if end < today:
                 try:
                     start = date(today.year + 1, month, first)
                     end = date(today.year + 1, month, second)
@@ -347,6 +348,9 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
 
     if not EVENT_WORDS.search(text):
         return None, "нет ключевого слова события"
+
+    if REPORT_RE.search(text):
+        return None, "новостной отчёт, а не анонс"
 
     if clock:
         hour, minute = clock

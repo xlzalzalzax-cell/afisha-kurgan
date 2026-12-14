@@ -2,8 +2,8 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T20:14:49+05:00",
-  "events_total": 167,
+  "generated_at": "2026-12-14T21:44:01+05:00",
+  "events_total": 173,
   "venues_total": 27,
   "ticket_links": 136
  },
@@ -119,6 +119,28 @@ window.AFISHA_DATA = {
    "accent": "#c0392b",
    "status": "published",
    "hours": "ежедневно 9:00–21:00"
+  },
+  {
+   "id": "ven-hypercity",
+   "name": "ТРЦ «Гипер Сити»",
+   "short_name": "Гипер Сити",
+   "map_label": "Гипер Сити",
+   "kind": "entertainment",
+   "kind_label": "Развлечения",
+   "address": "ул. Коли Мяготина, 8",
+   "lat": 55.42668,
+   "lng": 65.28145,
+   "halls": [
+    "Центральный атриум"
+   ],
+   "phone": null,
+   "site_url": "https://vk.ru/hyper_city",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42668,65.28145&rtt=auto",
+   "description": "Торгово-развлекательный центр и площадка городских мероприятий: фестивали, танцевальные баттлы, «ТехноФест» и другие события в центральном атриуме.",
+   "photo_url": null,
+   "accent": "#e67e22",
+   "status": "published",
+   "hours": "ежедневно 10:00–22:00"
   },
   {
    "id": "ven-troitskaya",
@@ -484,28 +506,6 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 9:00–18:00"
   },
   {
-   "id": "ven-hypercity",
-   "name": "ТРЦ «Гипер Сити»",
-   "short_name": "Гипер Сити",
-   "map_label": "Гипер Сити",
-   "kind": "entertainment",
-   "kind_label": "Развлечения",
-   "address": "ул. Коли Мяготина, 8",
-   "lat": 55.42668,
-   "lng": 65.28145,
-   "halls": [
-    "Центральный атриум"
-   ],
-   "phone": null,
-   "site_url": "https://vk.ru/hyper_city",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.42668,65.28145&rtt=auto",
-   "description": "Торгово-развлекательный центр и площадка городских мероприятий: фестивали, танцевальные баттлы, «ТехноФест» и другие события в центральном атриуме.",
-   "photo_url": null,
-   "accent": "#e67e22",
-   "status": "published",
-   "hours": "ежедневно 10:00–22:00"
-  },
-  {
    "id": "ven-karaoke-eli-peli",
    "name": "Караоке-бар «Ели-Пели»",
    "short_name": "«Ели-Пели»",
@@ -639,6 +639,38 @@ window.AFISHA_DATA = {
    "genres": [
     "Выставка"
    ]
+  },
+  {
+   "id": "ev-hypercity-dino-2026-12-05",
+   "title": "Эра древних гигантов",
+   "genre": "Выставка",
+   "genres": [
+    "Выставка",
+    "Детям",
+    "Новый год"
+   ],
+   "date_start": "2026-12-05T10:00:00+05:00",
+   "date_end": "2027-01-10T20:00:00+05:00",
+   "time_note": "ежедневно 10:00–20:00",
+   "venue_id": "ven-hypercity",
+   "hall": "2 этаж",
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Интерактивная выставка о динозаврах и мамонтах. Древние гиганты поселились в ТРЦ «Гипер Сити»: с 5 декабря по 10 января, ежедневно с 10:00 до 20:00. Телефон для справок: 8 (923) 360-50-00.",
+   "image_url": "https://sun9-8.userapi.com/s/v1/ig2/A_LUIzyndMm8GP347pIaFleHSDPXDakS3CUiTmpuVCQCbMpDZ4p5hDzO1w7CPtBh9069RHyhy34Eo6K5TLg_iKB1.jpg?quality=95&as=32x45,48x68,72x102,108x153,160x226,240x339,360x509,480x679,540x764,640x905,720x1018,1080x1527,1280x1810,1440x2036,1600x2262,1920x2715,2560x3620&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56358",
+   "tags": [
+    "Выставка",
+    "Детям",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "«Романтическая гитара» А. Баранов",
@@ -2841,6 +2873,38 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-hypercity-fair-2026-12-18",
+   "title": "Третья книжная ярмарка",
+   "genre": "Ярмарка",
+   "genres": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "date_start": "2026-12-18T15:00:00+05:00",
+   "date_end": "2026-12-18T20:00:00+05:00",
+   "time_note": null,
+   "venue_id": "ven-hypercity",
+   "hall": "1 этаж, центральный атриум",
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "age_limit": null,
+   "description": "Третья книжная ярмарка в ТРЦ «Гипер Сити»: книги от российских издательств — «Самокат», «Аквилегия-М», «Этерна», «Руда», «Книги Урала», «Карьера Пресс», «Метакурган», «Молодая мама», «Настя + Никита» и других. Вход свободный. 1 этаж, центральный атриум.",
+   "image_url": "https://sun9-7.userapi.com/s/v1/ig2/v45ZE-sSt_YmFkL__bgvexGu3Rt_nNgTyDwQqROG0qc3cRj2fnhAeZfFHCRO0DMxu93b8SPtOLpyun0-LCSihFxK.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,1600x1600,1920x1920,2560x2560&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56338",
+   "tags": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Всероссийский виртуальный концертный зал",
    "genre": "Концерт",
    "date_start": "2026-12-18T18:00:00+05:00",
@@ -2993,6 +3057,38 @@ window.AFISHA_DATA = {
     "Сказка",
     "Детям"
    ]
+  },
+  {
+   "id": "ev-hypercity-fair-2026-12-19",
+   "title": "Третья книжная ярмарка",
+   "genre": "Ярмарка",
+   "genres": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "date_start": "2026-12-19T11:00:00+05:00",
+   "date_end": "2026-12-19T20:00:00+05:00",
+   "time_note": null,
+   "venue_id": "ven-hypercity",
+   "hall": "1 этаж, центральный атриум",
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "age_limit": null,
+   "description": "Третья книжная ярмарка в ТРЦ «Гипер Сити»: книги от российских издательств — «Самокат», «Аквилегия-М», «Этерна», «Руда», «Книги Урала», «Карьера Пресс», «Метакурган», «Молодая мама», «Настя + Никита» и других. Вход свободный. 1 этаж, центральный атриум.",
+   "image_url": "https://sun9-7.userapi.com/s/v1/ig2/v45ZE-sSt_YmFkL__bgvexGu3Rt_nNgTyDwQqROG0qc3cRj2fnhAeZfFHCRO0DMxu93b8SPtOLpyun0-LCSihFxK.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,1600x1600,1920x1920,2560x2560&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56338",
+   "tags": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "id": "ev-qt-2026-12-19-937312350",
@@ -3211,6 +3307,38 @@ window.AFISHA_DATA = {
    "organizer": "ИП Волик Михаил Александрович",
    "organizer_inn": "245904917048/ 323246800154125",
    "organizer_address": "-"
+  },
+  {
+   "id": "ev-hypercity-fair-2026-12-20",
+   "title": "Третья книжная ярмарка",
+   "genre": "Ярмарка",
+   "genres": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "date_start": "2026-12-20T11:00:00+05:00",
+   "date_end": "2026-12-20T20:00:00+05:00",
+   "time_note": null,
+   "venue_id": "ven-hypercity",
+   "hall": "1 этаж, центральный атриум",
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "age_limit": null,
+   "description": "Третья книжная ярмарка в ТРЦ «Гипер Сити»: книги от российских издательств — «Самокат», «Аквилегия-М», «Этерна», «Руда», «Книги Урала», «Карьера Пресс», «Метакурган», «Молодая мама», «Настя + Никита» и других. Вход свободный. 1 этаж, центральный атриум.",
+   "image_url": "https://sun9-7.userapi.com/s/v1/ig2/v45ZE-sSt_YmFkL__bgvexGu3Rt_nNgTyDwQqROG0qc3cRj2fnhAeZfFHCRO0DMxu93b8SPtOLpyun0-LCSihFxK.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,1600x1600,1920x1920,2560x2560&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56338",
+   "tags": [
+    "Ярмарка",
+    "Книги",
+    "Бесплатно"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "«Время семейных традиций»",
@@ -3916,6 +4044,38 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-hypercity-zamania-2026-12-25",
+   "title": "Волшебные часы Деда Мороза в Замании",
+   "genre": "Детям",
+   "genres": [
+    "Детям",
+    "Новый год",
+    "Шоу"
+   ],
+   "date_start": "2026-12-25T10:00:00+05:00",
+   "date_end": "2027-01-10T20:00:00+05:00",
+   "time_note": "по расписанию",
+   "venue_id": "ven-hypercity",
+   "hall": "2 этаж, Замания",
+   "price_min": 2290,
+   "price_max": 2290,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Новогодняя программа для детей: подарок каждому ребёнку, безлимитные развлечения в парке, игры и активности каждые 30 минут, творческий мастер-класс. Стоимость — 2290 ₽ за ребёнка; для именинников, многодетных семей, особых гостей и малышей — доплата 900 ₽.",
+   "image_url": "https://sun9-51.userapi.com/s/v1/ig2/H5tbRkHq1mItxe0PFHa9mM1AUwsCAnulXJOZjYxWT45Yxsu60gCDdjhLIfEAS0irReZY-RjToDJtxQ7CuKzbmzDEhH1J-A.jpg?quality=95&crop=0,0,1121,1402&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,1600x2000,1920x2400,2560x3200&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56335",
+   "tags": [
+    "Детям",
+    "Новый год",
+    "Шоу"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Стойкий оловянный солдатик",
    "genre": "Концерт",
    "date_start": "2026-12-25T12:00:00+05:00",
@@ -4098,6 +4258,38 @@ window.AFISHA_DATA = {
     "Приключения",
     "Детям"
    ]
+  },
+  {
+   "id": "ev-hypercity-elka-2026-12-26",
+   "title": "Новогодняя ёлка",
+   "genre": "Праздник",
+   "genres": [
+    "Праздник",
+    "Новый год",
+    "Детям"
+   ],
+   "date_start": "2026-12-26T11:00:00+05:00",
+   "date_end": "2026-12-26T13:00:00+05:00",
+   "time_note": null,
+   "venue_id": "ven-hypercity",
+   "hall": "1 этаж",
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Новогодняя ёлка в ТРЦ «Гипер Сити». 26 декабря, 11:00–13:00, 1 этаж.",
+   "image_url": "https://sun9-52.vkuserphoto.ru/s/v1/ig2/gZ3Sf-hqZtwA4jKwxlwOYYp0etO7FKJF1GekffdJtftVm5K-8Gyn_nZjNllupqe8CaXnb2sUFuI_L24e0rXDdb_KM4LD5w.jpg?quality=95&crop=0,3,720,1080&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1600x2400,1920x2880,2560x3840&from=bu",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-129285650_56320",
+   "tags": [
+    "Праздник",
+    "Новый год",
+    "Детям"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "id": "ev-qt-2026-12-26-857787638",

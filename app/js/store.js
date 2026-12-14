@@ -130,7 +130,6 @@
     const lastDay = (e.date_end || '').slice(0, 10);
     const firstDay = (e.date_start || '').slice(0, 10);
     if (!lastDay || lastDay === firstDay) return '';
-    if (firstDay <= nowParts(now).key) return `до ${fmtDay(e.date_end)}`;
     return `${fmtDayShort(e.date_start)}–${fmtDayShort(e.date_end)}`;
   }
 

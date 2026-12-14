@@ -52,6 +52,9 @@ CROSS_RANGE = re.compile(
     rf"(\d{{1,2}})\s+({MONTH_RE})[а-яё]*(?:\s+(\d{{4}}))?",
     re.IGNORECASE,
 )
+NUM_RANGE = re.compile(
+    r"(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\s*(?:по|[-–—])\s*(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?"
+)
 PERIOD_MONTH = re.compile(rf"весь\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
 UNTIL_DAY = re.compile(rf"до\s+(\d{{1,2}})\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
 ALL_DAY = re.compile(r"весь\s+день|круглый\s+день", re.IGNORECASE)
@@ -156,12 +159,36 @@ def parse_date(text: str, today: date) -> tuple[date, date] | None:
                 except ValueError:
                     raw_start = None
                 if raw_start and raw_start < today and end and end >= today:
-                    start = today
+                    start = raw_start
             if start and end:
                 if end < start:
                     end = resolve_date(year2 + 1, month2, int(d2), today, allow_next_year=False)
                 if end and end >= start:
                     return start, end
+
+    match = NUM_RANGE.search(text)
+    if match:
+        d1, m1, y1, d2, m2, y2 = match.groups()
+        try:
+            year1 = int(y1) if y1 else today.year
+            year2 = int(y2) if y2 else year1
+            if y1 and len(y1) == 2:
+                year1 += 2000
+            if y2 and len(y2) == 2:
+                year2 += 2000
+            start = resolve_date(year1, int(m1), int(d1), today)
+            end = resolve_date(year2, int(m2), int(d2), today)
+            if not start:
+                raw_start = date(year1, int(m1), int(d1))
+                if raw_start < today and end and end >= today:
+                    start = raw_start
+            if start and end:
+                if end < start:
+                    end = resolve_date(year2 + 1, int(m2), int(d2), today, allow_next_year=False)
+                if end and end >= start:
+                    return start, end
+        except ValueError:
+            pass
 
     match = DATE_TEXT.search(text)
     if match:
@@ -231,9 +258,7 @@ def parse_period(text: str, today: date) -> tuple[date, date] | None:
                     end = date(today.year + 1, month, second)
                 except ValueError:
                     return None
-            if start < today:
-                start = today
-            if end >= start and (start - today).days <= 180:
+            if end >= start and (end - today).days <= 180:
                 return start, end
 
     match = UNTIL_DAY.search(text)

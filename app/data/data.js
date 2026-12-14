@@ -2,7 +2,7 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T23:01:53+05:00",
+  "generated_at": "2026-12-14T23:14:49+05:00",
   "events_total": 202,
   "venues_total": 31,
   "ticket_links": 134
@@ -110,7 +110,7 @@ window.AFISHA_DATA = {
    "halls": [
     "Основной зал"
    ],
-   "phone": null,
+   "phone": "+7 (3522) 55-04-34",
    "site_url": "https://vk.ru/svobodakurgan",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4386523,65.3529177&rtt=auto",
    "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
@@ -155,7 +155,7 @@ window.AFISHA_DATA = {
    "halls": [
     "Центральный атриум"
    ],
-   "phone": null,
+   "phone": "+7 (3522) 22-92-30",
    "site_url": "https://vk.ru/hyper_city",
    "route_url": "https://yandex.ru/maps/?rtext=~55.42668,65.28145&rtt=auto",
    "description": "Торгово-развлекательный центр и площадка городских мероприятий: фестивали, танцевальные баттлы, «ТехноФест» и другие события в центральном атриуме.",
@@ -175,13 +175,14 @@ window.AFISHA_DATA = {
    "lat": 55.4347098,
    "lng": 65.3486488,
    "halls": [],
-   "phone": null,
+   "phone": "+7 (963) 435-45-18",
    "site_url": "https://komo45.ru/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4347098,65.3486488&rtt=auto",
    "description": "Музей истории города Кургана: экспозиции об истории города, выставки, лекции и мастер-классы; здесь работает Усадьба Деда Мороза.",
    "photo_url": null,
    "accent": "#7a4b3a",
-   "status": "published"
+   "status": "published",
+   "hours": "вт–вс 10:00–19:00; понедельники, 31 декабря и 1 января — выходные"
   },
   {
    "id": "ven-troitskaya",
@@ -235,13 +236,14 @@ window.AFISHA_DATA = {
    "lat": 55.4346063,
    "lng": 65.3534952,
    "halls": [],
-   "phone": null,
+   "phone": "+7 (3522) 46-06-83",
    "site_url": "https://komo45.ru/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4346063,65.3534952&rtt=auto",
    "description": "Мемориальный дом-музей декабристов в Кургане: выставки, экскурсии, концерты и новогодние программы.",
    "photo_url": null,
    "accent": "#4a6b7a",
-   "status": "published"
+   "status": "published",
+   "hours": "вт–чт, сб 10:00–18:00; пт 10:00–19:00; вс, пн — выходной"
   },
   {
    "id": "ven-sovremennik",
@@ -303,7 +305,7 @@ window.AFISHA_DATA = {
     "Большой зал"
    ],
    "phone": "+7 (3522) 49-24-55",
-   "site_url": null,
+   "site_url": "https://dkzd32.ru/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4402086,65.3188317&rtt=auto",
    "description": "Дворец культуры железнодорожников: концерты, театральные и детские программы.",
    "photo_url": null,
@@ -326,8 +328,8 @@ window.AFISHA_DATA = {
     "Выставочный зал",
     "Мастерская"
    ],
-   "phone": null,
-   "site_url": "https://коднт.рф/afisha",
+   "phone": "+7 (3522) 46-50-18",
+   "site_url": "https://kodnt.kurganobl.ru/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4358002,65.3329906&rtt=auto",
    "description": "Выставки, мастер-классы по ремёслам, фестивали народного творчества. Афиша — на сайте и в сообществе ВК.",
    "photo_url": null,
@@ -372,13 +374,14 @@ window.AFISHA_DATA = {
    "lat": 55.4310046,
    "lng": 65.3408426,
    "halls": [],
-   "phone": null,
+   "phone": "+7 (3522) 64-20-90",
    "site_url": "https://komo45.ru/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4310046,65.3408426&rtt=auto",
    "description": "Дом-музей декабриста В. К. Кюхельбекера: экспозиции, экскурсии, музыкальные и новогодние программы.",
    "photo_url": null,
    "accent": "#5b4a7a",
-   "status": "published"
+   "status": "published",
+   "hours": "вт–чт, сб 10:00–18:00; пт 10:00–19:00; вс, пн — выходной"
   },
   {
    "id": "ven-cheremushki",
@@ -393,7 +396,7 @@ window.AFISHA_DATA = {
    "halls": [
     "Зрительный зал"
    ],
-   "phone": null,
+   "phone": "+7 (3522) 41-47-06",
    "site_url": "https://vk.ru/club194731933",
    "route_url": "https://yandex.ru/maps/?rtext=~55.3536611,65.2504448&rtt=auto",
    "description": "Культурный центр в микрорайоне Черёмухово: концерты, кружки и праздники для жителей южной части города.",
@@ -439,8 +442,8 @@ window.AFISHA_DATA = {
    "halls": [
     "Арена"
    ],
-   "phone": null,
-   "site_url": "https://kurgan.kassir.ru/sportivnye-kompleksy/ledovyiy-dvorets-imeni-nv-paryisheva",
+   "phone": "+7 (3522) 47-09-11",
+   "site_url": "https://led45.tilda.ws/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4726242,65.2608578&rtt=auto",
    "description": "Крупнейшая концертная арена города: стадионные шоу, гастроли и спортивные события.",
    "photo_url": null,
@@ -525,7 +528,7 @@ window.AFISHA_DATA = {
     "Зрительный зал"
    ],
    "phone": "+7 (3522) 41-61-40",
-   "site_url": null,
+   "site_url": "https://гцкид45.рф/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4363231,65.3290302&rtt=auto",
    "description": "Городской центр культуры и досуга в центре Кургана: концерты, творческие вечера, клубы по интересам.",
    "photo_url": null,
@@ -568,7 +571,7 @@ window.AFISHA_DATA = {
    "lat": 55.4396523,
    "lng": 65.3550388,
    "halls": [],
-   "phone": null,
+   "phone": "+7 (3522) 23-83-20",
    "site_url": null,
    "route_url": "https://yandex.ru/maps/?rtext=~55.4396523,65.3550388&rtt=auto",
    "description": "Караоке-бар в центре Кургана: песни, закуски и компании до утра.",
@@ -591,7 +594,7 @@ window.AFISHA_DATA = {
     "Зрительный зал"
    ],
    "phone": "+7 (3522) 44-53-41",
-   "site_url": null,
+   "site_url": "https://гцкид45.рф/",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4230553,65.2636999&rtt=auto",
    "description": "Культурный центр в районе Энергетики: концерты, выставки и детские программы.",
    "photo_url": null,

@@ -305,7 +305,7 @@
         <div class="item__date">${esc(fmtDate(e.date_start))}</div>
         <div class="item__main">
           <div class="item__title">${esc(e.title)}</div>
-          <div class="item__meta">${esc(e.genre || '')}${e.hall ? ' · ' + esc(e.hall) : ''} · ${esc(venueName(e.venue_id))}${e.source === 'organizer' ? ' · от площадки' : ''}</div>
+          <div class="item__meta">${esc(e.genre || '')}${e.hall ? ' · ' + esc(e.hall) : ''} · ${esc(venueName(e.venue_id))}${e.source === 'organizer' ? ' · от площадки' : e.source === 'suggest' ? ' · предложка' : ''}</div>
         </div>
         <div class="item__price">${esc(money(e))}</div>
         <div class="item__venue">${esc(e.age_limit || '')}</div>

@@ -934,6 +934,7 @@
       <div class="profile-quick">
         <button class="btn btn--ghost" type="button" data-profile-action="share">Поделиться афишей</button>
         <button class="btn btn--ghost" type="button" data-profile-action="share-list">Мои планы</button>
+        <button class="btn btn--ghost" type="button" data-profile-action="suggest">Предложить событие</button>
       </div>`;
   }
 
@@ -1028,6 +1029,7 @@
         <h2>Другое</h2>
         <div class="profile-actions">
           <button class="btn btn--ghost btn--ghost-wide" type="button" data-profile-action="invite">Пригласить друга</button>
+          <button class="btn btn--ghost btn--ghost-wide" type="button" data-profile-action="suggest">Предложить событие</button>
         </div>
       </section>
 
@@ -1041,6 +1043,58 @@
           <button class="btn btn--ghost btn--ghost-wide" type="button" data-profile-action="force-update">Обновить принудительно</button>
         </div>
       </details>`;
+  }
+
+  function suggestAuthor() {
+    try {
+      const row = document.cookie.split('; ').find((r) => r.startsWith('afisha_author='));
+      if (!row) return { name: '', contact: '' };
+      const data = JSON.parse(decodeURIComponent(row.slice('afisha_author='.length)));
+      return { name: data.name || '', contact: data.contact || '' };
+    } catch (_) {
+      return { name: '', contact: '' };
+    }
+  }
+
+  function saveSuggestAuthor(name, contact) {
+    const value = encodeURIComponent(JSON.stringify({ name, contact }));
+    document.cookie = `afisha_author=${value}; max-age=15552000; path=/; SameSite=Lax`;
+  }
+
+  function openSuggestSheet() {
+    const author = suggestAuthor();
+    const venues = [...S.venues].sort((a, b) => (a.short_name || a.name).localeCompare(b.short_name || b.name, 'ru'));
+    const options = venues.map((v) => `<option value="${esc(v.id)}">${esc(v.short_name || v.name)}</option>`).join('');
+    openSheet(`
+      <div class="venue-head venue-head--compact">
+        <div class="venue-top"><span class="venue-kind">Предложка</span></div>
+        <h1 class="venue-title" id="sheet-title">Предложить событие</h1>
+        <div class="venue-addr">Знаете событие, которого нет в афише? Напишите — редактор проверит и добавит.</div>
+      </div>
+      <div class="sheet__body suggest-form">
+        <form id="suggest-form" autocomplete="off">
+          <label>Название<input name="title" required maxlength="200" placeholder="Например, концерт в парке"></label>
+          <div class="suggest-row">
+            <label>Дата<input name="date" type="date" required></label>
+            <label>Время<input name="time" type="time" required></label>
+          </div>
+          <label>Площадка<select name="venue_id" required><option value="">Выберите площадку</option>${options}</select></label>
+          <label>Описание<textarea name="description" rows="4" maxlength="2000" placeholder="Что будет, кто выступает, почему идти"></textarea></label>
+          <label>Ссылка на событие или билеты<input name="ticket_url" type="url" placeholder="https://…"></label>
+          <div class="suggest-row">
+            <label>Ваше имя<input name="author_name" maxlength="80" placeholder="Как к вам обращаться"></label>
+            <label>Контакт<input name="author_contact" maxlength="120" placeholder="телефон, VK или e-mail"></label>
+          </div>
+          <button class="btn btn--primary btn--ghost-wide" type="submit">Отправить на проверку</button>
+        </form>
+      </div>`, '', document.activeElement);
+    const form = document.getElementById('suggest-form');
+    if (form) {
+      form.date.value = dayKey(state.now);
+      form.time.value = '19:00';
+      form.author_name.value = author.name;
+      form.author_contact.value = author.contact;
+    }
   }
 
   function renderProfile() {
@@ -2008,6 +2062,39 @@
     const open = box.classList.toggle('is-open');
     btn.textContent = open ? 'Свернуть описание' : 'Развернуть описание';
   });
+  document.addEventListener('submit', async (ev) => {
+    const form = ev.target;
+    if (!form || form.id !== 'suggest-form') return;
+    ev.preventDefault();
+    const authorName = form.author_name.value.trim();
+    const contact = form.author_contact.value.trim();
+    const payload = {
+      title: form.title.value.trim(),
+      date_start: `${form.date.value}T${form.time.value}:00+05:00`,
+      venue_id: form.venue_id.value,
+      description: form.description.value.trim(),
+      ticket_url: form.ticket_url.value.trim(),
+      author_name: authorName,
+      author_contact: contact,
+    };
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch('/admin/api/suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'не удалось отправить');
+      saveSuggestAuthor(authorName, contact);
+      closeSheet();
+      toast('Спасибо! Заявка ушла редактору');
+    } catch (err) {
+      if (button) button.disabled = false;
+      toast('Ошибка: ' + err.message, 5000);
+    }
+  });
   document.querySelector('.tabbar')?.addEventListener('click', closeFilterPanel);
   document.querySelector('#pane-map')?.addEventListener('click', (ev) => {
     if (!ev.target.closest('.leaflet-marker-icon')) closeFilterPanel();
@@ -2664,6 +2751,10 @@
       const action = profileAction.dataset.profileAction;
       if (action === 'show-list') {
         location.hash = '/list';
+        return;
+      }
+      if (action === 'suggest') {
+        openSuggestSheet();
         return;
       }
       if (action === 'clear-history') {

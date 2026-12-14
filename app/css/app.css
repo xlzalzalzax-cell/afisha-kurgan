@@ -2793,3 +2793,14 @@ html.theme-dark .weather-band .wb-glow,
 .cal-week__event span { font-size: 12.5px; font-weight: 650; line-height: 1.25; }
 .cal-week__event i { font-size: 10.5px; color: var(--muted); font-style: normal; }
 .cal-week__empty { margin: 4px 0; font-size: 12px; color: var(--muted); }
+
+/* Предложка события */
+.suggest-form form { display: grid; gap: 12px; padding-bottom: 18px; }
+.suggest-form label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.suggest-form input, .suggest-form select, .suggest-form textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 14px;
+}
+.suggest-form textarea { resize: vertical; min-height: 92px; }
+.suggest-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

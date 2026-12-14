@@ -873,6 +873,72 @@ class Api:
     def is_admin(self, user: dict | None) -> bool:
         return bool(user) and user.get("role") in ("admin", "service")
 
+    def suggest(self, body: dict) -> tuple[int, dict]:
+        """Публичная предложка: заявка от жителя попадает в черновики на проверку."""
+        title = str(body.get("title") or "").strip()[:200]
+        date_start = str(body.get("date_start") or "").strip()[:40]
+        venue_id = str(body.get("venue_id") or "").strip()
+        if not title or not date_start or not venue_id:
+            return 400, {"error": "нужны название, дата и площадка"}
+        if not any(v["id"] == venue_id for v in self.store.venues()):
+            return 400, {"error": "выберите площадку из списка"}
+        try:
+            dt = datetime.fromisoformat(date_start.replace(" ", "T"))
+        except ValueError:
+            return 400, {"error": "дата в формате 2026-12-20T18:00"}
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone(timedelta(hours=5)))
+        if dt.timestamp() < time.time() - 6 * 3600:
+            return 400, {"error": "это событие уже прошло"}
+        author = str(body.get("author_name") or "").strip()[:80]
+        contact = str(body.get("author_contact") or "").strip()[:120]
+        drafts = self.store.drafts()
+        published = self.store.published()
+        for item in [*drafts, *published]:
+            if (item.get("title") or "").strip().lower() == title.lower() \
+                    and (item.get("date_start") or "")[:10] == dt.date().isoformat() \
+                    and item.get("venue_id") == venue_id:
+                return 409, {"error": "такое событие уже есть в афише или на проверке"}
+        def num(key):
+            value = body.get(key)
+            try:
+                return int(value) if value not in (None, "") else None
+            except (TypeError, ValueError):
+                return None
+        record = {
+            "id": f"ev-suggest-{secrets.token_hex(4)}",
+            "title": title,
+            "genre": str(body.get("genre") or "Событие").strip()[:80] or "Событие",
+            "genres": [],
+            "date_start": dt.isoformat(timespec="seconds"),
+            "venue_id": venue_id,
+            "hall": (str(body.get("hall") or "").strip() or None),
+            "price_min": num("price_min"), "price_max": num("price_max"),
+            "is_free": bool(body.get("is_free")),
+            "age_limit": (str(body.get("age_limit") or "").strip() or None),
+            "description": (str(body.get("description") or "").strip()[:4000] or None),
+            "ticket_url": (str(body.get("ticket_url") or "").strip() or None),
+            "image_url": (str(body.get("image_url") or "").strip() or None),
+            "source": "suggest",
+            "source_url": (str(body.get("source_url") or "").strip() or None),
+            "tags": [],
+            "status": "draft",
+            "review_reason": "предложено жителем",
+            "review_note": f"{author or 'без имени'}{' · ' + contact if contact else ''}",
+            "submitted_by": author,
+            "author_name": author,
+            "author_contact": contact,
+            "submitted_at": now_iso(),
+            "created_at": now_iso(),
+        }
+        with LOCK:
+            drafts.append(record)
+            write_json(self.store.drafts_path, {"generated_at": now_iso(), "count": len(drafts),
+                                                "events": drafts})
+        self.store.log("suggest", {"id": record["id"], "title": title,
+                                   "venue_id": venue_id, "author": author}, None)
+        return 200, {"ok": True, "id": record["id"]}
+
     def register_organizer(self, body: dict) -> tuple[int, dict]:
         venue_id = (body.get("venue_id") or "").strip()
         org_name = (body.get("org_name") or "").strip()
@@ -1572,6 +1638,9 @@ class Api:
                 return 200, {"user": user, "users_total": len(self.auth.users())}
             if path.startswith("/api/org/") and (not user or user.get("role") != "organizer"):
                 return 401, {"error": "сессия истекла — войдите в кабинет заново"}
+
+            if method == "POST" and path == "/api/suggest":
+                return self.suggest(body)
 
             if user is None:
                 return 401, {"error": "нужен вход в админку"}

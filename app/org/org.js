@@ -94,7 +94,7 @@
     $('#pending-card').hidden = !pending;
     $('#work-nav').hidden = pending;
     if (pending) {
-      ['info', 'all', 'submit', 'stats', 'drafts', 'published'].forEach((name) => { $(`#section-${name}`).hidden = true; });
+      ['info', 'requests', 'submit', 'stats', 'published'].forEach((name) => { $(`#section-${name}`).hidden = true; });
       $('#btn-new-event').hidden = true;
       return;
     }
@@ -104,19 +104,16 @@
     renderDashboard(data);
     renderNotifications(data.notifications || [], data.unread || 0);
     renderList('#list-all', data.rejected || [], '#all-empty', true);
-    const attention = (data.rejected || []).length;
-    const badge = $('#all-badge');
-    if (badge) { badge.textContent = attention; badge.hidden = attention === 0; }
-    const draftsBadge = $('#drafts-badge');
-    if (draftsBadge) {
-      const waiting = (data.submissions || []).length;
-      draftsBadge.textContent = waiting;
-      draftsBadge.hidden = waiting === 0;
-    }
     renderList('#submissions', data.submissions || [], '#subs-empty', true);
     renderList('#published', data.published || [], '#pub-empty', true);
+    const requestsBadge = $('#requests-badge');
+    if (requestsBadge) {
+      const total = (data.rejected || []).length + (data.submissions || []).length;
+      requestsBadge.textContent = total;
+      requestsBadge.hidden = total === 0;
+    }
     loadMetrics();
-    if (!silent && !editingId) switchSection('all');
+    if (!silent && !editingId) switchSection('info');
   }
 
   function renderDashboard(data) {
@@ -182,7 +179,7 @@
     document.querySelectorAll('[data-section]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.section === name);
     });
-    ['info', 'all', 'submit', 'stats', 'drafts', 'published'].forEach((key) => {
+    ['info', 'requests', 'submit', 'stats', 'published'].forEach((key) => {
       $(`#section-${key}`).hidden = key !== name;
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -829,7 +826,7 @@
     updateCompleteness();
   }
 
-  $('#btn-cancel-edit').addEventListener('click', () => { stopEdit(); switchSection('all'); });
+  $('#btn-cancel-edit').addEventListener('click', () => { stopEdit(); switchSection('requests'); });
 
   $('#btn-delete-event').addEventListener('click', async () => {
     if (!editingId) return;
@@ -837,7 +834,7 @@
       await api('/api/org/event/delete', { method: 'POST', body: JSON.stringify({ id: editingId }) });
       stopEdit();
       await loadState();
-      switchSection('all');
+      switchSection('requests');
     } catch (err) { alert(err.message); }
   });
 

@@ -79,23 +79,29 @@
       </div>
 
       <nav class="nav-list" id="work-nav" aria-label="Разделы кабинета">
+        <button class="nav-list__item is-active" type="button" data-section="info">Информация о площадке</button>
+        <button class="nav-list__item" type="button" data-section="requests">Мои заявки<span class="nav-list__badge" id="requests-badge" hidden>0</span></button>
         <button class="nav-list__item" type="button" data-section="stats">Статистика</button>
-        <button class="nav-list__item is-active" type="button" data-section="all">События<span class="nav-list__badge" id="all-badge" hidden>0</span></button>
-        <button class="nav-list__item" type="button" data-section="info">Информация о площадке</button>
-        <button class="nav-list__item" type="button" data-section="drafts">Мои заявки<span class="nav-list__badge nav-list__badge--soft" id="drafts-badge" hidden>0</span></button>
         <button class="nav-list__item" type="button" data-section="published">Опубликованные</button>
       </nav>
 
-      <div id="section-all">
+      <div id="section-requests" hidden>
         <section class="card">
           <h2>Требуют внимания</h2>
-          <p class="hint">Отклонённые события с причиной. После правки их можно снова отправить на модерацию. Заявки на модерации — в «Моих заявках», события в афише — в «Опубликованных».</p>
+          <p class="hint">Отклонённые события с причиной. После правки их можно снова отправить на модерацию. Заявки на модерации — ниже в этом же разделе, события в афише — в «Опубликованных».</p>
           <ul id="list-all" class="list"></ul>
           <p class="empty" id="all-empty" hidden>Событий пока нет.</p>
         </section>
+
+        <section class="card">
+          <h2>Мои заявки</h2>
+          <p class="hint">Заявки, которые ждут проверки администратором.</p>
+          <ul id="submissions" class="list"></ul>
+          <p class="empty" id="subs-empty" hidden>Заявок пока нет.</p>
+        </section>
       </div>
 
-      <div id="section-info" hidden>
+      <div id="section-info">
         <section class="card">
           <h2>Информация о площадке</h2>
           <p class="hint">Эти данные видит зритель в карточке площадки.</p>
@@ -242,14 +248,6 @@
           </div>
           <ul id="metrics-list" class="list"></ul>
           <p class="empty" id="metrics-empty" hidden>Пока нет данных — статистика появится после первых просмотров.</p>
-        </section>
-      </div>
-
-      <div id="section-drafts" hidden>
-        <section class="card">
-          <h2>Мои заявки</h2>
-          <ul id="submissions" class="list"></ul>
-          <p class="empty" id="subs-empty" hidden>Заявок пока нет.</p>
         </section>
       </div>
 

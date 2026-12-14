@@ -66,12 +66,12 @@ PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORE
 FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
 
 WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
-REPORT_RE = re.compile(r"наполнен|наполнилась|прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
+REPORT_RE = re.compile(r"наполнен|наполнилась|открылась|открылся|прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
 PROMO_RE = re.compile(r"корпоратив|скидк|распродаж|чёрная пятница|черная пятница|акци[яи]|бонус|кэшбэк|кешбэк|товар|магазин|покупк|доставк|ваканси|трудоустройств|коллекц[ия]|гардероб|обув|одежд|парфюм|витрин|заказ|подборк|подарк|розыгрыш|лотере|приз|пожарн|безопасност|гирлянд", re.IGNORECASE)
-STRONG_EVENT_RE = re.compile(r"концерт|спектакл|выставк|фестивал|мастер-класс|экскурси|представлени|ярмарк|лекци|встреч|премьер|показ|квест|баттл|турнир|чемпионат|цирк|театральн|выступлени", re.IGNORECASE)
+STRONG_EVENT_RE = re.compile(r"концерт|спектакл|выставк|фестивал|мастер-класс|экскурси|представлени|ярмарк|лекци|(?<![а-яё])встреч[а-яё]*\b|премьер|(?<![а-яё])показ[а-яё]*\b|квест|баттл|турнир|чемпионат|цирк|театральн|выступлени|проект", re.IGNORECASE)
 GREETING_RE = re.compile(r"поздравляем|с праздником|с днём|спасибо", re.IGNORECASE)
-PARTICIPANT_RE = re.compile(r"знакомить вас с участниками|продолжаем знакомить|рассказываем ещё о|сегодня в центре внимания|на ярмарке вы сможете|также на ярмарке|подробности, участники|книжно-культурный центр", re.IGNORECASE)
-INVITE_RE = re.compile(r"приглашаем|приглашает|вход свободн|вход по|билет|запис[ьа]|регистрац|начало|старт|состоится|пройдёт|пройдет|ждём|ждем", re.IGNORECASE)
+PARTICIPANT_RE = re.compile(r"знакомить вас с участниками|продолжаем знакомить|рассказываем ещё о|сегодня в центре внимания|подробности, участники", re.IGNORECASE)
+INVITE_RE = re.compile(r"приглашаем|приглашает|вход свободн|вход по|билет|запис[ьа]|регистрац|начало|старт|состоится|пройдёт|пройдет|ждём|ждем|объявляем|запускает|стартует|участв|выбирайте", re.IGNORECASE)
 DIGEST_RE = re.compile(r"важные даты|собрали для вас|календарь|дайджест|афиша на|афиша месяца|афиша декабря|афиша выходных|рубрика|будни краеведческого", re.IGNORECASE)
 HEADER_RE = re.compile(r"^\s*(официальное сообщество|действия|запись закреплена|показать ещё|показать еще)\s*$", re.IGNORECASE)
 JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
@@ -150,6 +150,13 @@ def parse_date(text: str, today: date) -> tuple[date, date] | None:
             year2 = int(y2) if y2 else year1
             start = resolve_date(year1, month1, int(d1), today)
             end = resolve_date(year2, month2, int(d2), today)
+            if not start:
+                try:
+                    raw_start = date(year1, month1, int(d1))
+                except ValueError:
+                    raw_start = None
+                if raw_start and raw_start < today and end and end >= today:
+                    start = today
             if start and end:
                 if end < start:
                     end = resolve_date(year2 + 1, month2, int(d2), today, allow_next_year=False)
@@ -285,10 +292,6 @@ def pick_title(text: str, source_name: str = "") -> str:
             return False
         if line.lower() in skip_names:
             return False
-        if source_norm:
-            line_norm = re.sub(r"[^a-zа-яё0-9]+", "", line.lower())
-            if source_norm in line_norm and len(line) < 100:
-                return False
         if DATE_TEXT.search(line) or DATE_NUM.search(line) or TIME_RE.search(line):
             return False
         if PRICE_RE.search(line) or FREE_RE.search(line):
@@ -357,8 +360,80 @@ def detect_venue(text: str) -> str | None:
     return None
 
 
+def normalize_words(value: str) -> set[str]:
+    return {w for w in re.findall(r"[а-яёa-z0-9]{3,}", (value or "").lower()) if w not in {"это", "для", "как", "или", "при", "все", "вас", "ваш", "вам", "нам", "его", "она", "они", "этот", "этой", "этом"}}
+
+def closest_text_title(image_title: str, post_text: str) -> str:
+    """Находит в тексте строку, которая исправляет OCR-название с картинки."""
+    wanted = normalize_words(image_title)
+    if not wanted or not post_text:
+        return ""
+    best, best_score = "", 0.0
+    for line in post_text.splitlines():
+        line = line.strip(" «»\"' —-•")
+        if len(line) < 8 or len(line) > 140:
+            continue
+        if line.endswith(":") or DATE_TEXT.search(line) or TIME_RE.search(line):
+            continue
+        words = normalize_words(line)
+        if not words:
+            continue
+        score = len(wanted & words) / max(1, len(wanted))
+        if STRONG_EVENT_RE.search(line):
+            score += 0.15
+        if score > best_score:
+            best, best_score = line, score
+    return best if best_score >= 0.35 else ""
+
+def title_from_image(ocr_text: str, post_text: str, source_name: str) -> tuple[str, str, bool]:
+    """Название с картинки + сверка/исправление по тексту поста."""
+    image_title = pick_title(ocr_text, source_name) if ocr_text.strip() else ""
+    text_title = pick_title(post_text, source_name) if post_text.strip() else ""
+    if not image_title:
+        return text_title, "text", False
+    if re.match(r"^\s*(1\s*этаж|атриум|телефон|вход|билет|стоимость|место|адрес|\d+\s*этаж)", image_title, re.IGNORECASE):
+        return (text_title or image_title), "text", False
+    a = normalize_words(image_title)
+    b = normalize_words(post_text)
+    overlap = len(a & b) / max(1, len(a))
+    verified = overlap >= 0.5
+    if verified:
+        corrected = closest_text_title(image_title, post_text)
+        if corrected:
+            return corrected, "text", True
+        if text_title:
+            return text_title, "text", True
+        return image_title, "image", True
+    if text_title:
+        c = normalize_words(text_title)
+        if c and len(a & c) / max(1, len(a)) >= 0.5:
+            return text_title, "text", True
+    return (text_title or image_title), "text", False
+
+def image_has_event(post: dict, today: date) -> tuple[bool, str]:
+    """На картинке должно быть название/дата/время мероприятия, а не просто реклама."""
+    ocr = clean(post.get("ocr_text") or "")
+    text = clean(post.get("text") or "")
+    if not ocr:
+        # OCR не прочитал картинку — это ошибка чтения, а не отсутствие события.
+        if STRONG_EVENT_RE.search(text) and (parse_date(text, today) or parse_period(text, today)):
+            return True, "OCR не прочитал картинку — проверено по тексту"
+        return False, "на картинке нет распознанного текста, в тексте нет события"
+    if not EVENT_WORDS.search(ocr):
+        return False, "на картинке нет названия мероприятия"
+    numeric_dates = set(re.findall(r"\b\d{1,2}[./]\d{1,2}\b", ocr))
+    if len(numeric_dates) >= 4 or ("афиша" in ocr.lower() and len(numeric_dates) >= 3):
+        return False, "на картинке общая афиша — нужны отдельные посты"
+    return True, ""
+
 def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
-    text = clean((post.get("text") or "") + "\n" + (post.get("ocr_text") or ""), source.get("name") or "")
+    source_name = source.get("name") or ""
+    post_text = clean(post.get("text") or "", source_name)
+    ocr_text = clean(post.get("ocr_text") or "", source_name)
+    gate_ok, gate_reason = image_has_event(post, today)
+    if not gate_ok:
+        return None, gate_reason
+    text = (post_text + "\n" + ocr_text).strip()
     if not text:
         return None, "пустой текст"
 
@@ -429,7 +504,7 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
 
     date_start = datetime(start_day.year, start_day.month, start_day.day, hour, minute, tzinfo=TZ)
     price = int(price_match.group(1)) if price_match else None
-    title = pick_title(text, source.get("name") or "")
+    title, title_source, title_verified = title_from_image(ocr_text, post_text, source_name)
     if not title:
         return None, "не удалось выделить название"
 
@@ -437,6 +512,8 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
     record = {
         "id": f"ev-vk-{digest}",
         "title": title[:120],
+        "title_source": title_source,
+        "title_verified": title_verified,
         "genre": None,
         "date_start": date_start.isoformat(),
         "date_end": None if end_day == start_day else datetime(end_day.year, end_day.month, end_day.day, 23, 59, tzinfo=TZ).isoformat(),
@@ -448,7 +525,7 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
         "is_free": free and price is None,
         "price_text": f"от {price} ₽" if price else ("бесплатно" if free else None),
         "age_limit": None,
-        "description": text[:4000],
+        "description": (post_text or ocr_text)[:4000],
         "image_url": post.get("image") or None,
         "ticket_url": None,
         "ticket_partner": "ВКонтакте",

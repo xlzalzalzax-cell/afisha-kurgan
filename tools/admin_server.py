@@ -873,6 +873,55 @@ class Api:
     def is_admin(self, user: dict | None) -> bool:
         return bool(user) and user.get("role") in ("admin", "service")
 
+    def import_drafts(self, body: dict, user: dict) -> tuple[int, dict]:
+        """Импорт черновиков из внешнего сборщика (ВК и т.п.) в админку."""
+        items = body.get("events")
+        if not isinstance(items, list):
+            return 400, {"error": "нужен список events"}
+        source = str(body.get("source") or "vk").strip()[:40] or "vk"
+        drafts = self.store.drafts()
+        published = self.store.published()
+        known_ids = {d.get("id") for d in drafts} | {e.get("id") for e in published}
+        known_keys = {(str(d.get("title") or "").strip().lower(),
+                       str(d.get("date_start") or "")[:10],
+                       d.get("venue_id")) for d in [*drafts, *published]}
+        accepted = []
+        skipped = []
+        for item in items[:500]:
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "").strip()[:200]
+            date_start = str(item.get("date_start") or "").strip()[:40]
+            venue_id = str(item.get("venue_id") or "").strip()
+            if not title or not date_start or not venue_id:
+                skipped.append({"id": item.get("id"), "reason": "нет названия, даты или площадки"})
+                continue
+            eid = str(item.get("id") or "").strip() or f"ev-import-{secrets.token_hex(4)}"
+            key = (title.lower(), date_start[:10], venue_id)
+            if eid in known_ids or key in known_keys:
+                skipped.append({"id": eid, "reason": "уже есть"})
+                continue
+            record = dict(item)
+            record["id"] = eid
+            record["title"] = title
+            record["date_start"] = date_start
+            record["venue_id"] = venue_id
+            record["status"] = "draft"
+            record["source"] = str(item.get("source") or source)[:40]
+            record.setdefault("review_reason", "из ВК" if source == "vk" else f"из {source}")
+            record["imported_at"] = now_iso()
+            drafts.append(record)
+            accepted.append(eid)
+            known_ids.add(eid)
+            known_keys.add(key)
+        with LOCK:
+            write_json(self.store.drafts_path, {"generated_at": now_iso(), "count": len(drafts),
+                                                "events": drafts})
+        self.store.log("import_drafts", {"source": source, "accepted": len(accepted),
+                                         "skipped": len(skipped)}, user)
+        return 200, {"ok": True, "accepted": len(accepted), "skipped": skipped,
+                     "total": len(drafts)}
+
     def suggest(self, body: dict) -> tuple[int, dict]:
         """Публичная предложка: заявка от жителя попадает в черновики на проверку."""
         title = str(body.get("title") or "").strip()[:200]
@@ -1709,6 +1758,10 @@ class Api:
                 return 200, self.store.stats()
             if method == "POST" and path == "/api/update":
                 return 200, self.store.update(body.get("id", ""), body.get("fields") or {}, user)
+            if method == "POST" and path == "/api/drafts/import":
+                if not self.is_admin(user):
+                    return 401, {"error": "нужен вход в админку"}
+                return self.import_drafts(body, user)
             if method == "POST" and path == "/api/bulk":
                 if not self.is_admin(user):
                     return 401, {"error": "нужен вход в админку"}

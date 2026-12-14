@@ -29,6 +29,48 @@
       "name": "Гипер Сити",
       "url": "https://vk.com/hyper_city",
       "venue_id": "ven-hypercity"
+    },
+    {
+      "id": "publicgdntd",
+      "name": "ГДНТ / КДЦ",
+      "url": "https://vk.com/publicgdntd",
+      "venue_id": "ven-gdnt"
+    },
+    {
+      "id": "dk_gorky",
+      "name": "ДК им. Горького",
+      "url": "https://vk.com/dk.gorky",
+      "venue_id": "ven-gdk-gorkogo"
+    },
+    {
+      "id": "sovremennikkurgan",
+      "name": "Современник",
+      "url": "https://vk.com/sovremennikkurgan",
+      "venue_id": "ven-sovremennik"
+    },
+    {
+      "id": "svobodakurgan",
+      "name": "Бар «Свобода»",
+      "url": "https://vk.com/svobodakurgan",
+      "venue_id": "ven-svoboda"
+    },
+    {
+      "id": "sputnik",
+      "name": "Спутник",
+      "url": "https://vk.com/club206860016",
+      "venue_id": "ven-sputnik"
+    },
+    {
+      "id": "cheremushki",
+      "name": "КЦ «Черёмушки»",
+      "url": "https://vk.com/club194731933",
+      "venue_id": "ven-cheremushki"
+    },
+    {
+      "id": "ultracinemakurgan",
+      "name": "Ultra Cinema Курган",
+      "url": "https://vk.com/ultracinemakurgan",
+      "venue_id": "ven-ultra-cinema"
     }
   ]
 }

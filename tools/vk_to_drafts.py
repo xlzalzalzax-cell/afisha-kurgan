@@ -4,9 +4,10 @@
     python tools/vk_to_drafts.py                # обработать всё из tools/out/vk/
     python tools/vk_to_drafts.py --dry-run      # только показать, что нашлось
     python tools/vk_to_drafts.py --merge        # добавить в tools/out/drafts.json
+    python tools/vk_to_drafts.py --explain      # показать, почему посты отклонены
 
-Правила отбора намеренно строгие: нужен день и месяц, а также время или цена,
-иначе пост считается новостью, а не анонсом.
+Правила: нужна дата/период и слово-событие. Время и цена желательны, но если
+их нет — черновик всё равно создаётся, с пометкой «время уточняется».
 """
 
 from __future__ import annotations
@@ -23,137 +24,208 @@ ROOT = Path(__file__).resolve().parent
 VK_DIR = ROOT / "out" / "vk"
 DRAFTS = ROOT / "out" / "drafts.json"
 EVENTS = ROOT.parent / "app" / "data" / "events.json"
+DIAGNOSTICS = ROOT / "out" / "vk-diagnostics.json"
 TZ = timezone(timedelta(hours=5))
 
 MONTHS = {
-    "январ": 1, "феврал": 2, "март": 3, "апрел": 4, "ма": 5, "июн": 6,
-    "июл": 7, "август": 8, "сентябр": 9, "октябр": 10, "ноябр": 11, "декабр": 12,
+    "январ": 1, "янв": 1, "феврал": 2, "фев": 2, "март": 3, "апрел": 4,
+    "апр": 4, "ма": 5, "июн": 6, "июл": 7, "август": 8, "авг": 8,
+    "сентябр": 9, "сен": 9, "октябр": 10, "окт": 10, "ноябр": 11, "ноя": 11,
+    "декабр": 12, "дек": 12,
 }
-MONTH_RE = "|".join(MONTHS)
+MONTH_RE = "|".join(sorted(MONTHS, key=len, reverse=True))
 EVENT_WORDS = re.compile(
-    r"концерт|спектакл|выставк|экспозици|вернисаж|фестивал|мастер-класс|экскурси|представлени|"
-    r"ярмарк|лекци|встреч|премьер|показ|игров|квест|конкурс",
+    r"концерт|спектакл|выставк|экспозици|вернисаж|фестивал|мастер-класс|экскурси|"
+    r"представлени|ярмарк|лекци|встреч|премьер|показ|игров|квест|конкурс|"
+    r"вечеринк|дискотек|шоу|баттл|турнир|кинопоказ|фильм|праздник|вечер|"
+    r"программ|ёлочн|елк|флешмоб|перформанс|выступлени|соревновани|чемпионат|"
+    r"игротек|анимац|акци|концертн|театральн|цирк|выставок",
     re.IGNORECASE,
 )
 
-DATE_TEXT = re.compile(rf"(\d{{1,2}})\s*[-–—]?\s*(\d{{1,2}})?\s*({MONTH_RE})[а-яё]*", re.IGNORECASE)
+DATE_TEXT = re.compile(rf"(\d{{1,2}})\s*(?:[-–—]|и|,)?\s*(\d{{1,2}})?\s*({MONTH_RE})[а-яё]*", re.IGNORECASE)
 DATE_NUM = re.compile(r"\b(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\b")
-TIME_RE = re.compile(r"\b(\d{1,2})[:.](\d{2})\b")
-PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORECASE)
-FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
+RANGE_DAY = re.compile(rf"с\s+(\d{{1,2}})\s+по\s+(\d{{1,2}})\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
+CROSS_RANGE = re.compile(
+    rf"с\s+(\d{{1,2}})\s+({MONTH_RE})[а-яё]*(?:\s+(\d{{4}}))?\s*(?:по|до)\s+"
+    rf"(\d{{1,2}})\s+({MONTH_RE})[а-яё]*(?:\s+(\d{{4}}))?",
+    re.IGNORECASE,
+)
 PERIOD_MONTH = re.compile(rf"весь\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
 UNTIL_DAY = re.compile(rf"до\s+(\d{{1,2}})\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
-RANGE_DAY = re.compile(rf"с\s+(\d{{1,2}})\s+по\s+(\d{{1,2}})\s+({MONTH_RE})[а-яё]*", re.IGNORECASE)
 ALL_DAY = re.compile(r"весь\s+день|круглый\s+день", re.IGNORECASE)
 DAILY = re.compile(r"ежедневно|каждый\s+день|в\s+течение\s+(?:всего\s+)?(?:месяца|недели)", re.IGNORECASE)
+TIME_RE = re.compile(r"(?<!\d)(\d{1,2})[:.](\d{2})(?!\d)")
+TIME_WORD_RE = re.compile(r"(?:начало|старт|в)\s*(?:в\s*)?(\d{1,2})\s*(?:час|ч)\b", re.IGNORECASE)
+RELATIVE = re.compile(r"\b(сегодня|завтра|послезавтра)\b", re.IGNORECASE)
+WEEKDAY = re.compile(r"\bв\s+(понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)\b", re.IGNORECASE)
+WEEKEND = re.compile(r"на\s+выходн|в\s+выходн|в\s+эти\s+выходные", re.IGNORECASE)
+THIS_WEEK = re.compile(r"на\s+этой\s+неделе", re.IGNORECASE)
+PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORECASE)
+FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
+
+WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
+JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
+                        r"^\d+[\s\d.,:]*$|^[\W_]+$|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
 
 
 def clean(text: str) -> str:
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"#\S+", "", text)
     text = re.sub(r"[ \t]+", " ", text)
-    return "\n".join(line.strip() for line in text.splitlines() if line.strip())
-
-
-def parse_date(text: str, today: date) -> tuple[date, date] | None:
-    """Возвращает (начало, конец) — для «12–13 декабря» конец будет 13-м."""
-    match = DATE_TEXT.search(text)
-    if match:
-        first = int(match.group(1))
-        second = int(match.group(2)) if match.group(2) else first
-        month_word = match.group(3).lower()
-        month = next((num for stem, num in MONTHS.items() if month_word.startswith(stem)), None)
-        if month:
-            year = today.year
-            try:
-                start = date(year, month, first)
-                end = date(year, month, max(second, first))
-            except ValueError:
-                return None
-            if start < today - timedelta(days=2):
-                start = date(year + 1, month, first)
-                end = date(year + 1, month, max(second, first))
-            return start, end
-
-    match = DATE_NUM.search(text)
-    if match:
-        day, month = int(match.group(1)), int(match.group(2))
-        year = today.year
-        if match.group(3):
-            raw = match.group(3)
-            year = int(raw) + (2000 if len(raw) == 2 else 0)
-        try:
-            start = date(year, month, day)
-        except ValueError:
-            return None
-        if start < today - timedelta(days=2):
-            try:
-                start = date(year + 1, month, day)
-            except ValueError:
-                return None
-        return start, start
-
-    return None
+    noise = {
+        "действия", "официальное сообщество", "запись закреплена",
+        "показать ещё", "показать еще", "выбор реакции",
+        "написать комментарий...", "отправить реакцию «лайк»",
+    }
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return "\n".join(line for line in lines if line.lower() not in noise)
 
 
 def month_number(word: str) -> int | None:
     low = word.lower()
-    for stem, num in MONTHS.items():
+    for stem, num in sorted(MONTHS.items(), key=lambda kv: -len(kv[0])):
         if low.startswith(stem):
             return num
     return None
 
 
-def last_day(year: int, month: int) -> date:
-    if month == 12:
-        return date(year, 12, 31)
-    return date(year, month + 1, 1) - timedelta(days=1)
+def resolve_date(year: int, month: int, day: int, today: date, allow_next_year: bool = True) -> date | None:
+    try:
+        candidate = date(year, month, day)
+    except ValueError:
+        return None
+    if candidate >= today - timedelta(days=2):
+        return candidate
+    if not allow_next_year:
+        return None
+    try:
+        nxt = date(year + 1, month, day)
+    except ValueError:
+        return None
+    if 0 <= (nxt - today).days <= 180:
+        return nxt
+    return None
+
+
+def yesterday_range(today: date, days: int) -> tuple[date, date]:
+    return today, today + timedelta(days=days)
+
+
+def parse_date(text: str, today: date) -> tuple[date, date] | None:
+    """Возвращает (начало, конец) для даты или диапазона дат."""
+    match = CROSS_RANGE.search(text)
+    if match:
+        d1, m1, y1, d2, m2, y2 = match.groups()
+        month1, month2 = month_number(m1), month_number(m2)
+        if month1 and month2:
+            year1 = int(y1) if y1 else today.year
+            year2 = int(y2) if y2 else year1
+            start = resolve_date(year1, month1, int(d1), today)
+            end = resolve_date(year2, month2, int(d2), today)
+            if start and end:
+                if end < start:
+                    end = resolve_date(year2 + 1, month2, int(d2), today, allow_next_year=False)
+                if end and end >= start:
+                    return start, end
+
+    match = DATE_TEXT.search(text)
+    if match:
+        first, second, month_word = int(match.group(1)), match.group(2), match.group(3)
+        month = month_number(month_word)
+        if month:
+            start = resolve_date(today.year, month, first, today)
+            if start:
+                end = resolve_date(start.year, month, int(second) if second else first, today, allow_next_year=False)
+                if end and end >= start:
+                    return start, end
+            return None
+
+    match = DATE_NUM.search(text)
+    if match:
+        day, month = int(match.group(1)), int(match.group(2))
+        year = int(match.group(3)) if match.group(3) else today.year
+        if match.group(3) and len(match.group(3)) == 2:
+            year += 2000
+        start = resolve_date(year, month, day, today, allow_next_year=not bool(match.group(3)))
+        return (start, start) if start else None
+
+    match = RELATIVE.search(text)
+    if match:
+        word = match.group(1).lower()
+        shift = {"сегодня": 0, "завтра": 1, "послезавтра": 2}[word]
+        day = today + timedelta(days=shift)
+        return day, day
+
+    match = WEEKDAY.search(text)
+    if match:
+        target = WEEKDAYS[match.group(1).lower()]
+        days_ahead = (target - today.weekday()) % 7
+        day = today + timedelta(days=days_ahead)
+        if days_ahead == 0:
+            # «в субботу» в субботу — считаем сегодняшним днём
+            pass
+        return day, day
+
+    if WEEKEND.search(text):
+        sat = today + timedelta(days=(5 - today.weekday()) % 7)
+        if sat < today:
+            sat += timedelta(days=7)
+        sun = sat + timedelta(days=1)
+        return sat, sun
+
+    if THIS_WEEK.search(text):
+        return today, today + timedelta(days=(6 - today.weekday()) % 7)
+
+    return None
 
 
 def parse_period(text: str, today: date) -> tuple[date, date] | None:
-    """«весь декабрь», «до 31 декабря», «с 1 по 20 декабря» — выставки и кампании."""
     match = RANGE_DAY.search(text)
     if match:
         first, second, word = int(match.group(1)), int(match.group(2)), match.group(3)
         month = month_number(word)
         if month:
-            year = today.year
             try:
-                start = date(year, month, first)
-                end = date(year, month, second)
+                start = date(today.year, month, first)
+                end = date(today.year, month, second)
             except ValueError:
                 return None
-            if end < start:
-                start, end = end, start
-            if end < today:
-                start = date(year + 1, month, first)
-                end = date(year + 1, month, second)
-            return start, end
+            if end < today - timedelta(days=2):
+                try:
+                    start = date(today.year + 1, month, first)
+                    end = date(today.year + 1, month, second)
+                except ValueError:
+                    return None
+            if start < today:
+                start = today
+            if end >= start and (start - today).days <= 180:
+                return start, end
 
     match = UNTIL_DAY.search(text)
     if match:
         day, word = int(match.group(1)), match.group(2)
         month = month_number(word)
         if month:
-            year = today.year
-            try:
-                end = date(year, month, day)
-            except ValueError:
-                return None
-            if end < today:
-                end = date(year + 1, month, day)
-            start = today if end >= today else end
-            return start, end
+            end = resolve_date(today.year, month, day, today)
+            if end and (end - today).days <= 180:
+                return today, end
 
     match = PERIOD_MONTH.search(text)
     if match:
         month = month_number(match.group(1))
         if month:
             year = today.year
-            if month < today.month:
-                year += 1
-            start = max(today, date(year, month, 1))
-            return start, last_day(year, month)
+            first = date(year, month, 1)
+            start = max(today, first)
+            if start < today:
+                first = date(year + 1, month, 1)
+                start = first
+            nxt_month = date(start.year + (1 if start.month == 12 else 0),
+                             (start.month % 12) + 1, 1)
+            end = nxt_month - timedelta(days=1)
+            if (start - today).days <= 180:
+                return start, end
 
     return None
 
@@ -161,14 +233,14 @@ def parse_period(text: str, today: date) -> tuple[date, date] | None:
 def parse_time(text: str) -> tuple[int, int] | None:
     for match in TIME_RE.finditer(text):
         hour, minute = int(match.group(1)), int(match.group(2))
-        # часы вне 6..23 — это скорее часть даты или номера, а не время начала
         if 6 <= hour <= 23 and 0 <= minute <= 59:
             return hour, minute
+    match = TIME_WORD_RE.search(text)
+    if match:
+        hour = int(match.group(1))
+        if 6 <= hour <= 23:
+            return hour, 0
     return None
-
-
-JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
-                        r"^\d+[\s\d.,:]*$|^[\W_]+$", re.IGNORECASE)
 
 
 def pick_title(text: str, source_name: str = "") -> str:
@@ -189,19 +261,30 @@ def pick_title(text: str, source_name: str = "") -> str:
             return False
         return True
 
-    # сначала строка с событийным словом — она обычно и есть название
     for line in lines[:8]:
         if suitable(line) and EVENT_WORDS.search(line):
             return line
-
     for line in lines[:6]:
         if suitable(line):
             return line
-
     return lines[0][:100] if lines else ""
 
 
 VENUE_HINTS = [
+    ("ultra cinema", "ven-ultra-cinema"),
+    ("ультра синема", "ven-ultra-cinema"),
+    ("кинотеатр россия", "ven-cinema-rossiya"),
+    ("кинотеатр «россия»", "ven-cinema-rossiya"),
+    ("купол", "ven-cinema-rio"),
+    ("ели-пели", "ven-karaoke-eli-peli"),
+    ("боулинг", "ven-rio-bowling"),
+    ("троицкая площадь", "ven-troitskaya"),
+    ("площадь им. ленина", "ven-lenin-square"),
+    ("площадь имени ленина", "ven-lenin-square"),
+    ("площадь ленина", "ven-lenin-square"),
+    ("гипер сити", "ven-hypercity"),
+    ("гиперсити", "ven-hypercity"),
+    ("замания", "ven-hypercity"),
     ("гулливер", "ven-gulliver"),
     ("филармони", "ven-filarmonia"),
     ("драмтеатр", "ven-drama"),
@@ -235,17 +318,16 @@ def detect_venue(text: str) -> str | None:
     return None
 
 
-def build_event(post: dict, source: dict, today: date) -> dict | None:
+def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
     text = clean(post.get("text") or "")
     if not text:
-        return None
+        return None, "пустой текст"
 
     period = parse_period(text, today)
     span = None if period else parse_date(text, today)
 
-    # «ежедневно» без дат — считаем, что событие идёт до конца месяца
     if not period and not span and (ALL_DAY.search(text) or DAILY.search(text)):
-        period = (today, last_day(today.year, today.month))
+        period = (today, today + timedelta(days=31))
 
     if span:
         start_day, end_day = span
@@ -254,43 +336,39 @@ def build_event(post: dict, source: dict, today: date) -> dict | None:
         start_day, end_day = period
         period_phrase = True
     else:
-        return None
+        return None, "нет даты или периода"
 
     if start_day > today + timedelta(days=180):
-        return None
+        return None, "дата дальше 180 дней"
 
     clock = parse_time(text)
     price_match = PRICE_RE.search(text)
     free = bool(FREE_RE.search(text))
 
-    # без времени событие допустимо, если это период (выставка, кампания) или есть цена
-    if not clock and not period_phrase and not price_match and not free:
-        return None
-
     if not EVENT_WORDS.search(text):
-        return None
+        return None, "нет ключевого слова события"
 
-    # без точного времени показываем «в часы работы», а не выдуманные 12:00
-    time_note = None
     if clock:
         hour, minute = clock
+        time_note = None
     elif ALL_DAY.search(text):
         hour, minute = 10, 0
-        time_note = 'весь день'
+        time_note = "весь день"
+    elif period_phrase:
+        hour, minute = 10, 0
+        time_note = "в часы работы"
     else:
         hour, minute = 10, 0
-        time_note = 'в часы работы'
+        time_note = "время уточняется"
 
     date_start = datetime(start_day.year, start_day.month, start_day.day, hour, minute, tzinfo=TZ)
-
     price = int(price_match.group(1)) if price_match else None
-    title = pick_title(text, source.get('name') or '')
+    title = pick_title(text, source.get("name") or "")
     if not title:
-        return None
+        return None, "не удалось выделить название"
 
     digest = hashlib.sha1(f"{title}|{date_start.isoformat()}|{source.get('id')}".encode()).hexdigest()[:8]
-
-    return {
+    record = {
         "id": f"ev-vk-{digest}",
         "title": title[:120],
         "genre": None,
@@ -314,12 +392,18 @@ def build_event(post: dict, source: dict, today: date) -> dict | None:
         "status": "draft",
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
+    return record, ""
+
+
+def build_event(post: dict, source: dict, today: date) -> dict | None:
+    return build_event_detailed(post, source, today)[0]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge", action="store_true", help="добавить в tools/out/drafts.json")
+    ap.add_argument("--explain", action="store_true", help="показать причины отклонения постов")
     args = ap.parse_args()
 
     sources = {}
@@ -332,7 +416,28 @@ def main() -> int:
     known = {(e.get("title", "").strip().lower(), (e.get("date_start") or "")[:10]) for e in existing}
 
     today = datetime.now(TZ).date()
-    found = []
+    found: list[dict] = []
+    diagnostics: list[dict] = []
+    reasons: dict[str, int] = {}
+    accepted = 0
+
+    def process(post: dict, source: dict) -> None:
+        nonlocal accepted
+        event, reason = build_event_detailed(post, source, today)
+        if not event:
+            diagnostics.append({"source": source.get("id"), "url": post.get("url"),
+                                "text": (post.get("text") or "")[:180], "reason": reason})
+            reasons[reason] = reasons.get(reason, 0) + 1
+            return
+        key = (event["title"].strip().lower(), event["date_start"][:10])
+        if key in known:
+            diagnostics.append({"source": source.get("id"), "url": post.get("url"),
+                                "title": event["title"], "reason": "уже есть в афише"})
+            reasons["уже есть в афише"] = reasons.get("уже есть в афише", 0) + 1
+            return
+        known.add(key)
+        found.append(event)
+        accepted += 1
 
     manual_dir = VK_DIR / "manual"
     if manual_dir.exists():
@@ -343,21 +448,13 @@ def main() -> int:
                 continue
             if not text:
                 continue
-            image_path = path.with_suffix(".jpg")
             image = ""
-            if image_path.exists():
-                image = str(image_path)
+            if path.with_suffix(".jpg").exists():
+                image = str(path.with_suffix(".jpg"))
             elif path.with_suffix(".png").exists():
                 image = str(path.with_suffix(".png"))
-            event = build_event({"text": text, "image": image, "url": ""},
-                                {"id": "manual", "name": "Ручной ввод", "venue_id": None}, today)
-            if not event:
-                continue
-            key = (event["title"].strip().lower(), event["date_start"][:10])
-            if key in known:
-                continue
-            known.add(key)
-            found.append(event)
+            process({"text": text, "image": image, "url": ""},
+                    {"id": "manual", "name": "Ручной ввод", "venue_id": None})
 
     inbox = VK_DIR / "inbox.json"
     if inbox.exists():
@@ -365,42 +462,40 @@ def main() -> int:
             data = json.loads(inbox.read_text(encoding="utf-8"))
             data.setdefault("source", "telegram")
             data.setdefault("name", "Пересланные сообщения")
-            sources["telegram"] = data
             for post in data.get("posts") or []:
-                event = build_event(post, data, today)
-                if not event:
-                    continue
-                key = (event["title"].strip().lower(), event["date_start"][:10])
-                if key in known:
-                    continue
-                known.add(key)
-                found.append(event)
+                process(post, data)
         except (ValueError, OSError):
             pass
 
     for path in sorted(VK_DIR.glob("*.json")):
-        if path.name == "inbox.json":
+        if path.name == "inbox.json" or path.name.endswith("_deep.json"):
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
         source = sources.get(data.get("source"), data)
         for post in data.get("posts") or []:
-            event = build_event(post, source, today)
-            if not event:
-                continue
-            key = (event["title"].strip().lower(), event["date_start"][:10])
-            if key in known:
-                continue
-            known.add(key)
-            found.append(event)
+            process(post, source)
 
-    print(f"найдено анонсов: {len(found)}")
+    print(f"найдено анонсов: {accepted}")
     for event in found:
         print(f"  {event['date_start'][:16].replace('T', ' ')} · {event['title'][:60]} · {event['price_text'] or 'цена не указана'}")
+    print("отклонено: " + (", ".join(f"{k} — {v}" for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])) or "0"))
+
+    if args.explain:
+        for item in diagnostics[:80]:
+            print(f"  ✗ {item.get('source')} · {item.get('reason')} · {item.get('title') or item.get('text', '')[:90]} · {item.get('url', '')}")
+        print(f"  всего отклонено: {len(diagnostics)}")
 
     out = ROOT / "out" / "drafts-vk.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
                                "count": len(found), "events": found}, ensure_ascii=False, indent=1), encoding="utf-8")
+    DIAGNOSTICS.write_text(json.dumps({"generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
+                                       "accepted": accepted, "rejected": len(diagnostics),
+                                       "reasons": reasons, "items": diagnostics}, ensure_ascii=False, indent=1),
+                           encoding="utf-8")
     print(f"сохранено: {out}")
 
     if args.merge and found:

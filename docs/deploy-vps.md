@@ -1,4 +1,4 @@
-# Публикация на VPS
+﻿# Публикация на VPS
 
 Цель: постоянный адрес `https://афиша-ваш-домен.ru`, установка на телефон, офлайн-режим и независимость от домашней сети.
 
@@ -121,7 +121,8 @@ cd D:\Projects\afisha-kurgan
 ```powershell
 python tools\parse_afisha.py
 python tools\parse_kassir.py
-node tools\parse_vk.mjs
+node tools\vk_parse.mjs
+python tools\vk_to_drafts.py
 node tools\parse_qt.mjs
 python tools\merge_drafts.py
 python tools\admin.py export        # проверка в xlsx
@@ -200,3 +201,4 @@ systemctl restart ssh
 - Let's Encrypt: бесплатно
 
 Это единственный способ получить постоянный адрес с https: бесплатные туннели на домашнем и мобильном интернете у вас не держатся (проверено: 0–25% успешных запросов, обрыв на первом ответе).
+

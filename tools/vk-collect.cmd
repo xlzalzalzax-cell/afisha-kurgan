@@ -10,4 +10,7 @@ set LOG=%ROOT%\tools\out\vk.log
 echo === %DATE% %TIME% === >> "%LOG%"
 set PYTHONIOENCODING=utf-8
 "%NODE%" "%ROOT%\tools\vk_parse.mjs" >> "%LOG%" 2>&1
-"%PY%" -X utf8 "%ROOT%\tools\vk_to_drafts.py" --merge >> "%LOG%" 2>&1
+"%PY%" -X utf8 "%ROOT%\tools\vk_to_drafts.py" --merge --explain >> "%LOG%" 2>&1
+if defined AFISHA_ADMIN_LOGIN if defined AFISHA_ADMIN_PASSWORD (
+  "%PY%" -X utf8 "%ROOT%\tools\vk_import_server.py" --url https://afisha-kurgan.ru >> "%LOG%" 2>&1
+)

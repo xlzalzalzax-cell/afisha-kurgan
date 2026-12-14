@@ -593,6 +593,8 @@ class Store:
             record["hours_short"] = fields.get("hours_short") or fields["hours"].strip()
         if fields.get("office_hours"):
             record["office_hours"] = fields["office_hours"].strip()
+        if "logo_url" in fields:
+            record["logo_url"] = (fields.get("logo_url") or "").strip()[:500]
         if not record.get("route_url"):
             record["route_url"] = f"https://yandex.ru/maps/?rtext=~{lat},{lng}&rtt=auto"
 
@@ -1228,7 +1230,8 @@ class Api:
             "venue": {"id": venue["id"], "name": venue["name"], "short_name": venue.get("short_name", ""),
                       "address": venue.get("address", ""), "hours": venue.get("hours", ""),
                       "office_hours": venue.get("office_hours", ""), "phone": venue.get("phone", ""),
-                      "site_url": venue.get("site_url", ""), "description": venue.get("description", "")} if venue else None,
+                      "site_url": venue.get("site_url", ""), "description": venue.get("description", ""),
+                      "logo_url": venue.get("logo_url", "")} if venue else None,
             "notifications": sorted(self.store.notifications(login), key=lambda n: n.get("created_at") or "", reverse=True)[:20],
             "unread": len([n for n in self.store.notifications(login) if not n.get("read")]),
             "submissions": sorted(drafts, key=lambda e: e.get("created_at") or "", reverse=True)[:50],
@@ -1711,6 +1714,7 @@ class Api:
             "hours": (fields.get("hours") or "").strip(),
             "office_hours": (fields.get("office_hours") or "").strip(),
             "description": (fields.get("description") or "").strip(),
+            "logo_url": (fields.get("logo_url") or "").strip(),
         })
         if fields.get("description"):
             data = read_json(self.venues_path, {"venues": []})

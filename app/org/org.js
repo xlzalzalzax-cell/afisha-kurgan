@@ -75,6 +75,7 @@
     $('#btn-logout').hidden = true;
     $('#btn-notifications').hidden = true;
     $('#venue-name').textContent = 'Афиша · Курган';
+    renderVenueLogo('');
   }
 
   function showWorkspace(data, silent = false) {
@@ -89,6 +90,7 @@
     currentVenue = data.current_venue || organizer.venue_id || '';
     renderVenueSwitch(data.venues || [], currentVenue);
     $('#venue-name').textContent = venue.name || organizer.org_name || 'Моя площадка';
+    renderVenueLogo(venue.logo_url || '');
 
     const pending = organizer.status !== 'active';
     $('#pending-card').hidden = !pending;
@@ -171,6 +173,9 @@
     form.hours.value = venue.hours || '';
     form.office_hours.value = venue.office_hours || '';
     form.description.value = venue.description || '';
+    form.logo_url.value = venue.logo_url || '';
+    refreshLogoPreview();
+    logoStatus.textContent = 'PNG, JPG или WEBP до 5 МБ. Лучше квадратный.';
   }
 
   /* ── разделы ─────────────────────────────────────────── */
@@ -374,6 +379,76 @@
     chip.classList.toggle('is-on', chosenGenres.has(genre));
     chip.setAttribute('aria-pressed', String(chosenGenres.has(genre)));
     updateCompleteness();
+  });
+
+  const logoInput = document.querySelector('#venue-form [name=logo_url]');
+  const logoFile = document.querySelector('#logo-file');
+  const logoPreview = document.querySelector('#logo-preview');
+  const logoPreviewBox = document.querySelector('#logo-preview-box');
+  const logoRemove = document.querySelector('#logo-remove');
+  const logoStatus = document.querySelector('#logo-status');
+
+  function renderVenueLogo(url) {
+    const img = $('#venue-logo');
+    if (!img) return;
+    if (url) {
+      img.src = url;
+      img.hidden = false;
+    } else {
+      img.hidden = true;
+      img.removeAttribute('src');
+    }
+  }
+
+  function refreshLogoPreview() {
+    const url = logoInput.value.trim();
+    logoPreviewBox.hidden = !url;
+    logoRemove.hidden = !url;
+    if (url) logoPreview.src = url;
+    else logoPreview.removeAttribute('src');
+  }
+
+  async function uploadLogo(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      logoStatus.textContent = 'Нужен JPG, PNG или WEBP';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      logoStatus.textContent = 'Файл больше 5 МБ';
+      return;
+    }
+    logoStatus.textContent = 'Загружаем…';
+    try {
+      const res = await fetch(API_BASE + '/api/org/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': file.type,
+          'X-File-Name': file.name || 'logo',
+          'X-Admin-Token': token,
+        },
+        body: file,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `ошибка ${res.status}`);
+      logoInput.value = data.url;
+      refreshLogoPreview();
+      logoStatus.textContent = 'Логотип загружен. Сохраните информацию о площадке.';
+    } catch (err) {
+      logoStatus.textContent = 'Не получилось: ' + err.message;
+    }
+  }
+
+  logoFile.addEventListener('change', async () => {
+    const file = logoFile.files && logoFile.files[0];
+    if (!file) return;
+    await uploadLogo(file);
+    logoFile.value = '';
+  });
+
+  logoRemove.addEventListener('click', () => {
+    logoInput.value = '';
+    refreshLogoPreview();
+    logoStatus.textContent = 'Логотип удалён. Сохраните информацию о площадке.';
   });
 
   const posterInput = document.querySelector('#event-form [name=image_url]');
@@ -978,11 +1053,15 @@
             hours: form.hours.value.trim(),
             office_hours: form.office_hours.value.trim(),
             description: form.description.value.trim(),
+            logo_url: form.logo_url.value.trim(),
           },
         }),
       });
       if (state) state.venue = data.venue;
       $('#venue-name').textContent = data.venue.name;
+      renderVenueLogo(data.venue.logo_url || '');
+      form.logo_url.value = data.venue.logo_url || '';
+      refreshLogoPreview();
       ok.hidden = false;
       setTimeout(() => { ok.hidden = true; }, 3000);
     } catch (err) { alert(err.message); }

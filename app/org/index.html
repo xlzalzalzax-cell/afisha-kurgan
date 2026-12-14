@@ -9,9 +9,12 @@
 </head>
 <body>
   <header class="bar">
-    <div>
-      <b>Кабинет площадки</b>
-      <span id="venue-name">Афиша · Курган</span>
+    <div class="bar__brand">
+      <img class="bar__logo" id="venue-logo" alt="Логотип площадки" hidden>
+      <div>
+        <b>Кабинет площадки</b>
+        <span id="venue-name">Афиша · Курган</span>
+      </div>
     </div>
     <div class="bar__right">
       <button class="btn btn--ghost bell" id="btn-notifications" type="button" hidden>
@@ -108,6 +111,20 @@
           <form id="venue-form" class="grid">
             <label class="wide">Название<input name="name" required maxlength="160"></label>
             <label>Короткое имя<input name="short_name" maxlength="60"></label>
+            <div class="wide">
+              <p class="field-label">Логотип</p>
+              <div class="logo-editor">
+                <div class="logo-editor__preview" id="logo-preview-box" hidden>
+                  <img id="logo-preview" alt="Логотип площадки">
+                </div>
+                <div class="logo-editor__actions">
+                  <label class="btn btn--ghost btn--mini">Выбрать файл<input type="file" id="logo-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+                  <button class="btn btn--ghost btn--mini btn--danger" type="button" id="logo-remove" hidden>Удалить</button>
+                  <span class="hint" id="logo-status">PNG, JPG или WEBP до 5 МБ. Лучше квадратный.</span>
+                </div>
+              </div>
+              <input name="logo_url" type="hidden">
+            </div>
             <label>Адрес<input name="address" required maxlength="160"></label>
             <label>Телефон<input name="phone" maxlength="60"></label>
             <label>Сайт<input name="site_url" maxlength="200" placeholder="https://"></label>

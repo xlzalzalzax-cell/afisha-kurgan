@@ -9,6 +9,10 @@ set +a
 export AFISHA_ANALYTICS_TOKEN="${ANALYTICS_TOKEN:-${AFISHA_ANALYTICS_TOKEN:-}}"
 export PATH="/opt/node22/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONIOENCODING=utf-8
+# Chrome must have a writable home; keep it outside /tmp so it survives reboot.
+export HOME="/opt/afisha-automation/home"
+export XDG_CONFIG_HOME="$HOME/.config"
+mkdir -p "$XDG_CONFIG_HOME"
 LOG_DIR="/opt/afisha-automation/tools/out"
 mkdir -p "$LOG_DIR" "$LOG_DIR/vk" "$LOG_DIR/reports" "$LOG_DIR/raw"
 LOG="$LOG_DIR/cron-$1.log"

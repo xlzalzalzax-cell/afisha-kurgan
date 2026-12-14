@@ -165,6 +165,50 @@ def normalize_url(url: str) -> str:
     return (url or "").replace("https://vk.ru/", "https://vk.com/").rstrip("/")
 
 
+def write_audit(published: list[dict], fresh_by_id: dict[str, dict],
+                fresh_ids_by_source: dict[str, set]) -> dict:
+    """Контрольный проход: дубли, пропавшие события и подозрительные серии."""
+    from collections import defaultdict
+
+    parser_sources = set().union(*SOURCE_SETS.values())
+    titles: dict[tuple[str, str], list[str]] = defaultdict(list)
+    same_slot: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    missing: list[dict] = []
+    for event in published:
+        source = event.get("source")
+        if source not in parser_sources:
+            continue
+        eid = event.get("id")
+        key = (event.get("venue_id") or "", (event.get("title") or "").strip().lower())
+        titles[key].append(str(event.get("date_start") or "")[:10])
+        same_slot[(event.get("venue_id") or "", (event.get("title") or "").strip().lower(),
+                   str(event.get("date_start") or "")[:16])].append(eid)
+        group = next((g for g, sources in SOURCE_SETS.items() if source in sources), None)
+        if group and eid and eid not in fresh_ids_by_source.get(group, set()):
+            missing.append({"id": eid, "title": event.get("title"), "source": source,
+                            "date": event.get("date_start")})
+
+    long_series = []
+    for (venue, title), dates in titles.items():
+        dates = sorted(d for d in dates if d)
+        if len(dates) >= 8 and dates and (date.fromisoformat(dates[-1]) - date.fromisoformat(dates[0])).days >= 10:
+            long_series.append({"venue_id": venue, "title": title, "count": len(dates),
+                                "first": dates[0], "last": dates[-1]})
+    duplicates = [{"venue_id": k[0], "title": k[1], "date": k[2], "ids": ids}
+                  for k, ids in same_slot.items() if len(ids) > 1]
+    report = {
+        "generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
+        "published": len(published),
+        "missing_from_source": missing,
+        "long_series": long_series,
+        "exact_duplicates": duplicates,
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "events-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"аудит: пропавших из источника {len(missing)}, дублей {len(duplicates)}, длинных серий {len(long_series)}")
+    return report
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--collect", action="store_true", help="сначала запустить парсеры")
@@ -328,6 +372,7 @@ def main() -> int:
                 log(f"не удалось создать проверку {eid}: {exc}")
         log(f"на проверку: {eid} | {event.get('title')}")
 
+    write_audit(list(published_by_id.values()), fresh_by_id, fresh_ids_by_source)
     log("готово")
     return 0
 

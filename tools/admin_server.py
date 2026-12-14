@@ -970,7 +970,7 @@ class Api:
         published = self.store.published()
         known_ids = {d.get("id") for d in drafts} | {e.get("id") for e in published}
         known_keys = {(str(d.get("title") or "").strip().lower(),
-                       str(d.get("date_start") or "")[:10],
+                       str(d.get("date_start") or "")[:16],
                        d.get("venue_id")) for d in [*drafts, *published]}
         accepted = []
         skipped = []
@@ -984,7 +984,7 @@ class Api:
                 skipped.append({"id": item.get("id"), "reason": "нет названия, даты или площадки"})
                 continue
             eid = str(item.get("id") or "").strip() or f"ev-import-{secrets.token_hex(4)}"
-            key = (title.lower(), date_start[:10], venue_id)
+            key = (title.lower(), date_start[:16], venue_id)
             if eid in known_ids or (source != "review" and key in known_keys):
                 skipped.append({"id": eid, "reason": "уже есть"})
                 continue

@@ -470,9 +470,16 @@
     }
     const card = (e, opts) => (state.listMode === 'grid' ? productCardHTML(e) : cardHTML(e, opts));
 
+    const dayRestricted = state.filters.includes('today') || state.filters.includes('weekend');
+    const singleDay = state.dateFrom && state.dateTo && state.dateFrom === state.dateTo;
+    const groupOpts = {
+      expandPeriods: !dayRestricted && !singleDay,
+      from: state.dateFrom,
+      to: state.dateTo,
+    };
     if (state.listMode === 'grid') {
       if (state.sort === 'date') {
-        el.list.innerHTML = S.groupByDay(events, state.now).map((g) => `
+        el.list.innerHTML = S.groupByDay(events, state.now, groupOpts).map((g) => `
           <div class="day-head">
             <h2>${esc(g.date)}</h2><span>${esc(g.label)}</span>
             <em>${g.items.length} ${esc(S.plural(g.items.length, 'событие', 'события', 'событий'))}</em>
@@ -521,7 +528,7 @@
       return;
     }
 
-    const groups = S.groupByDay(events, state.now);
+    const groups = S.groupByDay(events, state.now, groupOpts);
     el.list.innerHTML = groups.map((g) => `
       <section class="day-group">
         <header class="day-head">
@@ -2007,7 +2014,7 @@
 
   function openCollection(col) {
     const events = collectionEvents(col);
-    const groups = S.groupByDay(events, state.now);
+    const groups = S.groupByDay(events, state.now, { expandPeriods: true });
     const body = events.length
       ? groups.map((g) => `
         <section class="venue-day">
@@ -2453,7 +2460,12 @@
     const filtered = currentEvents().filter((e) => e.venue_id === v.id);
     const active = filtersActive();
     const events = active ? filtered : all;
-    const groups = S.groupByDay(events, state.now);
+    const venueSingleDay = state.dateFrom && state.dateTo && state.dateFrom === state.dateTo;
+    const groups = S.groupByDay(events, state.now, {
+      expandPeriods: !venueSingleDay && !state.filters.includes('today'),
+      from: state.dateFrom,
+      to: state.dateTo,
+    });
     const countLabel = events.length
       ? `${events.length} ${S.plural(events.length, 'событие', 'события', 'событий')}`
       : 'нет событий';

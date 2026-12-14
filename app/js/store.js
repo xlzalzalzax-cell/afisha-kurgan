@@ -342,11 +342,13 @@
     return days.length ? days : [start];
   }
 
-  function groupByDay(list, now) {
+  function groupByDay(list, now, options = {}) {
     const groups = [];
     const index = new Map();
-    for (const e of list) {
-      const key = displayDay(e, now);
+    const today = nowParts(now || new Date()).key;
+    const from = options.from || '';
+    const to = options.to || '';
+    const add = (key, e) => {
       if (!index.has(key)) {
         const iso = `${key}T12:00:00+05:00`;
         const g = { key, label: dayLabel(iso, now), date: fmtDay(iso), items: [] };
@@ -354,7 +356,21 @@
         groups.push(g);
       }
       index.get(key).items.push(e);
+    };
+    for (const e of list) {
+      if (options.expandPeriods) {
+        // Длительное событие показываем в каждом дне, когда оно идёт.
+        const days = occurrenceDays(e).filter((day) => day >= today
+          && (!from || day >= from) && (!to || day <= to));
+        for (const day of days) add(day, e);
+        continue;
+      }
+      let key = displayDay(e, now);
+      // Если выбран один конкретный день, показываем событие именно в этом дне.
+      if (from && to && from === to && occurrenceDays(e).includes(from)) key = from;
+      add(key, e);
     }
+    groups.sort((a, b) => String(a.key).localeCompare(String(b.key)));
     return groups;
   }
 

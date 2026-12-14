@@ -1,26 +1,21 @@
 @echo off
-rem Локальные задачи Afisha Kurgan теперь отключены: автоматизация работает на сервере (cron).
-rem Этот файл можно запустить от имени администратора, чтобы гарантированно выключить локальные задачи.
-chcp 65001 >nul
-setlocal
+rem Disable local Afisha Kurgan tasks. Automation runs on the VPS.
+rem Run this file as administrator (right click -> Run as administrator).
 net session >nul 2>&1
 if errorlevel 1 (
-  echo Нужны права администратора — запрашиваю...
-  powershell -NoProfile -Command "Start-Process '%~f0' -Verb RunAs"
-  exit /b
+  echo This file must be run as administrator.
+  pause
+  exit /b 1
 )
-for %%T in (
-  "Afisha Kurgan monitor"
-  "Afisha Kurgan VK"
-  "Afisha Kurgan concerts"
-  "Afisha Kurgan aggregators"
-  "Afisha Kurgan dedupe"
-  "Afisha Kurgan source agent"
-  "Afisha Kurgan digest"
-  "Afisha Kurgan venue report"
-  "Afisha Kurgan push reminders"
-  "Afisha Kurgan push soon"
-) do schtasks /Change /TN %%T /DISABLE >nul 2>&1
-echo Локальные задачи Afisha Kurgan отключены.
-echo Автоматизация теперь работает на сервере: /opt/afisha-automation на VPS.
+schtasks /Change /TN "Afisha Kurgan monitor" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan VK" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan concerts" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan aggregators" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan dedupe" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan source agent" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan digest" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan venue report" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan push reminders" /DISABLE >nul 2>&1
+schtasks /Change /TN "Afisha Kurgan push soon" /DISABLE >nul 2>&1
+echo Done. Local tasks are disabled. The QuickTickets manual task was not changed.
 pause

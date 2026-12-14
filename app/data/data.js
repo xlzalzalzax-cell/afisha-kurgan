@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T00:33:10+05:00",
-  "events_total": 441,
+  "generated_at": "2026-12-15T00:38:58+05:00",
+  "events_total": 454,
   "venues_total": 33,
-  "ticket_links": 374
+  "ticket_links": 387
  },
  "venues": [
   {
@@ -149,25 +149,6 @@ window.AFISHA_DATA = {
    "hours": "касса: вт–пт 11:30–18:30, сб–вс 10:00–15:00; пн — выходной"
   },
   {
-   "id": "ven-lenin-square",
-   "name": "Площадь им. В. И. Ленина",
-   "short_name": "Площадь им. Ленина",
-   "map_label": "Пл. Ленина",
-   "kind": "square",
-   "kind_label": "Площадь",
-   "address": "Площадь им. В. И. Ленина",
-   "lat": 55.4407532,
-   "lng": 65.3414485,
-   "halls": [],
-   "phone": null,
-   "site_url": null,
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4407532,65.3414485&rtt=auto",
-   "description": "Центральная площадь Кургана: массовые праздники, фестивали, шествия и городские мероприятия.",
-   "photo_url": null,
-   "accent": "#8e5a3c",
-   "status": "published"
-  },
-  {
    "id": "ven-ultra-cinema",
    "name": "Кинотеатр Ultra Cinema",
    "short_name": "Ultra Cinema",
@@ -188,6 +169,25 @@ window.AFISHA_DATA = {
    "accent": "#1f6fb2",
    "status": "published",
    "hours": "ежедневно 10:00–00:00"
+  },
+  {
+   "id": "ven-lenin-square",
+   "name": "Площадь им. В. И. Ленина",
+   "short_name": "Площадь им. Ленина",
+   "map_label": "Пл. Ленина",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "Площадь им. В. И. Ленина",
+   "lat": 55.4407532,
+   "lng": 65.3414485,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4407532,65.3414485&rtt=auto",
+   "description": "Центральная площадь Кургана: массовые праздники, фестивали, шествия и городские мероприятия.",
+   "photo_url": null,
+   "accent": "#8e5a3c",
+   "status": "published"
   },
   {
    "id": "ven-svoboda",
@@ -1940,7 +1940,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 320,
+   "price_min": 300,
    "price_max": 370,
    "is_free": false,
    "age_limit": "18+",
@@ -2157,7 +2157,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 350,
+   "price_min": 300,
    "price_max": 350,
    "is_free": false,
    "age_limit": "18+",
@@ -2265,7 +2265,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 370,
+   "price_min": 320,
    "price_max": 400,
    "is_free": false,
    "age_limit": "18+",
@@ -2319,7 +2319,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 370,
+   "price_min": 320,
    "price_max": 370,
    "is_free": false,
    "age_limit": "18+",
@@ -2537,7 +2537,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 370,
+   "price_min": 300,
    "price_max": 370,
    "is_free": false,
    "age_limit": "12+",
@@ -2591,7 +2591,7 @@ window.AFISHA_DATA = {
    "date_end": "2026-12-15T23:59:00+05:00",
    "venue_id": "ven-ultra-cinema",
    "hall": null,
-   "price_min": 350,
+   "price_min": 300,
    "price_max": 350,
    "is_free": false,
    "age_limit": "16+",
@@ -2909,6 +2909,87 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-ultra-c5486d97",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T10:15:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "«Ёлки 13» расскажут о судьбах людей, переплетенных с помощью настоящей новогодней магии и волшебства в одной большой истории, ведь порядковый номер новой части франшизы — символ перемен и трансформации. Так, герой одной из новелл, съемки которой недавно завершились в Москве, — своенравный бизнесмен Игорь (Сергей Бурунов), попавший под Новый год в настоящий водоворот приключений: гадалка накладывает на него проклятие, избавиться от которого можно лишь воссоединившись с дочерью (Валентина Ляпина),\n\nПродолжительность: 1 ч 32 мин.\n\nСеансы на 16.12: 10:15 · 11:00 · 12:10 · 14:05 · 15:10 · 16:00 · 17:55 · 20:05 · 21:20.",
+   "image_url": "https://s1ru1.kinoplan24.ru/701/0406060507b498b020595e83/vertikalnyj_tizer_poster_1080x1440_12.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-44585116",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T10:15:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Елемеля, сорокалетний фанат трех славных богатырей, знает все их подвиги наизусть. Из-за неуклюжести Елемели происходит катастрофа: Кощей похищает последнюю Тридвенадцатую царевну. И Елемеле приходится отправиться в долгий и опасный путь. Вот только выясняется: знать о подвигах богатырей и самому стать героем — совсем не одно и то же.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы на 16.12: 10:15 · 19:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-ac2a2473",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T10:30:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Семья Ковалёвых отправляется на выходные в эко-лагерь, не подозревая, что совсем рядом обитают настоящие сказочные существа. Нарушив покой лесных обитателей, Ковалёвы рискуют пробудить древнее Лихо. Теперь им предстоит разобраться со сказочным хаосом и научиться действовать сообща, пока безобидный отдых не обернулся настоящей катастрофой.\n\nПродолжительность: 1 ч 28 мин.\n\nСеансы на 16.12: 10:30.",
+   "image_url": "https://s2ru1.kinoplan24.ru/199/0406060507b9a5476beb6a3b/vertikalnyj_poster_6.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-klumba-3bfd760c",
    "title": "Сказочные выходные",
    "genre": "Кино",
@@ -2929,6 +3010,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Клумба",
    "source": "cinema-klumba",
    "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-26e92dce",
+   "title": "Ведьмин лес",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T10:45:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Когда стая ворон похищает маленького брата Прю МакКил, девочка отправляется на его поиски в заколдованный лес у самой окраины города. Вместе с верным, но неуклюжим одноклассником Кертисом ей предстоит исследовать мир, населенный говорящими животными, разбойниками и древними могущественными силами. Чтобы спасти брата, Прю придется рискнуть всем — и открыть в себе то, о чем она даже не подозревала.\n\nПродолжительность: 2 ч 17 мин.\n\nСеансы на 16.12: 10:45.",
+   "image_url": "https://s2ru1.kinoplan24.ru/498/0406060507d841324e6154fe/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25652",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25652",
    "tags": [
     "Кино"
    ],
@@ -3125,6 +3233,33 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-ultra-a9ef3484",
+   "title": "Вершина",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T12:25:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "В лагерь альпинистов ночью с опозданием на два дня прибывает человек-загадка Дмитрий Зорин, который сразу начинает раздражать всех вокруг. Никто не знает, кто он и зачем здесь, но в составе группы любителей из десяти человек ему предстоит подняться на вершину горы под присмотром трех гидов. Опытные проводники знают, что погода портится и поход лучше отменить, но желание заработать сильнее. На пути к пику 5200 метров их ждут метели, снежная лавина, дикие животные, страшный холод и конфликты. Но о\n\nПродолжительность: 1 ч 59 мин.\n\nСеансы на 16.12: 12:25.",
+   "image_url": "https://s2ru1.kinoplan24.ru/581/0406060507ceaeed957ba6ab/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-pushka-8c337e74",
    "title": "Скрудж предс.обсл. & Три добрых дела",
    "genre": "Кино",
@@ -3145,6 +3280,60 @@ window.AFISHA_DATA = {
    "ticket_partner": "Пушка",
    "source": "cinema-pushka",
    "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-fea2d6ac",
+   "title": "Дива",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T12:35:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Юная Майя обладает феноменальным голосом и мгновенно становится сенсацией большой сцены. Невероятный успех вызывает зависть у признанных примадонн, и вокруг певицы складывается заговор. Майя открывает обратную сторону триумфа и пытается понять, чем же на самом деле является её голос ― даром, способным изменить судьбу, или проклятием, открывающим двери в иной мир.\n\nПродолжительность: 2 ч 11 мин.\n\nСеансы на 16.12: 12:35.",
+   "image_url": "https://s1ru1.kinoplan24.ru/1163/0406060507c9d65e35263808/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-fffafbe9",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T12:55:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы на 16.12: 12:55 · 14:50 · 16:00 · 18:00 · 19:25 · 21:05 · 22:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
    "tags": [
     "Кино"
    ],
@@ -3199,6 +3388,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Касса театра",
    "source": "cinema-rossiya",
    "source_url": "https://premierzal.ru/schedule/cmfkpy1iz2u6p08298vqn39bj?date=16.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-fc3fb1fe",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T13:25:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Генетик Иван Розин, не сумев смириться с утратой любимой матери, одержимо работает над научным проектом с целью найти лекарство от смерти и улучшить человеческий геном. Нарушая всё больше этических норм, поглощённый этой идеей учёный похищает двоих детей. Их матери предстоит остановить Ивана и доказать, что его эксперименты приводят не к совершенствованию, а к утрате человечности им самим.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы на 16.12: 13:25 · 22:30.",
+   "image_url": "https://s1ru1.kinoplan24.ru/210/0406060507c04d8aa6ed20cc/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25873",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25873",
    "tags": [
     "Кино"
    ],
@@ -3399,6 +3615,33 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-ultra-7a7c1f1a",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T15:45:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "В 1914 году Альфьери Мазерати открывает автомастерскую, а вскоре вместе с младшими братьями Биндо и Эрнесто они конструируют свой первый спортивный автомобиль. Их путь начинается в небольшой мастерской в Болонье, но семейная идея быстро превращается в дело всей жизни. На пути к созданию будущей легенды Maserati братья сталкиваются с финансовыми трудностями, внутренними разногласиями и жесточайшей конкуренцией с Ferrari и Lamborghini.\n\nПродолжительность: 1 ч 38 мин.\n\nСеансы на 16.12: 15:45.",
+   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-pushka-ab520ad8",
    "title": "Падший",
    "genre": "Кино",
@@ -3510,6 +3753,33 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-ultra-9331d166",
+   "title": "Чернила",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T17:05:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Амбициозный медиамагнат Руперт Мердок покупает убыточную газету и поручает дерзкому журналисту Ларри Лэмбу превратить ее в машину сенсаций, используя громкие заголовки, скандалы и сплетни. Но чем выше взлетают продажи, тем быстрее каждый из них становитсязаложником собственной игры без правил.\n\nПродолжительность: 2 ч 5 мин.\n\nСеансы на 16.12: 17:05 · 19:50.",
+   "image_url": "https://s2ru1.kinoplan24.ru/878/0406060507d8896b20a6203e/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-klumba-5c9cb407",
    "title": "Падший",
    "genre": "Кино",
@@ -3530,6 +3800,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Клумба",
    "source": "cinema-klumba",
    "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-0f696b17",
+   "title": "Сумерки. Сага. Рассвет: Часть 1",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T17:45:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Белла и Эдвард наконец решают пожениться и начать новую жизнь вместе. Но вскоре после свадьбы Белла узнает, что ждет ребенка. Джейкоб, который все еще любит Беллу, тяжело переживает ее выбор и беспокоится, что беременность угрожает ее жизни. Эдвард и его семья делают все возможное, чтобы спасти Беллу и защитить будущего ребенка. Сможет ли их любовь выдержать новое испытание, когда на семью надвигается очередная угроза?\n\nПродолжительность: 2 ч 2 мин.\n\nСеансы на 16.12: 17:45.",
+   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507b102ce4bdca87b/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/467",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/467",
    "tags": [
     "Кино"
    ],
@@ -3702,6 +3999,33 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-cinema-ultra-c79e42b1",
+   "title": "Скрудж предс.обсл.&Взгляд северного ветра",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T22:00:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Эбенезер Скрудж сталкивается с видениями своего прошлого, настоящего и будущего, стремясь обрести шанс на искупление.\n\nПродолжительность: 2 ч.\n\nСеансы на 16.12: 22:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-cinema-pushka-5c9d1b32",
    "title": "Вершина",
    "genre": "Кино",
@@ -3722,6 +4046,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Пушка",
    "source": "cinema-pushka",
    "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-f6a35d9a",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-16T23:10:00+05:00",
+   "date_end": "2026-12-16T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Восемнадцатилетняя Соня, потерявшая память после автокатастрофы, снимает на камеру мельчайшие подробности своей жизни. Это помогает ей не только справляться с тревогой, но и постепенно восстанавливать воспоминания о себе и произошедшем. Родители окружают девушку заботой, однако устанавливают странные запреты: Соне нельзя выходить из дома, а некоторые темы категорически запрещено обсуждать. Постепенно привычная семейная идиллия рушится. Соня уверена, в доме есть призрак, который предупреждает её\n\nПродолжительность: 1 ч 33 мин.\n\nСеансы на 16.12: 23:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/194/0406060507c30eeb60514d11/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25968",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25968",
    "tags": [
     "Кино"
    ],

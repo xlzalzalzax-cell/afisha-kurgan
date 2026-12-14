@@ -72,31 +72,43 @@ def ultra_description(url: str) -> str:
 
 
 def collect_ultra(today) -> list[dict]:
-    tree = LH.fromstring(fetch(ULTRA_URL))
-    films: dict[str, dict] = {}
-    for raw in tree.xpath("//script[@type='application/ld+json']/text()"):
+    base_raw = fetch(ULTRA_URL)
+    dates = {today}
+    for match in re.finditer(r'href="/\?date=(\d{4}-\d{2}-\d{2})', base_raw):
         try:
-            data = json.loads(raw)
-        except Exception:
+            day = datetime.strptime(match.group(1), "%Y-%m-%d").date()
+        except ValueError:
             continue
-        for item in data.get("@graph") or []:
-            if item.get("@type") != "ScreeningEvent":
+        if today <= day <= today + timedelta(days=31):
+            dates.add(day)
+
+    films: dict[str, dict] = {}
+    for day in sorted(dates):
+        raw = base_raw if day == today else fetch(f"{ULTRA_URL}?date={day.isoformat()}")
+        tree = LH.fromstring(raw)
+        for raw_json in tree.xpath("//script[@type='application/ld+json']/text()"):
+            try:
+                data = json.loads(raw_json)
+            except Exception:
                 continue
-            movie = item.get("workPresented") or {}
-            name = (movie.get("name") or "").strip()
-            if not name:
-                continue
-            film = films.setdefault(name, {
-                "url": movie.get("url"), "image": movie.get("image"),
-                "genres": movie.get("genre") or [], "rating": movie.get("contentRating"),
-                "duration": movie.get("duration"), "sessions": [], "prices": [],
-            })
-            start = item.get("startDate")
-            if start:
-                film["sessions"].append(datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(TZ))
-            price = (item.get("offers") or {}).get("price")
-            if price:
-                film["prices"].append(price)
+            for item in data.get("@graph") or []:
+                if item.get("@type") != "ScreeningEvent":
+                    continue
+                movie = item.get("workPresented") or {}
+                name = (movie.get("name") or "").strip()
+                if not name:
+                    continue
+                film = films.setdefault(name, {
+                    "url": movie.get("url"), "image": movie.get("image"),
+                    "genres": movie.get("genre") or [], "rating": movie.get("contentRating"),
+                    "duration": movie.get("duration"), "sessions": [], "prices": [],
+                })
+                start_date = item.get("startDate")
+                if start_date:
+                    film["sessions"].append(datetime.fromisoformat(start_date.replace("Z", "+00:00")).astimezone(TZ))
+                price = (item.get("offers") or {}).get("price")
+                if price:
+                    film["prices"].append(price)
 
     events = []
     for name, film in films.items():
@@ -129,9 +141,6 @@ def collect_ultra(today) -> list[dict]:
                 "status": "published", "announce": None,
             })
     return events
-
-
-# ── Кинотеатр «Пушка» в ТРЦ «Пушкинский» ───────────────────────────────────
 
 def collect_pushka(today) -> list[dict]:
     jar = http.cookiejar.CookieJar()

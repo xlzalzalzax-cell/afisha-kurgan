@@ -40,7 +40,7 @@ EVENT_WORDS = re.compile(
     r"представлени|ярмарк|лекци|встреч|премьер|показ|игров|квест|конкурс|"
     r"вечеринк|дискотек|шоу|баттл|турнир|кинопоказ|фильм|праздник|вечер|"
     r"программ|ёлочн|елк|флешмоб|перформанс|выступлени|соревновани|чемпионат|"
-    r"игротек|анимац|акци|концертн|театральн|цирк|выставок",
+    r"игротек|анимац|акци|концертн|театральн|цирк|выставок|открытие",
     re.IGNORECASE,
 )
 
@@ -71,7 +71,7 @@ FREE_RE = re.compile(r"бесплатн|вход свободн|свободны
 WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
 REPORT_RE = re.compile(r"наполнен|наполнилась|открылась|открылся|прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
 PROMO_RE = re.compile(r"корпоратив|скидк|распродаж|чёрная пятница|черная пятница|акци[яи]|бонус|кэшбэк|кешбэк|товар|магазин|покупк|доставк|ваканси|трудоустройств|коллекц[ия]|гардероб|обув|одежд|парфюм|витрин|заказ|подборк|подарк|розыгрыш|лотере|приз|пожарн|безопасност|гирлянд", re.IGNORECASE)
-STRONG_EVENT_RE = re.compile(r"концерт|спектакл|выставк|фестивал|мастер-класс|экскурси|представлени|ярмарк|лекци|(?<![а-яё])встреч[а-яё]*\b|премьер|(?<![а-яё])показ[а-яё]*\b|квест|баттл|турнир|чемпионат|цирк|театральн|выступлени|проект", re.IGNORECASE)
+STRONG_EVENT_RE = re.compile(r"концерт|спектакл|выставк|фестивал|мастер-класс|экскурси|представлени|ярмарк|лекци|(?<![а-яё])встреч[а-яё]*\b|премьер|(?<![а-яё])показ[а-яё]*\b|квест|баттл|турнир|чемпионат|цирк|театральн|выступлени|проект|открытие", re.IGNORECASE)
 GREETING_RE = re.compile(r"поздравляем|с праздником|с днём|спасибо", re.IGNORECASE)
 PARTICIPANT_RE = re.compile(r"знакомить вас с участниками|продолжаем знакомить|рассказываем ещё о|сегодня в центре внимания|подробности, участники", re.IGNORECASE)
 INVITE_RE = re.compile(r"приглашаем|приглашает|вход свободн|вход по|билет|запис[ьа]|регистрац|начало|старт|состоится|пройдёт|пройдет|ждём|ждем|объявляем|запускает|стартует|участв|выбирайте", re.IGNORECASE)
@@ -319,7 +319,122 @@ def parse_time(text: str) -> tuple[int, int] | None:
     return None
 
 
+QUOTE_TITLE_RE = re.compile(
+    r"[«\"„]([^«»\"„“”\n]{3,110})[»\"“”]|[«\"„]([^«»\"„“”\n]{3,80}?[?!])(?=\s|—|–|-)"
+)
+BAD_TITLE_RE = re.compile(
+    r"^(?:трц|тц|кц|дк|мбу|гбу|гку)\b|^(?:тюменский театр|покажет|ждём вас|ждем вас|приглашаем|приходите|в программе|вас ждут|что вас ждёт|что вас ждет|"
+    r"мы |сегодня|в эту|в эти|дорогие|уважаемые|спасибо|поздравляем|телефон|подробности|следующий|"
+    r"показать|1 этаж|2 этаж|центральный|адрес|место|начало|цена|вход|билет|только по|по предварительной|"
+    r"бронируй|собирай|выбирай|узнать|описание|программа|всё для|все для)\b",
+    re.IGNORECASE,
+)
+PERFORMER_BEFORE_RE = re.compile(
+    r"(?:групп|ансамбл|театр|студи|коллектив|шоу-балет|балет|оркестр|исполнител|ведущ|солист)[а-яё]*\s*[«\"„]?\s*$",
+    re.IGNORECASE,
+)
+VENUE_BEFORE_RE = re.compile(
+    r"(?:трц|тц|ул\.?|улица|адрес|площадь|парк|клуб|бар|музей|центр|дк|кц)\s*[«\"„]?\s*$",
+    re.IGNORECASE,
+)
+
+def finalize_title(value: str) -> str:
+    value = (value or "").strip(" .,!;")
+    if len(value) >= 2 and ((value[0] == "«" and value[-1] == "»") or (value[0] == "\"" and value[-1] == "\"")):
+        value = value[1:-1].strip()
+    return value[:120]
+
 def pick_title(text: str, source_name: str = "") -> str:
+    raw_lines = []
+    for line in text.splitlines():
+        line = line.strip(" —-•")
+        if not line:
+            continue
+        line = re.sub(r"^(?:внимание|важно|друзья|дорогие друзья|уважаемые коллеги)[!:.,—\s]+", "", line, flags=re.IGNORECASE)
+        if line:
+            raw_lines.append(line)
+    skip_names = {source_name.lower(), "курганский областной дом народного творчества",
+                  "курганское областное музейное объединение", "краеведческий музей"}
+    source_norm = re.sub(r"[^a-zа-яё0-9]+", "", source_name.lower())
+
+    def base_suitable(line: str) -> bool:
+        low = line.lower()
+        if len(line) < 4 or len(line) > 140:
+            return False
+        if line.endswith(":"):
+            return False
+        if JUNK_TITLE.search(line) or BAD_TITLE_RE.search(line):
+            return False
+        if low in skip_names:
+            return False
+        if re.search(r"^(?:спасибо|поздравляем|с праздником|с днём|дорогие|уважаемые|внимание)\b", line, re.IGNORECASE):
+            return False
+        if re.search(r"(?:телефон|тел\.|контакт|запись по|адрес|место:|цена:|вход:|билеты по)", low):
+            return False
+        return True
+
+    def line_suitable(line: str) -> bool:
+        if not base_suitable(line):
+            return False
+        if DATE_TEXT.search(line) or DATE_NUM.search(line) or TIME_RE.search(line):
+            return False
+        if PRICE_RE.search(line) or FREE_RE.search(line):
+            return False
+        return True
+
+    # 1) Название в кавычках рядом со словом-событием.
+    quote_candidates = []
+    line_candidates = []
+    for index, line in enumerate(raw_lines[:14]):
+        line_has_title_quote = bool(QUOTE_TITLE_RE.search(line))
+        if (line_has_title_quote and len(line) <= 110
+                and re.match(r"^(конкурс|выставк|концерт|спектакл|фестивал|ярмарк|праздник|вечер|показ|встреч|мастер-класс)", line, re.IGNORECASE)):
+            line_candidates.append((8 + max(0, 6 - index * 0.6), line))
+        for match in QUOTE_TITLE_RE.finditer(line):
+            quote = (match.group(1) or match.group(2) or "").strip(" .,!;")
+            before = line[:match.start()]
+            if len(quote) < 4:
+                continue
+            if PERFORMER_BEFORE_RE.search(before[-60:]) or VENUE_BEFORE_RE.search(before[-60:]):
+                continue
+            quote_norm = re.sub(r"[^a-zа-яё0-9]+", "", quote.lower())
+            if source_norm and quote_norm == source_norm:
+                continue
+            context = line[max(0, match.start() - 100):match.end() + 60]
+            if not EVENT_WORDS.search(context):
+                continue
+            score = 6 if STRONG_EVENT_RE.search(context) else 3
+            score += max(0, 6 - index * 0.6)
+            if quote in line_candidates:
+                continue
+            quote_candidates.append((score, quote))
+        if line_suitable(line) and not QUOTE_TITLE_RE.search(line):
+            score = 5 if STRONG_EVENT_RE.search(line) else (2 if EVENT_WORDS.search(line) else 0)
+            score += max(0, 6 - index * 0.6)
+            line_candidates.append((score, line))
+
+    all_candidates = quote_candidates + line_candidates
+    if all_candidates:
+        all_candidates.sort(key=lambda x: x[0], reverse=True)
+        return finalize_title(all_candidates[0][1])
+
+    # 2) Строка, где название вместе с типом события в кавычках («Краски» и т.п.).
+    for index, line in enumerate(raw_lines[:12]):
+        if not base_suitable(line):
+            continue
+        if PRICE_RE.search(line) or DATE_TEXT.search(line) or DATE_NUM.search(line) or TIME_RE.search(line):
+            continue
+        if QUOTE_TITLE_RE.search(line) and EVENT_WORDS.search(line):
+            return finalize_title(line)
+
+    for line in raw_lines[:8]:
+        if base_suitable(line) and EVENT_WORDS.search(line):
+            return finalize_title(line)
+    for line in raw_lines[:6]:
+        if line_suitable(line):
+            return finalize_title(line)
+    return finalize_title(raw_lines[0])[:100] if raw_lines else ""
+
     lines = [line.strip("«»\"' —-•") for line in text.splitlines() if line.strip()]
     skip_names = {source_name.lower(), "курганский областной дом народного творчества",
                   "курганское областное музейное объединение", "краеведческий музей"}
@@ -495,7 +610,7 @@ def image_has_event(post: dict, today: date) -> tuple[bool, str]:
         return False, "на картинке общая афиша — нужны отдельные посты"
     return True, ""
 
-def build_description(text: str, title: str, limit: int = 6000) -> str:
+def build_description(text: str, title: str, limit: int = 12000) -> str:
     """Берём тело анонса, убираем шапку, название, служебные строки и комментарии."""
     lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
     title_norm = re.sub(r"[^a-zа-яё0-9]+", "", (title or "").lower())

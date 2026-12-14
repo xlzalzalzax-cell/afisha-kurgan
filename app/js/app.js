@@ -256,6 +256,7 @@
     { id: 'Мюзикл', label: 'Мюзикл' },
     { id: 'Концерт', label: 'Концерт' },
     { id: 'Кино', label: 'Кино' },
+    { id: 'Фестиваль', label: 'Фестиваль' },
     { id: 'Балет', label: 'Балет' },
     { id: 'Музыка', label: 'Музыка' },
     { id: 'Сказка', label: 'Сказка' },
@@ -2366,6 +2367,7 @@
         <div class="section-label">Информация</div>
         ${metaGrid(e)}
         ${performersHTML(e)}
+        ${e.district ? `<div class="district-box"><span>Муниципальный округ</span><b>${esc(e.district)}</b></div>` : ''}
         ${e.description ? descBoxHTML(e) : ''}
         <div class="friends-going" data-friends-going="${esc(e.id)}" hidden></div>
         <div class="section-label">Дополнительно</div>

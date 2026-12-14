@@ -2817,3 +2817,7 @@ html.theme-dark .weather-band .wb-glow,
 .friend-row span { font-size: 13px; font-weight: 600; }
 .friend-row code { font-size: 10.5px; color: var(--muted); }
 .friend-row button { border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+
+.district-box { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); display: grid; gap: 2px; }
+.district-box span { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.district-box b { font-size: 13.5px; font-weight: 650; }

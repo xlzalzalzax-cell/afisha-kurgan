@@ -44,7 +44,7 @@ SESSION_TTL = 12 * 3600
 EDITABLE = (
     "title", "genre", "genres", "date_start", "venue_id", "hall", "price_min", "price_max",
     "is_free", "age_limit", "description", "ticket_url", "ticket_partner",
-    "image_url", "source_url", "tags", "announce", "performers",
+    "image_url", "source_url", "tags", "announce", "performers", "district",
 )
 
 LOCK = threading.Lock()

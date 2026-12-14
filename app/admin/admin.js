@@ -382,6 +382,7 @@
     form.title.value = record.title || '';
     form.date_start.value = record.date_start ? String(record.date_start).slice(0, 16) : '';
     form.genre.value = record.genre || '';
+    if (form.district) form.district.value = record.district || '';
     if (form.event_type) form.event_type.value = record.event_type || '';
     form.venue_id.value = record.venue_id || (state.venues[0] && state.venues[0].id) || '';
     form.hall.value = record.hall || '';
@@ -436,6 +437,7 @@
       title: form.title.value,
       date_start: dateValue,
       genre: form.genre.value,
+      district: form.district ? form.district.value : '',
       event_type: form.event_type ? (form.event_type.value || null) : undefined,
       venue_id: form.venue_id.value,
       hall: form.hall.value,

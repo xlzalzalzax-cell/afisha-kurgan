@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T19:54:15+05:00",
-  "events_total": 142,
+  "generated_at": "2026-12-14T20:14:49+05:00",
+  "events_total": 167,
   "venues_total": 27,
-  "ticket_links": 138
+  "ticket_links": 136
  },
  "venues": [
   {
@@ -79,6 +79,25 @@ window.AFISHA_DATA = {
    "office_hours": "администрация: пн–пт 9:00–18:00"
   },
   {
+   "id": "ven-lenin-square",
+   "name": "Площадь им. В. И. Ленина",
+   "short_name": "Площадь им. Ленина",
+   "map_label": "Пл. Ленина",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "Площадь им. В. И. Ленина",
+   "lat": 55.4407532,
+   "lng": 65.3414485,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4407532,65.3414485&rtt=auto",
+   "description": "Центральная площадь Кургана: массовые праздники, фестивали, шествия и городские мероприятия.",
+   "photo_url": null,
+   "accent": "#8e5a3c",
+   "status": "published"
+  },
+  {
    "id": "ven-cinema-rossiya",
    "name": "Кинотеатр «Россия»",
    "short_name": "Кинотеатр «Россия»",
@@ -100,6 +119,25 @@ window.AFISHA_DATA = {
    "accent": "#c0392b",
    "status": "published",
    "hours": "ежедневно 9:00–21:00"
+  },
+  {
+   "id": "ven-troitskaya",
+   "name": "Троицкая площадь",
+   "short_name": "Троицкая площадь",
+   "map_label": "Троицкая пл.",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "Троицкая площадь",
+   "lat": 55.4358247,
+   "lng": 65.3539739,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4358247,65.3539739&rtt=auto",
+   "description": "Открытая площадка в центре Кургана: городские праздники, фестивали, ярмарки и концерты.",
+   "photo_url": null,
+   "accent": "#2f7f8f",
+   "status": "published"
   },
   {
    "id": "ven-ultra-cinema",
@@ -533,25 +571,6 @@ window.AFISHA_DATA = {
    "hours": "по сеансам — уточняйте у театра"
   },
   {
-   "id": "ven-lenin-square",
-   "name": "Площадь им. В. И. Ленина",
-   "short_name": "Площадь им. Ленина",
-   "map_label": "Пл. Ленина",
-   "kind": "square",
-   "kind_label": "Площадь",
-   "address": "Площадь им. В. И. Ленина",
-   "lat": 55.4407532,
-   "lng": 65.3414485,
-   "halls": [],
-   "phone": null,
-   "site_url": null,
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4407532,65.3414485&rtt=auto",
-   "description": "Центральная площадь Кургана: массовые праздники, фестивали, шествия и городские мероприятия.",
-   "photo_url": null,
-   "accent": "#8e5a3c",
-   "status": "published"
-  },
-  {
    "id": "ven-malenkiy-teatr",
    "name": "Очень маленький театр",
    "short_name": "Маленький театр",
@@ -592,25 +611,6 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
-  },
-  {
-   "id": "ven-troitskaya",
-   "name": "Троицкая площадь",
-   "short_name": "Троицкая площадь",
-   "map_label": "Троицкая пл.",
-   "kind": "square",
-   "kind_label": "Площадь",
-   "address": "Троицкая площадь",
-   "lat": 55.4358247,
-   "lng": 65.3539739,
-   "halls": [],
-   "phone": null,
-   "site_url": null,
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4358247,65.3539739&rtt=auto",
-   "description": "Открытая площадка в центре Кургана: городские праздники, фестивали, ярмарки и концерты.",
-   "photo_url": null,
-   "accent": "#2f7f8f",
-   "status": "published"
   }
  ],
  "events": [
@@ -2191,87 +2191,6 @@ window.AFISHA_DATA = {
    ]
   },
   {
-   "id": "ev-cinema-ultra-b91db76e",
-   "title": "Очень сказочные дела",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-14T19:00:00+05:00",
-   "date_end": "2026-12-14T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 400,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Елемеля, сорокалетний фанат трех славных богатырей, знает все их подвиги наизусть. Из-за неуклюжести Елемели происходит катастрофа: Кощей похищает последнюю Тридвенадцатую царевну. И Елемеле приходится отправиться в долгий и опасный путь. Вот только выясняется: знать о подвигах богатырей и самому стать героем — совсем не одно и то же.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 19:00.",
-   "image_url": "https://s2ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-aa8deac2",
-   "title": "Голодные игры: Рассвет жатвы",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-14T19:25:00+05:00",
-   "date_end": "2026-12-14T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 370,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы сегодня: 19:25 · 21:05 · 22:10.",
-   "image_url": "https://s2ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-1e89e0c1",
-   "title": "Чернила",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-14T19:50:00+05:00",
-   "date_end": "2026-12-14T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 400,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Амбициозный медиамагнат Руперт Мердок покупает убыточную газету и поручает дерзкому журналисту Ларри Лэмбу превратить ее в машину сенсаций, используя громкие заголовки, скандалы и сплетни. Но чем выше взлетают продажи, тем быстрее каждый из них становитсязаложником собственной игры без правил.\n\nПродолжительность: 2 ч 5 мин.\n\nСеансы сегодня: 19:50.",
-   "image_url": "https://s1ru1.kinoplan24.ru/878/0406060507d8896b20a6203e/vertikalnyj_tizer_poster_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26297",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/26297",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
    "id": "ev-cinema-ultra-64e75477",
    "title": "Ёлки 13",
    "genre": "Кино",
@@ -2287,7 +2206,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "age_limit": "12+",
    "description": "«Ёлки 13» расскажут о судьбах людей, переплетенных с помощью настоящей новогодней магии и волшебства в одной большой истории, ведь порядковый номер новой части франшизы — символ перемен и трансформации. Так, герой одной из новелл, съемки которой недавно завершились в Москве, — своенравный бизнесмен Игорь (Сергей Бурунов), попавший под Новый год в настоящий водоворот приключений: гадалка накладывает на него проклятие, избавиться от которого можно лишь воссоединившись с дочерью (Валентина Ляпина),\n\nПродолжительность: 1 ч 32 мин.\n\nСеансы сегодня: 20:05 · 21:20.",
-   "image_url": "https://s2ru1.kinoplan24.ru/701/0406060507b498b020595e83/vertikalnyj_tizer_poster_1080x1440_12.jpg",
+   "image_url": "https://s1ru1.kinoplan24.ru/701/0406060507b498b020595e83/vertikalnyj_tizer_poster_1080x1440_12.jpg",
    "ticket_url": "https://kurgan.ultra-cinema.ru/film/24956",
    "ticket_partner": "Ultra Cinema",
    "source": "ultra-cinema",
@@ -2319,6 +2238,33 @@ window.AFISHA_DATA = {
    "ticket_partner": "Касса театра",
    "source": "cinema-rossiya",
    "source_url": "https://premierzal.ru/schedule/cmo85v4g092zi0829xbamd9lu?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-aa8deac2",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T21:05:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы сегодня: 21:05 · 22:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
    "tags": [
     "Кино"
    ],
@@ -2395,7 +2341,7 @@ window.AFISHA_DATA = {
    "is_free": false,
    "age_limit": "16+",
    "description": "Восемнадцатилетняя Соня, потерявшая память после автокатастрофы, снимает на камеру мельчайшие подробности своей жизни. Это помогает ей не только справляться с тревогой, но и постепенно восстанавливать воспоминания о себе и произошедшем. Родители окружают девушку заботой, однако устанавливают странные запреты: Соне нельзя выходить из дома, а некоторые темы категорически запрещено обсуждать. Постепенно привычная семейная идиллия рушится. Соня уверена, в доме есть призрак, который предупреждает её\n\nПродолжительность: 1 ч 33 мин.\n\nСеансы сегодня: 23:10.",
-   "image_url": "https://s1ru1.kinoplan24.ru/194/0406060507c30eeb60514d11/vertikalnyj_poster_16.jpg",
+   "image_url": "https://s2ru1.kinoplan24.ru/194/0406060507c30eeb60514d11/vertikalnyj_poster_16.jpg",
    "ticket_url": "https://kurgan.ultra-cinema.ru/film/25968",
    "ticket_partner": "Ultra Cinema",
    "source": "ultra-cinema",
@@ -3205,6 +3151,36 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-route-20261219",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-19T18:00:00+05:00",
+   "date_end": "2026-12-19T19:00:00+05:00",
+   "venue_id": "ven-troitskaya",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "КОДНТ: библиотеки и музеи",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-kassir-2026-12-19-ac805d",
    "title": "Симфония Раммштайн при 10000 свечей",
    "genre": "Концерт",
@@ -3389,6 +3365,36 @@ window.AFISHA_DATA = {
     "Спектакль",
     "Детям"
    ]
+  },
+  {
+   "id": "ev-route-20261220",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-20T18:00:00+05:00",
+   "date_end": "2026-12-20T19:00:00+05:00",
+   "venue_id": "ven-troitskaya",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Альменевский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Большой рождественский концерт",
@@ -4033,6 +4039,36 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-route-20261225",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-25T18:00:00+05:00",
+   "date_end": null,
+   "venue_id": "ven-troitskaya",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Шествие Дедов Морозов",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-qt-2026-12-26-703588594",
    "title": "В Стране слонов",
    "genre": "Спектакль",
@@ -4184,6 +4220,36 @@ window.AFISHA_DATA = {
     "Комедия",
     "Музыка"
    ]
+  },
+  {
+   "id": "ev-route-20261226",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-26T18:00:00+05:00",
+   "date_end": "2026-12-26T19:00:00+05:00",
+   "venue_id": "ven-troitskaya",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Далматовский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Максим Аверин. Музыкальный спектакль «Щелкунчик и мышиный король»",
@@ -4372,6 +4438,36 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-route-20261227",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-27T18:00:00+05:00",
+   "date_end": "2026-12-27T19:00:00+05:00",
+   "venue_id": "ven-troitskaya",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Новогоднее арт-кафе",
    "genre": "Концерт",
    "date_start": "2026-12-27T19:00:00+05:00",
@@ -4399,6 +4495,36 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "id": "ev-route-20261228",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-28T18:00:00+05:00",
+   "date_end": "2026-12-28T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Новогоднее арт-кафе",
@@ -4462,6 +4588,36 @@ window.AFISHA_DATA = {
     "Сказка",
     "Детям"
    ]
+  },
+  {
+   "id": "ev-route-20261229",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-29T18:00:00+05:00",
+   "date_end": "2026-12-29T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Новогоднее арт-кафе",
@@ -4550,6 +4706,36 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-route-20261230",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-30T18:00:00+05:00",
+   "date_end": "2026-12-30T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Новогодний почти концерт",
    "genre": "Концерт",
    "date_start": "2026-12-31T16:00:00+05:00",
@@ -4605,6 +4791,36 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "id": "ev-route-20261231",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2026-12-31T18:00:00+05:00",
+   "date_end": "2026-12-31T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Стойкий оловянный солдатик",
@@ -4671,6 +4887,216 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-route-20270102",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-02T18:00:00+05:00",
+   "date_end": "2027-01-02T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270103",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-03T18:00:00+05:00",
+   "date_end": "2027-01-03T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Мокроусовский, Варгашинский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270104",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-04T18:00:00+05:00",
+   "date_end": "2027-01-04T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Шадринск, Притобольный",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270105",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-05T18:00:00+05:00",
+   "date_end": "2027-01-05T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Щучанский, Белозерский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270106",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-06T18:00:00+05:00",
+   "date_end": "2027-01-06T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Мишкинский, Юргамышский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270107",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-07T18:00:00+05:00",
+   "date_end": "2027-01-07T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270108",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-08T18:00:00+05:00",
+   "date_end": "2027-01-08T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Шатровский, Каргапольский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-kassir-2027-01-08-749800",
    "title": "Оркестр Аура Шоу при свечах: Новогодняя сказка",
    "genre": "Концерт",
@@ -4707,6 +5133,36 @@ window.AFISHA_DATA = {
    "organizer_address": "Севастополь, Фиолентовское шоссе, 1/2"
   },
   {
+   "id": "ev-route-20270109",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-09T18:00:00+05:00",
+   "date_end": "2027-01-09T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Половинский, Шумихинский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "id": "ev-vk-2027-01-09-777861689",
    "title": "Спектакль «Диагноз: женаты» · театр «МЫ»",
    "genre": "Спектакль",
@@ -4734,6 +5190,126 @@ window.AFISHA_DATA = {
     "Спектакль",
     "Драма"
    ]
+  },
+  {
+   "id": "ev-route-20270110",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-10T18:00:00+05:00",
+   "date_end": "2027-01-10T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Сафакулевский, Целинный",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270111",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-11T18:00:00+05:00",
+   "date_end": "2027-01-11T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Макушинский, Лебяжьевский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270112",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-12T18:00:00+05:00",
+   "date_end": "2027-01-12T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Куртамышский, Петуховский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270113",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-13T18:00:00+05:00",
+   "date_end": "2027-01-13T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Кетовский, Шадринский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "id": "ev-kassir-2027-01-14-1d86be",
@@ -4766,6 +5342,186 @@ window.AFISHA_DATA = {
    "organizer": "МАРГАРИТА АРТ",
    "organizer_inn": "7203212476/ 1087232006938",
    "organizer_address": "г Тюмень, ул Широтная, д 99, кв 44"
+  },
+  {
+   "id": "ev-route-20270114",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-14T18:00:00+05:00",
+   "date_end": "2027-01-14T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270115",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-15T18:00:00+05:00",
+   "date_end": "2027-01-15T19:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Частоозерский, Звериноголовский",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270116",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-16T18:00:00+05:00",
+   "date_end": "2027-01-16T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270117",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-17T18:00:00+05:00",
+   "date_end": "2027-01-17T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270118",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-18T18:00:00+05:00",
+   "date_end": "2027-01-18T20:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "г. Курган",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-route-20270119",
+   "title": "Новогодний маршрут: открываем Курганскую область",
+   "genre": "Фестиваль",
+   "genres": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "date_start": "2027-01-19T13:00:00+05:00",
+   "date_end": "2027-01-19T16:00:00+05:00",
+   "venue_id": "ven-lenin-square",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": null,
+   "district": "Катайский: КОКС, музеи, библиотеки",
+   "image_url": null,
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21073",
+   "tags": [
+    "Фестиваль",
+    "Новый год"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "id": "ev-kassir-2027-01-29-4deb74",

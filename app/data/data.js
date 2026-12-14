@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T01:19:20+05:00",
-  "events_total": 452,
+  "generated_at": "2026-12-15T02:03:33+05:00",
+  "events_total": 483,
   "venues_total": 33,
-  "ticket_links": 385
+  "ticket_links": 415
  },
  "venues": [
   {
@@ -190,6 +190,29 @@ window.AFISHA_DATA = {
    "status": "published"
   },
   {
+   "id": "ven-dkm",
+   "name": "Дворец культуры машиностроителей",
+   "short_name": "ДКМ",
+   "map_label": "ДКМ",
+   "kind": "culture_house",
+   "kind_label": "Дворец культуры",
+   "address": "ул. Карла Маркса, 70",
+   "lat": 55.4400339,
+   "lng": 65.3503326,
+   "halls": [
+    "Большой зал"
+   ],
+   "phone": "+7 (3522) 42-66-79",
+   "site_url": "http://dkm45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4400339,65.3503326&rtt=auto",
+   "description": "Крупная концертная площадка города: эстрадные концерты, гастроли, городские праздники.",
+   "photo_url": null,
+   "accent": "#8f6b4a",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–17:00, перерыв 12:00–13:00",
+   "hours": "пн–пт 9:00–17:00, перерыв 12:00–13:00"
+  },
+  {
    "id": "ven-svoboda",
    "name": "Бар-клуб «Свобода»",
    "short_name": "Свобода",
@@ -212,6 +235,29 @@ window.AFISHA_DATA = {
    "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
   },
   {
+   "id": "ven-dkzh",
+   "name": "Дворец культуры железнодорожников",
+   "short_name": "ДКЖ",
+   "map_label": "ДКЖ",
+   "kind": "culture_house",
+   "kind_label": "Дворец культуры",
+   "address": "пл. Слосмана, 5",
+   "lat": 55.4402086,
+   "lng": 65.3188317,
+   "halls": [
+    "Большой зал"
+   ],
+   "phone": "+7 (3522) 49-24-55",
+   "site_url": "https://dkzd32.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4402086,65.3188317&rtt=auto",
+   "description": "Дворец культуры железнодорожников: концерты, театральные и детские программы.",
+   "photo_url": null,
+   "accent": "#6b6f8f",
+   "status": "published",
+   "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30",
+   "hours": "пн–пт 9:00–18:00, перерыв 12:30–13:30"
+  },
+  {
    "id": "ven-hypercity",
    "name": "ТРЦ «Гипер Сити»",
    "short_name": "Гипер Сити",
@@ -232,29 +278,6 @@ window.AFISHA_DATA = {
    "accent": "#e67e22",
    "status": "published",
    "hours": "ежедневно 10:00–22:00"
-  },
-  {
-   "id": "ven-dkm",
-   "name": "Дворец культуры машиностроителей",
-   "short_name": "ДКМ",
-   "map_label": "ДКМ",
-   "kind": "culture_house",
-   "kind_label": "Дворец культуры",
-   "address": "ул. Карла Маркса, 70",
-   "lat": 55.4400339,
-   "lng": 65.3503326,
-   "halls": [
-    "Большой зал"
-   ],
-   "phone": "+7 (3522) 42-66-79",
-   "site_url": "http://dkm45.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4400339,65.3503326&rtt=auto",
-   "description": "Крупная концертная площадка города: эстрадные концерты, гастроли, городские праздники.",
-   "photo_url": null,
-   "accent": "#8f6b4a",
-   "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–17:00, перерыв 12:00–13:00",
-   "hours": "пн–пт 9:00–17:00, перерыв 12:00–13:00"
   },
   {
    "id": "ven-museum-history",
@@ -362,27 +385,29 @@ window.AFISHA_DATA = {
    "hours": "пн–пт 9:00–21:00"
   },
   {
-   "id": "ven-dkzh",
-   "name": "Дворец культуры железнодорожников",
-   "short_name": "ДКЖ",
-   "map_label": "ДКЖ",
-   "kind": "culture_house",
-   "kind_label": "Дворец культуры",
-   "address": "пл. Слосмана, 5",
-   "lat": 55.4402086,
-   "lng": 65.3188317,
+   "id": "ven-kodnt",
+   "name": "Курганский областной Дом народного творчества",
+   "short_name": "КОДНТ",
+   "map_label": "КОДНТ",
+   "kind": "folk_house",
+   "kind_label": "Дом народного творчества",
+   "address": "ул. Гоголя, 30",
+   "lat": 55.4358002,
+   "lng": 65.3329906,
    "halls": [
-    "Большой зал"
+    "Выставочный зал",
+    "Мастерская"
    ],
-   "phone": "+7 (3522) 49-24-55",
-   "site_url": "https://dkzd32.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4402086,65.3188317&rtt=auto",
-   "description": "Дворец культуры железнодорожников: концерты, театральные и детские программы.",
+   "phone": "+7 (3522) 46-50-18",
+   "site_url": "https://kodnt.kurganobl.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4358002,65.3329906&rtt=auto",
+   "description": "Выставки, мастер-классы по ремёслам, фестивали народного творчества. Афиша — на сайте и в сообществе ВК.",
    "photo_url": null,
-   "accent": "#6b6f8f",
+   "accent": "#7a5cc4",
    "status": "published",
-   "office_hours": "администрация: пн–пт 9:00–18:00, перерыв 12:30–13:30",
-   "hours": "пн–пт 9:00–18:00, перерыв 12:30–13:30"
+   "hours": "ежедневно 10:00–18:00 (выставочные залы)",
+   "hours_short": "10:00–18:00",
+   "office_hours": "администрация: пн–пт 9:00–18:00, обед 13:00–14:00"
   },
   {
    "id": "ven-kohm",
@@ -429,6 +454,28 @@ window.AFISHA_DATA = {
    "hours": "вт–чт, сб 10:00–18:00; пт 10:00–19:00; вс, пн — выходной"
   },
   {
+   "id": "ven-ledovyi",
+   "name": "Ледовый дворец им. Н. В. Парышева",
+   "short_name": "Ледовый дворец",
+   "map_label": "Ледовый",
+   "kind": "sport_palace",
+   "kind_label": "Спортивно-концертный комплекс",
+   "address": "1А микрорайон, 7",
+   "lat": 55.4726242,
+   "lng": 65.2608578,
+   "halls": [
+    "Арена"
+   ],
+   "phone": "+7 (3522) 47-09-11",
+   "site_url": "https://led45.tilda.ws/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4726242,65.2608578&rtt=auto",
+   "description": "Крупнейшая концертная арена города: стадионные шоу, гастроли и спортивные события.",
+   "photo_url": null,
+   "accent": "#3f6f9f",
+   "status": "published",
+   "hours": "ежедневно 8:00–23:00"
+  },
+  {
    "id": "ven-cheremushki",
    "name": "Культурный центр «Черёмушки»",
    "short_name": "Черёмушки",
@@ -450,31 +497,6 @@ window.AFISHA_DATA = {
    "status": "published",
    "office_hours": "администрация: пн–пт 9:00–20:00",
    "hours": "пн–пт 9:00–20:00"
-  },
-  {
-   "id": "ven-kodnt",
-   "name": "Курганский областной Дом народного творчества",
-   "short_name": "КОДНТ",
-   "map_label": "КОДНТ",
-   "kind": "folk_house",
-   "kind_label": "Дом народного творчества",
-   "address": "ул. Гоголя, 30",
-   "lat": 55.4358002,
-   "lng": 65.3329906,
-   "halls": [
-    "Выставочный зал",
-    "Мастерская"
-   ],
-   "phone": "+7 (3522) 46-50-18",
-   "site_url": "https://kodnt.kurganobl.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4358002,65.3329906&rtt=auto",
-   "description": "Выставки, мастер-классы по ремёслам, фестивали народного творчества. Афиша — на сайте и в сообществе ВК.",
-   "photo_url": null,
-   "accent": "#7a5cc4",
-   "status": "published",
-   "hours": "ежедневно 10:00–18:00 (выставочные залы)",
-   "hours_short": "10:00–18:00",
-   "office_hours": "администрация: пн–пт 9:00–18:00, обед 13:00–14:00"
   },
   {
    "id": "ven-ryabkovo-elka",
@@ -673,28 +695,6 @@ window.AFISHA_DATA = {
    "temporarily_closed": true,
    "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
    "hours_short": "10:00–18:00, пт до 19:00"
-  },
-  {
-   "id": "ven-ledovyi",
-   "name": "Ледовый дворец им. Н. В. Парышева",
-   "short_name": "Ледовый дворец",
-   "map_label": "Ледовый",
-   "kind": "sport_palace",
-   "kind_label": "Спортивно-концертный комплекс",
-   "address": "1А микрорайон, 7",
-   "lat": 55.4726242,
-   "lng": 65.2608578,
-   "halls": [
-    "Арена"
-   ],
-   "phone": "+7 (3522) 47-09-11",
-   "site_url": "https://led45.tilda.ws/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4726242,65.2608578&rtt=auto",
-   "description": "Крупнейшая концертная арена города: стадионные шоу, гастроли и спортивные события.",
-   "photo_url": null,
-   "accent": "#3f6f9f",
-   "status": "published",
-   "hours": "ежедневно 8:00–23:00"
   },
   {
    "id": "ven-malenkiy-teatr",
@@ -3891,6 +3891,68 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-agg-be224c474d",
+   "title": "Концерт-погружение Андрей Ясинский \"Путь Сердца\"",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-16T19:30:00+05:00",
+   "venue_id": "ven-museum-history",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Концерт-путешествие Андрея Ясинского с фортепиано, хендпаном, ситаром, флейтами и другими инструментами.",
+   "image_url": "https://morepost.ru/uploads/events/kontsert-pogruzhenie-andrei-iasinskii-put-serdtsa-164484-qtickets-b11090921c232c1a99f7608c.webp",
+   "ticket_url": "https://morepost.ru/kurgan/event/kontsert-pogruzhenie-andrei-iasinskii-put-serdtsa-164484",
+   "ticket_partner": "MorePost · Курган",
+   "source": "aggregator",
+   "source_url": "https://morepost.ru/kurgan/event/kontsert-pogruzhenie-andrei-iasinskii-put-serdtsa-164484",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-664da2dc",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:52+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-65fc68a522",
+   "title": "Сергей Лазарев",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-16T20:00:00+05:00",
+   "venue_id": "ven-ledovyi",
+   "hall": null,
+   "price_min": 4000,
+   "price_max": 4000,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/295253/images/1190643/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/sergei-lazarev-1",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/sergei-lazarev-1",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:47+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-cinema-rossiya-91178c3d",
    "title": "Мазерати",
    "genre": "Кино",
@@ -5835,6 +5897,37 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-agg-95dea1973c",
+   "title": "К 125-летию Джорджа Гершвина: симфонический концерт",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-18T18:00:00+05:00",
+   "venue_id": "ven-filarmonia",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Академический симфонический оркестр Московской филармонии исполнит произведения Джорджа Гершвина с пианистом Игорем Назаруком.",
+   "image_url": "https://morepost.ru/uploads/events/k-125-letiiu-dzhordzha-gershvina-simfonicheskii-kontsert-182248.webp",
+   "ticket_url": "https://morepost.ru/kurgan/event/k-125-letiiu-dzhordzha-gershvina-simfonicheskii-kontsert-182248",
+   "ticket_partner": "MorePost · Курган",
+   "source": "aggregator",
+   "source_url": "https://morepost.ru/kurgan/event/k-125-letiiu-dzhordzha-gershvina-simfonicheskii-kontsert-182248",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-664da2dc",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:52+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-cinema-klumba-5738eed2",
    "title": "Времена любви",
    "genre": "Кино",
@@ -6866,6 +6959,39 @@ window.AFISHA_DATA = {
     "Музыка",
     "Детям"
    ]
+  },
+  {
+   "id": "ev-vk-aae0c6ab",
+   "title": "Любовь к Родине начинается со знания её истории",
+   "title_source": "text",
+   "title_verified": false,
+   "genre": null,
+   "date_start": "2026-12-19T15:00:00+05:00",
+   "date_end": null,
+   "time_note": null,
+   "venue_id": "ven-kodnt",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": true,
+   "price_text": "бесплатно",
+   "age_limit": null,
+   "description": "19 декабря Курганский областной Дом народного творчества приглашает на бесплатную экскурсию по выставке «Созидатели, зодчие, мастера».\n\nМы считаем, что архитектурное наследие нашего региона заслуживает внимания каждого жителя Курганской области. Именно поэтому решили сделать экскурсии бесплатными.\n\nВ эту субботу познакомимся с историей православных храмов нашего края, рассмотрим их макеты и чертежи, узнаем об особенностях храмового зодчества.\n\nПриходите всей семьёй! Знакомство с историей малой родины — важная часть патриотического воспитания детей.",
+   "image_url": "https://sun9-63.userapi.com/s/v1/ig2/AXRR_zmOtj9awxmVLmELjgIm8AGAu_Q9Xy2LwmiySJAv-x6nX7IlqiUQ_GgE9enEUHN6PuMZJEHSbElnIt4mPERne2gKlg.jpg?quality=95&as=32x23,48x34,72x52,108x78,160x115,240x172,360x258,480x345,540x388,640x459,720x517,1080x775,1280x919,1440x1034,2559x1837&from=bu&u=M_Jcn98cXYUqz3REjKusiU5YnhpIuf7QQBg8XJohJQI&cs=640x0",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-45958490_21181",
+   "tags": [],
+   "status": "published",
+   "created_at": "2026-12-14T21:43:35+05:00",
+   "review_reason": "из ВК",
+   "imported_at": "2026-12-14T22:54:00+05:00",
+   "genres": [],
+   "announce": null,
+   "performers": [],
+   "district": null,
+   "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
    "id": "ev-cinema-klumba-ed466d25",
@@ -11222,6 +11348,37 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-agg-7496f3f5f1",
+   "title": "Новогоднее представление «Портал в сказку»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-27T13:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 550,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/69/695a97acbdb8f33dd40bffedfcbfbd74-6867.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4273/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4273/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:49+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "title": "«Пушистая сказка»",
    "genre": "Спектакль",
    "date_start": "2026-12-27T14:00:00+05:00",
@@ -11526,6 +11683,68 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-agg-9bacc317fc",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-29T11:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4236/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4236/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:49+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-4023fb9190",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-29T14:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4233/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4233/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:49+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-route-20261229",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -11583,6 +11802,68 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "id": "ev-agg-01f8fed881",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-30T11:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4234/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4234/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-ca933272f4",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2026-12-30T14:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4235/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4235/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
    "title": "Новогодний почти концерт",
@@ -11881,6 +12162,37 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:07:28+05:00"
   },
   {
+   "id": "ev-agg-cfb79ced40",
+   "title": "Новогоднее представление «Портал в сказку»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-02T13:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 550,
+   "price_max": 1300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/69/695a97acbdb8f33dd40bffedfcbfbd74-6867.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4274/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4274/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "title": "Стойкий оловянный солдатик",
    "genre": "Концерт",
    "date_start": "2027-01-02T17:00:00+05:00",
@@ -12118,6 +12430,37 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:07:28+05:00"
   },
   {
+   "id": "ev-agg-0237e711fa",
+   "title": "Новогоднее представление «Портал в сказку»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-03T17:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 550,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/69/695a97acbdb8f33dd40bffedfcbfbd74-6867.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4275/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4275/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-route-20270103",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -12233,6 +12576,37 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:06:30+05:00"
   },
   {
+   "id": "ev-agg-c3fb3e572c",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-04T11:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4239/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4239/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "source": "vk",
    "status": "published",
    "announce": null,
@@ -12291,6 +12665,37 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из drama",
    "imported_at": "2026-12-15T00:06:30+05:00"
+  },
+  {
+   "id": "ev-agg-bfae220901",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-04T14:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4244/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4244/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
    "id": "ev-route-20270104",
@@ -12379,6 +12784,99 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:06:30+05:00"
   },
   {
+   "id": "ev-agg-b2da685bb3",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-05T11:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4240/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4240/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-55a5a586bc",
+   "title": "Новогоднее представление «Портал в сказку»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-05T11:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 550,
+   "price_max": 1300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/69/695a97acbdb8f33dd40bffedfcbfbd74-6867.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4276/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4276/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:50+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-1c25265bd4",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-05T14:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4245/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4245/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:51+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-route-20270105",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -12433,6 +12931,99 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из filarmonia",
    "imported_at": "2026-12-15T00:06:31+05:00"
+  },
+  {
+   "id": "ev-agg-0e628c9387",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-06T11:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4241/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4241/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:51+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-b6d877f7c8",
+   "title": "Новогоднее представление «Портал в сказку»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-06T13:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 550,
+   "price_max": 1300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/69/695a97acbdb8f33dd40bffedfcbfbd74-6867.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4277/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4277/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:51+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-62349369f7",
+   "title": "Снежный король",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-06T14:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 450,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/0f/0fdb3240351b674ab982c72e1e028fa7-6915.png",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4246/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4246/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:51+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
    "id": "ev-route-20270106",
@@ -13154,6 +13745,68 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-agg-e480017df5",
+   "title": "Балет «Щелкунчик»",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-19T19:00:00+05:00",
+   "venue_id": "ven-dkzh",
+   "hall": null,
+   "price_min": 1400,
+   "price_max": 1400,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/338607/images/1346713/conversions/img-20220513-212010-444-724x1024-1-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/balet-shelkunchik-2027",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/balet-shelkunchik-2027",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:47+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-1d7f9128bf",
+   "title": "Ах, какая женщина. Сергей Дубровин, ex-Фристайл",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-01-22T19:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/322761/images/1294759/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/ax-kakaia-zenshhina-sergei-dubrovin-ex-fristail",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/ax-kakaia-zenshhina-sergei-dubrovin-ex-fristail",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-manual-53b45de6",
    "genre": "Концерт",
    "hall": "Большой зал",
@@ -13208,6 +13861,37 @@ window.AFISHA_DATA = {
    "organizer": "ООО \"КАГМО\"",
    "organizer_inn": "9704206685/ 1237700236124",
    "organizer_address": "119072, г. Москва, вн.тер.г. муниципальный округ Якиманка, наб Берсеневская, д. 14, стр. 5А"
+  },
+  {
+   "id": "ev-agg-8c87ea9839",
+   "title": "OPM",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-02-03T19:00:00+05:00",
+   "venue_id": "ven-svoboda",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/338686/images/1347190/conversions/tc-covermulm9sfge5oq0rUZRip-upload-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/opm-2027",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/opm-2027",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:47+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
    "id": "ev-kassir-2027-02-04-254f38",
@@ -13326,6 +14010,37 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:06:25+05:00"
   },
   {
+   "id": "ev-agg-55c8652782",
+   "title": "Музыкальный спектакль \"Джо Дассен\"",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-02-17T19:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 2600,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Kassy.ru · Курган.",
+   "image_url": "https://kurgan.kassy.ru/media/09/09d1f8e13fb530fdbd8f713a1564d28a-6965.jpg",
+   "ticket_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4047/",
+   "ticket_partner": "Kassy.ru · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.kassy.ru/events/koncerty-i-shou/2-4047/",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-8e90266c",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:51+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "id": "ev-kassir-2027-02-20-1c0867",
    "title": "Dabro (Курган)",
    "genre": "Концерт",
@@ -13413,6 +14128,161 @@ window.AFISHA_DATA = {
    "organizer_address": "-"
   },
   {
+   "id": "ev-agg-4c1aacfa77",
+   "title": "Concord Orchestra. Симфонические рок-хиты. Крылья грифона",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-02-22T19:00:00+05:00",
+   "venue_id": "ven-filarmonia",
+   "hall": null,
+   "price_min": 1800,
+   "price_max": 1800,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/325979/images/1305077/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/concord-orchestra-simfoniceskie-rok-xity-krylia-grifona-2",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/concord-orchestra-simfoniceskie-rok-xity-krylia-grifona-2",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-4dc79ad28e",
+   "title": "Восточный округ",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-02-28T19:00:00+05:00",
+   "venue_id": "ven-svoboda",
+   "hall": null,
+   "price_min": 1700,
+   "price_max": 1700,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/334159/images/1330390/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/vostocnyi-okrug",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/vostocnyi-okrug",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-6eda981dd9",
+   "title": "ANNA ASTI",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-03-14T20:00:00+05:00",
+   "venue_id": "ven-ledovyi",
+   "hall": null,
+   "price_min": 3000,
+   "price_max": 3000,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Яндекс Афиша · Курган.",
+   "image_url": "https://avatars.mds.yandex.net/get-afishanew/4395007/f3ab87510910b8e331518506dc9afeeb/s380x220",
+   "ticket_url": "https://afisha.yandex.ru/kurgan/concert/anna-asti-tsaritsa",
+   "ticket_partner": "Яндекс Афиша · Курган",
+   "source": "aggregator",
+   "source_url": "https://afisha.yandex.ru/kurgan/concert/anna-asti-tsaritsa",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-17e61a9d",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:46+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-58d2ccbe75",
+   "title": "Ваня Усович. Стендап",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-03-26T19:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 1800,
+   "price_max": 1800,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/331700/images/1323055/conversions/usovic-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/vanya-usovich-stendap-2027",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/vanya-usovich-stendap-2027",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:47+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-agg-36ae68b450",
+   "title": "Раневская. Сквозь смех и слёзы!",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-03-27T18:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Яндекс Афиша · Курган.",
+   "image_url": "https://avatars.mds.yandex.net/get-afishanew/14837015/0aed46abfe5fdf56989be9e362fffc69/s380x220",
+   "ticket_url": "https://afisha.yandex.ru/kurgan/theatre_show/ranevskaia-skvoz-smekh-i-slezy",
+   "ticket_partner": "Яндекс Афиша · Курган",
+   "source": "aggregator",
+   "source_url": "https://afisha.yandex.ru/kurgan/theatre_show/ranevskaia-skvoz-smekh-i-slezy",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-17e61a9d",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:46+05:00",
+   "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
@@ -13475,6 +14345,68 @@ window.AFISHA_DATA = {
    "organizer_address": "344006, РОСТОВСКАЯ ОБЛАСТЬ, Г.О. ГОРОД РОСТОВ-НА-ДОНУ, Г РОСТОВ-НА-ДОНУ, ПР-КТ СОКОЛОВА, Д. 29, ПОМЕЩ. 1"
   },
   {
+   "id": "ev-agg-410e4693e2",
+   "title": "Nagart",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-04-07T20:00:00+05:00",
+   "venue_id": "ven-svoboda",
+   "hall": null,
+   "price_min": 2200,
+   "price_max": 2200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/335108/images/1334031/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/nagart",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/nagart",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:50+05:00"
+  },
+  {
+   "id": "ev-agg-f448a01a7d",
+   "title": "Диана Анкудинова",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-04-08T19:00:00+05:00",
+   "venue_id": "ven-dkm",
+   "hall": null,
+   "price_min": 1500,
+   "price_max": 1500,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/316673/images/1253952/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/diana-ankudinova-1",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/diana-ankudinova-1",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:50+05:00"
+  },
+  {
    "id": "ev-kassir-2027-05-22-557971",
    "title": "Олег Газманов",
    "genre": "Концерт",
@@ -13500,6 +14432,37 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T00:06:26+05:00",
    "review_reason": "из kassir",
    "imported_at": "2026-12-15T00:06:26+05:00"
+  },
+  {
+   "id": "ev-agg-5110045228",
+   "title": "Vspak",
+   "genre": "Событие",
+   "genres": [
+    "Событие"
+   ],
+   "date_start": "2027-06-13T18:00:00+05:00",
+   "venue_id": "ven-svoboda",
+   "hall": null,
+   "price_min": 1300,
+   "price_max": 1300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Событие найдено в источнике Афиша Города · Курган.",
+   "image_url": "https://afishagoroda.ru/storage/media/Events/311879/images/1240361/conversions/orig-small-x2.jpg",
+   "ticket_url": "https://kurgan.afishagoroda.ru/events/vspak-1",
+   "ticket_partner": "Афиша Города · Курган",
+   "source": "aggregator",
+   "source_url": "https://kurgan.afishagoroda.ru/events/vspak-1",
+   "tags": [
+    "Афиша"
+   ],
+   "status": "published",
+   "announce": null,
+   "group_id": "events-html",
+   "source_id": "src-15ae8660",
+   "review_reason": "из aggregator",
+   "imported_at": "2026-12-15T01:01:48+05:00",
+   "updated_at": "2026-12-15T01:21:50+05:00"
   }
  ]
 };

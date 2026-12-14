@@ -1934,7 +1934,7 @@ class Api:
             if method == "GET" and path == "/api/sources/check-next":
                 if not self.is_admin(user):
                     return 403, {"error": "нужен вход администратора"}
-                target = (query.get("target") or ["server"])[0]
+                target = (body.get("target") or "server")
                 return 200, {"request": self.store.next_source_check(target)}
             if method == "POST" and path == "/api/sources/check-result":
                 if not self.is_admin(user):
@@ -2133,8 +2133,10 @@ def make_handler(app_dir: Path, api: Api):
             parsed = urlparse(self.path)
             parsed = parsed._replace(path=self._normalize(parsed.path))
             if parsed.path.startswith("/api/"):
-                user = api.authenticate(self._token(parse_qs(parsed.query)))
-                code, payload = api.handle("GET", parsed.path, {}, user)
+                query = parse_qs(parsed.query)
+                user = api.authenticate(self._token(query))
+                params = {key: values[0] for key, values in query.items() if values}
+                code, payload = api.handle("GET", parsed.path, params, user)
                 return self._json(code, payload)
             if parsed.path == "/":
                 self.send_response(302)

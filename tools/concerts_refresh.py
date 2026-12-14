@@ -228,7 +228,8 @@ def page_confirms_event(event: dict) -> bool:
 
 
 def write_audit(published: list[dict], fresh_by_id: dict[str, dict],
-                fresh_ids_by_source: dict[str, set], source_confirmed: set[str] | None = None) -> dict:
+                fresh_ids_by_source: dict[str, set], source_confirmed: set[str] | None = None,
+                ok: dict[str, bool] | None = None) -> dict:
     """Контрольный проход: дубли, пропавшие события и подозрительные серии."""
     from collections import defaultdict
 
@@ -247,7 +248,8 @@ def write_audit(published: list[dict], fresh_by_id: dict[str, dict],
         same_slot[(event.get("venue_id") or "", (event.get("title") or "").strip().lower(),
                    str(event.get("date_start") or "")[:16])].append(eid)
         group = next((g for g, sources in SOURCE_SETS.items() if source in sources), None)
-        if group and eid and eid not in fresh_ids_by_source.get(group, set()) and eid not in source_confirmed:
+        if (group and (not ok or ok.get(group)) and eid
+                and eid not in fresh_ids_by_source.get(group, set()) and eid not in source_confirmed):
             missing.append({"id": eid, "title": event.get("title"), "source": source,
                             "date": event.get("date_start")})
 
@@ -474,7 +476,7 @@ def main() -> int:
                 log(f"не удалось создать проверку {eid}: {exc}")
         log(f"на проверку: {eid} | {event.get('title')}")
 
-    write_audit(list(published_by_id.values()), fresh_by_id, fresh_ids_by_source, confirmed)
+    write_audit(list(published_by_id.values()), fresh_by_id, fresh_ids_by_source, confirmed, ok)
     log("готово")
     return 0
 

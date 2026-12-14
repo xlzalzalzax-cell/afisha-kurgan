@@ -161,7 +161,7 @@ def run_dedupe(base: str) -> str:
 def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
     source_id = request.get("source_id") or "all"
     scope = request.get("scope") or "events"
-    sources = api(base, "/sources", token)
+    sources = api(base.rstrip("/") + "/admin/api", "/sources", token)
     items = ((sources.get("post_items") if scope == "posts" else sources.get("items")) or [])
 
     if source_id == "all":
@@ -175,15 +175,19 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
         for s in items:
             if s.get("id") not in CONCERT_SOURCES and s.get("id") not in VK_SLUGS and s.get("url"):
                 notes.append(url_check(s["url"]))
-        return "ok", "; ".join(notes)[:450]
+        joined = "; ".join(notes)[:450]
+        return ("error" if "ошибка" in joined.lower() else "ok"), joined
+
+    def status_for(note: str, fallback: str = "ok") -> tuple[str, str]:
+        return ("error" if "ошибка" in (note or "").lower() else fallback), note
 
     found = next((s for s in items if s.get("id") == source_id), None)
     if source_id in CONCERT_SOURCES:
-        return "ok", run_concerts(base)
+        return status_for(run_concerts(base))
     if found and found.get("group_id") in ("events-tickets", "events-ktko"):
-        return "ok", run_concerts(base)
+        return status_for(run_concerts(base))
     if source_id in VK_SLUGS:
-        return "ok", run_vk(VK_SLUGS[source_id], base)
+        return status_for(run_vk(VK_SLUGS[source_id], base))
     slug = vk_slug_for(found)
     if slug:
         return "ok", run_vk(slug, base)
@@ -213,19 +217,20 @@ def main() -> int:
         if not login or not password:
             log("нет логина/пароля админки")
             return 2
-        base = args.url.rstrip("/") + "/admin/api"
-        token = api(base, "/login", payload={"login": login, "password": password})["token"]
-        req = api(base, f"/sources/check-next?target={args.target}", token).get("request")
+        root = args.url.rstrip("/")
+        api_base = root + "/admin/api"
+        token = api(api_base, "/login", payload={"login": login, "password": password})["token"]
+        req = api(api_base, f"/sources/check-next?target={args.target}", token).get("request")
         if not req:
             return 0
         log(f"задача {req.get('id')}: {req.get('source_id')} ({req.get('scope')})")
         status, note = ("ok", "")
         try:
-            status, note = check_request(base, token, req)
+            status, note = check_request(root, token, req)
         except Exception as exc:
             status, note = "error", f"{type(exc).__name__}: {exc}"[:450]
             log(f"ошибка: {note}")
-        api(base, "/sources/check-result", token,
+        api(api_base, "/sources/check-result", token,
             {"request_id": req.get("id"), "status": status, "note": note})
         log(f"результат: {status} {note}")
         return 0

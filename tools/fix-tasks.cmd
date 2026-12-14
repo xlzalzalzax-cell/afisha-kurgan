@@ -19,6 +19,7 @@ for %%T in (
   "Afisha Kurgan VK"
   "Afisha Kurgan concerts"
   "Afisha Kurgan aggregators"
+  "Afisha Kurgan dedupe"
   "Afisha Kurgan source agent"
   "Afisha Kurgan digest"
   "Afisha Kurgan venue report"
@@ -30,6 +31,7 @@ schtasks /Create /TN "Afisha Kurgan monitor" /TR "wscript.exe //nologo \"%VBS%\"
 schtasks /Create /TN "Afisha Kurgan VK" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\vk-collect.cmd\"" /SC DAILY /ST 09:00 /F >nul
 schtasks /Create /TN "Afisha Kurgan concerts" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\concerts-refresh.cmd\"" /SC DAILY /ST 09:30 /F >nul
 schtasks /Create /TN "Afisha Kurgan aggregators" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\aggregators-update.cmd\"" /SC DAILY /ST 09:45 /F >nul
+schtasks /Create /TN "Afisha Kurgan dedupe" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\dedupe-admin.cmd\"" /SC DAILY /ST 09:50 /F >nul
 schtasks /Create /TN "Afisha Kurgan source agent" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\source-check-agent.cmd\"" /SC MINUTE /MO 1 /F >nul
 schtasks /Create /TN "Afisha Kurgan digest" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\digest.cmd\"" /SC DAILY /MO 3 /ST 10:00 /F >nul
 schtasks /Create /TN "Afisha Kurgan venue report" /TR "wscript.exe //nologo \"%VBS%\" \"%ROOT%\tools\venue-report.cmd\"" /SC WEEKLY /D MON /ST 10:05 /F >nul

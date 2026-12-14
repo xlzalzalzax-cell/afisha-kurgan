@@ -136,6 +136,14 @@ def run_aggregators(base: str, source_id: str = "") -> str:
     return "Агрегаторы: новые события отправлены на проверку"
 
 
+def run_dedupe(base: str) -> str:
+    py = sys.executable
+    rc, out = run([py, "-X", "utf8", str(ROOT / "dedupe_admin.py"), "--apply", "--url", base], 300)
+    if rc != 0:
+        return f"Дубли: ошибка ({rc}) {out[-300:]}"
+    return "Дубли: проверены"
+
+
 def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
     source_id = request.get("source_id") or "all"
     scope = request.get("scope") or "events"
@@ -153,6 +161,7 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
         except Exception as exc:
             notes.append(f"ВК: ошибка {type(exc).__name__}")
         notes.append(run_aggregators(base))
+        notes.append(run_dedupe(base))
         for s in items:
             if s.get("id") not in CONCERT_SOURCES and s.get("id") not in VK_SLUGS and s.get("url"):
                 notes.append(url_check(s["url"]))

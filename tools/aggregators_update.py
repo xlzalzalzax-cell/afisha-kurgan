@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import argparse
-import difflib
 import hashlib
 import json
 import os
@@ -21,6 +20,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from lxml import html as LH
+
+from event_rules import is_duplicate
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
@@ -308,26 +309,6 @@ def extract(raw: str, base: str) -> list[dict]:
     return items
 
 
-STOP_WORDS = {"концерт", "спектакль", "фестиваль", "новогодний", "новогоднее", "новогодняя",
-              "праздник", "программа", "встреча", "шоу", "вечер", "мероприятие", "курган", "кургане"}
-
-
-def title_tokens(value: str) -> set[str]:
-    return {w for w in re.findall(r"[а-яёa-z0-9]{3,}", (value or "").lower()) if w not in STOP_WORDS}
-
-
-def similar_title(a: str, b: str) -> bool:
-    na = re.sub(r"[^a-zа-яё0-9]+", " ", (a or "").lower()).strip()
-    nb = re.sub(r"[^a-zа-яё0-9]+", " ", (b or "").lower()).strip()
-    if not na or not nb:
-        return False
-    if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.68:
-        return True
-    ta, tb = title_tokens(na), title_tokens(nb)
-    if len(ta) >= 2 and len(tb) >= 2 and ta & tb:
-        return len(ta & tb) / min(len(ta), len(tb)) >= 0.6
-    return False
-
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -369,16 +350,7 @@ def main() -> int:
             item = normalize_candidate(cand, source, today, horizon)
             if not item:
                 continue
-            duplicate = False
-            for other in [*seen, *existing]:
-                if (other.get("date_start") or "")[:16] != item["date_start"][:16]:
-                    continue
-                if other.get("venue_id") != item["venue_id"]:
-                    continue
-                if similar_title(other.get("title") or "", item["title"]):
-                    duplicate = True
-                    break
-            if duplicate:
+            if any(is_duplicate(other, item) for other in [*seen, *existing]):
                 continue
             seen.append(item)
             if args.dry_run:

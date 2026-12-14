@@ -17,6 +17,8 @@
 - `parse_qt.mjs` — QuickTickets
 - `parse_afisha.py` — сайты учреждений КТКО
 - `concerts_refresh.py` — сверка и обновление концертных источников
+- `event_rules.py` — общие правила сравнения событий и поиска дублей
+- `dedupe_admin.py` — проверка и удаление дублей в админке (`--apply`)
 - `cinema_update.py` — кинотеатры
 - `vk_parse.mjs` → `vk_ocr.py` → `vk_to_drafts.py` → `vk_import_server.py` — ВК
 

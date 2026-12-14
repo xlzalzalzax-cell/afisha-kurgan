@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T00:38:58+05:00",
-  "events_total": 454,
+  "generated_at": "2026-12-15T01:19:20+05:00",
+  "events_total": 452,
   "venues_total": 33,
-  "ticket_links": 387
+  "ticket_links": 385
  },
  "venues": [
   {
@@ -2417,33 +2417,6 @@ window.AFISHA_DATA = {
     "Концерт",
     "Музыка"
    ]
-  },
-  {
-   "id": "ev-kassir-2026-12-15-819885",
-   "title": "Игорь Саруханов",
-   "genre": "Концерт",
-   "date_start": "2026-12-15T19:00:00+05:00",
-   "date_end": "2026-12-15T22:00:00+05:00",
-   "venue_id": "ven-filarmonia",
-   "venue_raw": "Курганская областная филармония",
-   "hall": null,
-   "price_min": 1300,
-   "price_max": null,
-   "is_free": false,
-   "price_text": "от 1300 ₽",
-   "age_limit": null,
-   "description": null,
-   "image_url": "https://cdn.kassir.ru/kurgan/poster/6f/6fe10c438a9c748f3bff3a2b5585f7bb.jpg",
-   "ticket_url": "https://kurgan.kassir.ru/koncert/igor-saruhanov-27",
-   "ticket_partner": "Kassir.ru",
-   "source": "kassir",
-   "source_url": "https://kurgan.kassir.ru/koncert/igor-saruhanov-27",
-   "tags": [],
-   "status": "published",
-   "created_at": "2026-12-14T23:27:28+05:00",
-   "updated_at": "2026-12-15T00:06:24+05:00",
-   "review_reason": "из kassir",
-   "imported_at": "2026-12-15T00:06:24+05:00"
   },
   {
    "id": "ev-cinema-rossiya-781975c4",
@@ -11157,35 +11130,6 @@ window.AFISHA_DATA = {
     "Музыка",
     "Сказка"
    ]
-  },
-  {
-   "id": "ev-kassir-2026-12-26-7b4bdd",
-   "title": "Максим Аверин: Щелкунчик и мышиный король",
-   "genre": "Концерт",
-   "date_start": "2026-12-26T18:30:00+05:00",
-   "date_end": "2026-12-26T21:30:00+05:00",
-   "venue_id": "ven-filarmonia",
-   "venue_raw": "Курганская областная филармония",
-   "hall": null,
-   "price_min": 2000,
-   "price_max": null,
-   "is_free": false,
-   "price_text": "от 2000 ₽",
-   "age_limit": null,
-   "description": null,
-   "image_url": "https://cdn.kassir.ru/kurgan/poster/fa/fa9d9b670f15b4b63ff7bf97a940f4ff.jpg",
-   "ticket_url": "https://kurgan.kassir.ru/koncert/maksim-averin-schelkunchik-i-myishinyiy-korol",
-   "ticket_partner": "Kassir.ru",
-   "source": "kassir",
-   "source_url": "https://kurgan.kassir.ru/koncert/maksim-averin-schelkunchik-i-myishinyiy-korol",
-   "tags": [
-    "Детям"
-   ],
-   "status": "published",
-   "created_at": "2026-12-14T23:27:28+05:00",
-   "updated_at": "2026-12-15T00:06:25+05:00",
-   "review_reason": "из kassir",
-   "imported_at": "2026-12-15T00:06:25+05:00"
   },
   {
    "genre": "Корпоратив",

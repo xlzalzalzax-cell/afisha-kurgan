@@ -68,7 +68,8 @@
 | `tools/vk_ocr.py` | OCR постеров ВК |
 | `tools/vk_to_drafts.py` | превращение постов ВК в черновики событий |
 | `tools/vk_import_server.py` | импорт черновиков ВК в админку |
-| `tools/dedupe_events.py` | поиск и разбор дублей |
+| `tools/dedupe_events.py` | поиск дублей в локальном `app/data/events.json` |
+| `tools/dedupe_admin.py` | ежедневная проверка дублей в опубликованных и черновиках через API |
 | `tools/enrich_descriptions.py` | добор описаний |
 | `tools/build_genres.py` | жанровые метки |
 | `tools/build_data.py` | сборка `app/data/data.js` и проверка данных |
@@ -94,6 +95,7 @@
 | `Afisha Kurgan VK` | `vk-collect.cmd` | ежедневно 09:00 |
 | `Afisha Kurgan concerts` | `concerts-refresh.cmd` | ежедневно 09:30 |
 | `Afisha Kurgan aggregators` | `aggregators-update.cmd` | ежедневно 09:45 |
+| `Afisha Kurgan dedupe` | `dedupe-admin.cmd` | ежедневно 09:50 |
 | `Afisha Kurgan source agent` | `source-check-agent.cmd` | каждую минуту |
 | `Afisha Kurgan monitor` | `monitor.cmd` | каждые 5 минут |
 | `Afisha Kurgan digest` | `digest.cmd` | раз в 3 дня, 10:00 |

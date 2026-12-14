@@ -337,6 +337,25 @@ def pick_title(text: str, source_name: str = "") -> str:
     return lines[0][:100] if lines else ""
 
 
+ADDRESS_HINTS = [
+    ("гоголя, 30", "ven-kodnt"),
+    ("гоголя 30", "ven-kodnt"),
+    ("дзержинского, 1", "ven-gdk-gorkogo"),
+    ("дзержинского 1", "ven-gdk-gorkogo"),
+    ("куйбышева, 59", "ven-museum-history"),
+    ("куйбышева 59", "ven-museum-history"),
+    ("куйбышева, 19", "ven-kyukhelbekera"),
+    ("куйбышева 19", "ven-kyukhelbekera"),
+    ("климова, 80", "ven-decembrists"),
+    ("климова 80", "ven-decembrists"),
+    ("карбышева, 12", "ven-ryabkovo-elka"),
+    ("карбышева 12", "ven-ryabkovo-elka"),
+    ("пушкина, 137", "ven-kraeved"),
+    ("пушкина 137", "ven-kraeved"),
+    ("максима горького, 129", "ven-kohm"),
+    ("гоголя, 127", "ven-kohm"),
+]
+
 VENUE_HINTS = [
     ("ultra cinema", "ven-ultra-cinema"),
     ("ультра синема", "ven-ultra-cinema"),
@@ -353,13 +372,18 @@ VENUE_HINTS = [
     ("гиперсити", "ven-hypercity"),
     ("замания", "ven-hypercity"),
     ("гулливер", "ven-gulliver"),
+    ("музей истории города кургана", "ven-museum-history"),
+    ("усадьба деда мороза", "ven-museum-history"),
+    ("кюхельбекер", "ven-kyukhelbekera"),
+    ("дом-музей декабристов", "ven-decembrists"),
+    ("рябково", "ven-ryabkovo-elka"),
     ("филармони", "ven-filarmonia"),
     ("драмтеатр", "ven-drama"),
     ("драматическ", "ven-drama"),
-    ("краеведческ", "ven-kraeved"),
     ("художественн", "ven-kohm"),
     ("коднт", "ven-kodnt"),
     ("дом народного творчества", "ven-kodnt"),
+    ("краеведческ", "ven-kraeved"),
     ("гднт", "ven-gdnt"),
     ("городской дом народного творчества", "ven-gdnt"),
     ("свобода", "ven-svoboda"),
@@ -379,6 +403,9 @@ VENUE_HINTS = [
 
 def detect_venue(text: str) -> str | None:
     low = text.lower()
+    for hint, venue_id in ADDRESS_HINTS:
+        if hint in low:
+            return venue_id
     for hint, venue_id in VENUE_HINTS:
         if hint in low:
             return venue_id

@@ -239,6 +239,7 @@
     { id: 'house', label: 'ДК и центры', kinds: ['culture_house', 'culture_center', 'folk_house'] },
     { id: 'sport', label: 'Спорткомплексы', kinds: ['sport_palace'] },
     { id: 'cinema', label: 'Кино', kinds: ['cinema'] },
+    { id: 'square', label: 'Площади', kinds: ['square'] },
   ];
 
   const eventPlaceKind = (e) => (S.eventVenue(e) || {}).kind || '';

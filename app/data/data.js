@@ -2,9 +2,9 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T18:32:25+05:00",
+  "generated_at": "2026-12-14T19:54:15+05:00",
   "events_total": 142,
-  "venues_total": 25,
+  "venues_total": 27,
   "ticket_links": 138
  },
  "venues": [
@@ -533,6 +533,25 @@ window.AFISHA_DATA = {
    "hours": "по сеансам — уточняйте у театра"
   },
   {
+   "id": "ven-lenin-square",
+   "name": "Площадь им. В. И. Ленина",
+   "short_name": "Площадь им. Ленина",
+   "map_label": "Пл. Ленина",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "Площадь им. В. И. Ленина",
+   "lat": 55.4407532,
+   "lng": 65.3414485,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4407532,65.3414485&rtt=auto",
+   "description": "Центральная площадь Кургана: массовые праздники, фестивали, шествия и городские мероприятия.",
+   "photo_url": null,
+   "accent": "#8e5a3c",
+   "status": "published"
+  },
+  {
    "id": "ven-malenkiy-teatr",
    "name": "Очень маленький театр",
    "short_name": "Маленький театр",
@@ -573,6 +592,25 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
+  },
+  {
+   "id": "ven-troitskaya",
+   "name": "Троицкая площадь",
+   "short_name": "Троицкая площадь",
+   "map_label": "Троицкая пл.",
+   "kind": "square",
+   "kind_label": "Площадь",
+   "address": "Троицкая площадь",
+   "lat": 55.4358247,
+   "lng": 65.3539739,
+   "halls": [],
+   "phone": null,
+   "site_url": null,
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4358247,65.3539739&rtt=auto",
+   "description": "Открытая площадка в центре Кургана: городские праздники, фестивали, ярмарки и концерты.",
+   "photo_url": null,
+   "accent": "#2f7f8f",
+   "status": "published"
   }
  ],
  "events": [

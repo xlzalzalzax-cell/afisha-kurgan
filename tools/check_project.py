@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "tools/admin_server.py", "tools/build_data.py", "tools/serve.py",
     "tools/parse_kassir.py", "tools/parse_qt.mjs", "tools/parse_afisha.py",
     "tools/cinema_update.py", "tools/concerts_refresh.py", "tools/aggregators_update.py",
+    "tools/parse_proschools.py", "tools/quicktickets-agent.cmd",
     "tools/event_rules.py", "tools/dedupe_admin.py", "tools/dedupe-admin.cmd",
     "tools/vk_parse.mjs", "tools/vk_ocr.py", "tools/vk_to_drafts.py", "tools/vk_import_server.py",
     "tools/source_check_agent.py", "tools/source_groups.json", "tools/vk_sources.json",

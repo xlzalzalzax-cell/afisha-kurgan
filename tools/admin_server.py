@@ -347,7 +347,8 @@ class Store:
         done = [r for r in items if r.get("status") not in ("queued", "running")][-50:]
         write_json(self.source_checks_path, {"requests": active + done})
 
-    def queue_source_check(self, source_id: str, scope: str, user: dict | None = None) -> dict:
+    def queue_source_check(self, source_id: str, scope: str, user: dict | None = None,
+                           target: str = "") -> dict:
         scope = "posts" if scope == "posts" else "events"
         source_id = (source_id or "all").strip() or "all"
         items = self.sources(scope)
@@ -358,28 +359,64 @@ class Store:
                          and r.get("scope") == scope and r.get("status") in ("queued", "running")), None)
         if existing:
             return existing
+
+        def is_quicktickets(source: dict) -> bool:
+            return (source.get("id") == "src-quicktickets"
+                    or "quicktickets.ru" in (source.get("url") or "").lower())
+
+        if target:
+            main_target = "local" if target == "local" else "server"
+        elif source_id == "all":
+            main_target = "server"
+        else:
+            found = next((s for s in items if s.get("id") == source_id), {})
+            main_target = "local" if is_quicktickets(found) else "server"
+
         stamp = now_iso()
         request = {
             "id": f"chk-{secrets.token_hex(4)}",
             "source_id": source_id,
             "scope": scope,
+            "target": main_target,
             "status": "queued",
             "requested_at": stamp,
             "requested_by": (user or {}).get("login", "system"),
         }
         requests.append(request)
+        affected = {source_id} if source_id != "all" else {"all"}
+
+        # Проверка «всех» не должна терять QuickTickets: его может выполнить
+        # только компьютер, где есть незаблокированный доступ к сайту.
+        if source_id == "all" and scope == "events":
+            qt = next((s for s in items if is_quicktickets(s)), None)
+            if qt and not any(r.get("source_id") == qt.get("id") and r.get("scope") == scope
+                              and r.get("status") in ("queued", "running") for r in requests):
+                extra = {
+                    "id": f"chk-{secrets.token_hex(4)}",
+                    "source_id": qt.get("id"),
+                    "scope": scope,
+                    "target": "local",
+                    "status": "queued",
+                    "requested_at": stamp,
+                    "requested_by": (user or {}).get("login", "system"),
+                }
+                requests.append(extra)
+                affected.add(qt.get("id"))
+
         self.save_source_checks(requests)
         for source in items:
-            if source_id == "all" or source.get("id") == source_id:
+            if source.get("id") in affected or source_id == "all" or source.get("id") == source_id:
                 source["last_check_status"] = "queued"
                 source["last_check_requested"] = stamp
         self.save_sources(items, scope)
-        self.log("source_check_queue", {"source_id": source_id, "scope": scope}, user)
+        self.log("source_check_queue", {"source_id": source_id, "scope": scope, "target": main_target}, user)
         return request
 
-    def next_source_check(self) -> dict | None:
+    def next_source_check(self, target: str = "server") -> dict | None:
+        target = "local" if target == "local" else "server"
         requests = self.source_checks()
-        request = next((r for r in requests if r.get("status") == "queued"), None)
+        request = next((r for r in requests if r.get("status") == "queued"
+                        and (r.get("target") or "server") == target), None)
         if not request:
             return None
         request["status"] = "running"
@@ -1889,14 +1926,16 @@ class Api:
                     return 403, {"error": "проверять источники может только администратор"}
                 try:
                     request = self.store.queue_source_check(body.get("id") or "all",
-                                                            body.get("scope") or "events", user)
+                                                            body.get("scope") or "events", user,
+                                                            body.get("target") or "")
                 except ValueError as exc:
                     return 404, {"error": str(exc)}
                 return 200, {"request": request, "items": self.store.sources("events" if (body.get("scope") or "events") != "posts" else "posts")}
             if method == "GET" and path == "/api/sources/check-next":
                 if not self.is_admin(user):
                     return 403, {"error": "нужен вход администратора"}
-                return 200, {"request": self.store.next_source_check()}
+                target = (query.get("target") or ["server"])[0]
+                return 200, {"request": self.store.next_source_check(target)}
             if method == "POST" and path == "/api/sources/check-result":
                 if not self.is_admin(user):
                     return 403, {"error": "нужен вход администратора"}

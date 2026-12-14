@@ -29,6 +29,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from event_rules import is_duplicate
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
 TZ = timezone(timedelta(hours=5))
@@ -37,6 +39,7 @@ JOURNAL = OUT / "concerts-refresh.log"
 SOURCE_SETS = {
     "kassir": {"kassir"},
     "quicktickets": {"quicktickets"},
+    "proschools": {"proschools"},
     "afisha": {"filarmonia", "drama"},
 }
 MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
@@ -111,6 +114,22 @@ def collect() -> tuple[list[dict], dict[str, bool]]:
     except Exception as exc:
         log(f"quicktickets: ошибка {type(exc).__name__}: {exc}")
 
+    # Резерв: сеансы Гулливера с ProSchools (QuickTickets может быть закрыт
+    # защитой DDoS-Guard для серверного IP).
+    try:
+        rc = subprocess.run([py, "-X", "utf8", str(ROOT / "parse_proschools.py")],
+                            cwd=ROOT, timeout=240).returncode
+        path = OUT / "drafts-proschools.json"
+        if rc == 0 and path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            items = data.get("events") or []
+            if items:
+                fresh.extend(items)
+                ok["proschools"] = True
+            log(f"proschools: {len(items)}")
+    except Exception as exc:
+        log(f"proschools: ошибка {type(exc).__name__}: {exc}")
+
     # Филармония и театр драмы — по месяцам, 12 месяцев вперёд
     today = datetime.now(TZ).date()
     month_names = [MONTHS[(today.month - 1 + i) % 12] for i in range(12)]
@@ -141,7 +160,8 @@ def collect() -> tuple[list[dict], dict[str, bool]]:
 
 def load_fresh() -> list[dict]:
     fresh: dict[str, dict] = {}
-    for name in ("drafts-kassir.json", "drafts-qt.json", "drafts-ktko-year.json", "drafts-ktko.json"):
+    for name in ("drafts-kassir.json", "drafts-qt.json", "drafts-proschools.json",
+                 "drafts-ktko-year.json", "drafts-ktko.json"):
         path = OUT / name
         if not path.exists():
             continue
@@ -365,6 +385,16 @@ def main() -> int:
                         continue
                 log(f"обновлено: {src_name} ({', '.join(fields)})")
         else:
+            # новое событие — сначала проверяем, нет ли уже такого же
+            # события из другого источника (например, ProSchools и QuickTickets).
+            existing_candidates = list(published_by_id.values()) + [
+                d for d in drafts if d.get("source") != "review" and d.get("id") != src_name
+            ]
+            duplicate = next((other for other in existing_candidates
+                              if other.get("id") != src_name and is_duplicate(other, item)), None)
+            if duplicate:
+                log(f"дубль пропущен: {src_name} | {item.get('title')} | совпадает с {duplicate.get('id')}")
+                continue
             # новое событие — добавляем и публикуем;
             # если площадка неизвестна, import вернёт его в skipped.
             if not args.dry_run:

@@ -180,6 +180,8 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
     found = next((s for s in items if s.get("id") == source_id), None)
     if source_id in CONCERT_SOURCES:
         return "ok", run_concerts(base)
+    if found and found.get("group_id") in ("events-tickets", "events-ktko"):
+        return "ok", run_concerts(base)
     if source_id in VK_SLUGS:
         return "ok", run_vk(VK_SLUGS[source_id], base)
     slug = vk_slug_for(found)
@@ -196,6 +198,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--url", default="https://afisha-kurgan.ru")
+    ap.add_argument("--target", choices=["server", "local"], default="server",
+                    help="какие задания забирать: серверные или ручные с компьютера")
     ap.add_argument("--force", action="store_true", help="снять stale lock")
     args = ap.parse_args()
 
@@ -211,7 +215,7 @@ def main() -> int:
             return 2
         base = args.url.rstrip("/") + "/admin/api"
         token = api(base, "/login", payload={"login": login, "password": password})["token"]
-        req = api(base, "/sources/check-next", token).get("request")
+        req = api(base, f"/sources/check-next?target={args.target}", token).get("request")
         if not req:
             return 0
         log(f"задача {req.get('id')}: {req.get('source_id')} ({req.get('scope')})")

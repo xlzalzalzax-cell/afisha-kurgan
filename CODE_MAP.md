@@ -63,6 +63,7 @@
 | `tools/parse_qt.mjs` | QuickTickets → `tools/out/drafts-qt.json` |
 | `tools/parse_afisha.py` | сайты учреждений КТКО → `tools/out/drafts-ktko.json` |
 | `tools/concerts_refresh.py` | обновление и сверка концертных источников, проверка страниц событий |
+| `tools/parse_proschools.py` | резервный сбор сеансов Гулливера с ProSchools |
 | `tools/cinema_update.py` | киносеансы: Ultra Cinema, «Россия», «Пушка», «Клумба» |
 | `tools/vk_parse.mjs` | сбор постов ВК в `tools/out/vk/` |
 | `tools/vk_ocr.py` | OCR постеров ВК |

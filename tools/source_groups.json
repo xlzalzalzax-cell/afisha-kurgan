@@ -39,9 +39,10 @@
         "mode": "publish",
         "horizon_days": 365,
         "verify_event_page": true,
-        "missing_event_policy": "review"
+        "missing_event_policy": "review",
+        "fallback_sources": ["proschools"]
       },
-      "description": "Общие правила для Kassir и QuickTickets: обновляем существующие, новые публикуем, исчезнувшие проверяем по странице события."
+      "description": "Общие правила для Kassir, QuickTickets и резервного ProSchools: обновляем существующие, новые публикуем, исчезнувшие проверяем по странице события. ProSchools закрывает сеансы Гулливера, если QuickTickets недоступен с сервера."
     },
     {
       "id": "events-ktko",

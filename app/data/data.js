@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T02:03:33+05:00",
-  "events_total": 483,
+  "generated_at": "2026-12-15T03:59:32+05:00",
+  "events_total": 534,
   "venues_total": 33,
-  "ticket_links": 415
+  "ticket_links": 466
  },
  "venues": [
   {
@@ -54,6 +54,29 @@ window.AFISHA_DATA = {
    "accent": "#8e44ad",
    "status": "published",
    "hours": "ежедневно 9:00–24:00"
+  },
+  {
+   "id": "ven-gulliver",
+   "name": "Театр кукол «Гулливер»",
+   "short_name": "Гулливер",
+   "map_label": "Гулливер",
+   "kind": "puppet_theatre",
+   "kind_label": "Театр кукол",
+   "address": "ул. Советская, 104",
+   "lat": 55.4368643,
+   "lng": 65.3506816,
+   "halls": [
+    "Большая сцена",
+    "Камерная сцена"
+   ],
+   "phone": "+7 (3522) 46-66-22",
+   "site_url": "https://gulliver.ktko45.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4368643,65.3506816&rtt=auto",
+   "description": "Кукольные спектакли для детей и семей — от классических сказок до экспериментальных постановок.",
+   "photo_url": null,
+   "accent": "#2f8f6b",
+   "status": "published",
+   "hours": "касса: вт–пт 11:30–18:30, сб–вс 10:00–15:00; пн — выходной"
   },
   {
    "id": "ven-cinema-rossiya",
@@ -124,29 +147,6 @@ window.AFISHA_DATA = {
    "status": "published",
    "hours": "касса: ежедневно 9:00–20:30",
    "office_hours": "администрация: пн–пт 9:00–18:00"
-  },
-  {
-   "id": "ven-gulliver",
-   "name": "Театр кукол «Гулливер»",
-   "short_name": "Гулливер",
-   "map_label": "Гулливер",
-   "kind": "puppet_theatre",
-   "kind_label": "Театр кукол",
-   "address": "ул. Советская, 104",
-   "lat": 55.4368643,
-   "lng": 65.3506816,
-   "halls": [
-    "Большая сцена",
-    "Камерная сцена"
-   ],
-   "phone": "+7 (3522) 46-66-22",
-   "site_url": "https://gulliver.ktko45.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4368643,65.3506816&rtt=auto",
-   "description": "Кукольные спектакли для детей и семей — от классических сказок до экспериментальных постановок.",
-   "photo_url": null,
-   "accent": "#2f8f6b",
-   "status": "published",
-   "hours": "касса: вт–пт 11:30–18:30, сб–вс 10:00–15:00; пн — выходной"
   },
   {
    "id": "ven-ultra-cinema",
@@ -3179,6 +3179,35 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-proschools-2026-12-16-ca6788",
+   "title": "Муха-Цокотуха",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-16T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка «Муха-Цокотуха» — это яркая интерпретация известной сказки Корнея Чуковского, которая рассказывает маленьким зрителям о приключениях очаровательной м",
+   "image_url": "https://cdn.culture.ru/images/b5f94068-9961-5ce6-9362-037e3ae624d2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3694",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c4b601b6713c1618bc/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:10+05:00",
+   "updated_at": "2026-12-15T02:51:10+05:00"
+  },
+  {
    "id": "ev-cinema-pushka-9ac4d978",
    "title": "Голодные игры: Рассвет Жатвы",
    "genre": "Кино",
@@ -5638,6 +5667,35 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-proschools-2026-12-18-de5399",
+   "title": "Муха-Цокотуха",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-18T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка «Муха-Цокотуха» — это яркая интерпретация известной сказки Корнея Чуковского, которая рассказывает маленьким зрителям о приключениях очаровательной м",
+   "image_url": "https://cdn.culture.ru/images/b5f94068-9961-5ce6-9362-037e3ae624d2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3694",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c4b601b6713c1618bc/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:10+05:00",
+   "updated_at": "2026-12-15T02:51:10+05:00"
+  },
+  {
    "id": "ev-cinema-pushka-bbe440d8",
    "title": "Лиля",
    "genre": "Кино",
@@ -5834,6 +5892,35 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "id": "ev-proschools-2026-12-18-2e7e4f",
+   "title": "Муха-Цокотуха",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-18T17:30:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка «Муха-Цокотуха» — это яркая интерпретация известной сказки Корнея Чуковского, которая рассказывает маленьким зрителям о приключениях очаровательной м",
+   "image_url": "https://cdn.culture.ru/images/b5f94068-9961-5ce6-9362-037e3ae624d2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3694",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c4b601b6713c1618bc/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:10+05:00",
+   "updated_at": "2026-12-15T02:51:10+05:00"
   },
   {
    "title": "Всероссийский виртуальный концертный зал",
@@ -7083,6 +7170,35 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/komo-decembrists.jpg"
   },
   {
+   "id": "ev-proschools-2026-12-19-842dad",
+   "title": "Щелкунчик",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-19T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Балет марионеток. Рождественская сказка по мотивам одноименного балета П. Чайковского. Простая история о необычном рождественском подарке. История о красивой ме",
+   "image_url": "https://cdn.culture.ru/images/a77f1a9c-8bc5-566b-9143-56e1517efb3c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3788",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-5a7201414e848c47e2/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-cinema-rossiya-b41130ec",
    "title": "Ёлки 13",
    "genre": "Кино",
@@ -7858,6 +7974,35 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-proschools-2026-12-20-fc6813",
+   "title": "Муха-Цокотуха",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-20T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка «Муха-Цокотуха» — это яркая интерпретация известной сказки Корнея Чуковского, которая рассказывает маленьким зрителям о приключениях очаровательной м",
+   "image_url": "https://cdn.culture.ru/images/b5f94068-9961-5ce6-9362-037e3ae624d2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3694",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c4b601b6713c1618bc/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-cinema-rossiya-03ee8694",
    "title": "Кай и Герда: Путешествие к Снежной Королеве",
    "genre": "Кино",
@@ -8164,6 +8309,35 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "id": "ev-proschools-2026-12-20-9b7de3",
+   "title": "Муха-Цокотуха",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-20T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка «Муха-Цокотуха» — это яркая интерпретация известной сказки Корнея Чуковского, которая рассказывает маленьким зрителям о приключениях очаровательной м",
+   "image_url": "https://cdn.culture.ru/images/b5f94068-9961-5ce6-9362-037e3ae624d2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3694",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c4b601b6713c1618bc/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "title": "Новый год в «Поющем городе»",
@@ -10302,6 +10476,35 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "id": "ev-proschools-2026-12-23-181351",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-23T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-cinema-klumba-eb72e2cd",
    "title": "Дива",
    "genre": "Кино",
@@ -10327,6 +10530,35 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "id": "ev-proschools-2026-12-23-23ee6e",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-23T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "id": "ev-cinema-rossiya-8a856e19",
@@ -10608,6 +10840,35 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-proschools-2026-12-24-618ba8",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-24T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "title": "Стойкий оловянный солдатик",
    "genre": "Концерт",
    "date_start": "2026-12-24T12:00:00+05:00",
@@ -10638,6 +10899,64 @@ window.AFISHA_DATA = {
     "Музыка",
     "Сказка"
    ]
+  },
+  {
+   "id": "ev-proschools-2026-12-24-ff78c5",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-24T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-24-b01b31",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-24T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "id": "ev-qt-2026-12-24-547374472",
@@ -10793,6 +11112,35 @@ window.AFISHA_DATA = {
     "Музыка",
     "Сказка"
    ]
+  },
+  {
+   "id": "ev-proschools-2026-12-25-905bb5",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-25T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "id": "ev-qt-2026-12-25-171857687",
@@ -11008,6 +11356,35 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "id": "ev-proschools-2026-12-26-c7c588",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-26T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "id": "ev-qt-2026-12-26-857787638",
@@ -11590,6 +11967,122 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-proschools-2026-12-28-262110",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-28T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-28-10d568",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-28T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-28-a04b24",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-28T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-28-0911be",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-28T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-route-20261228",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -11649,6 +12142,35 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "id": "ev-proschools-2026-12-29-542163",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-29T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "title": "«Царевна-лягушка»",
@@ -11714,6 +12236,35 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
+   "id": "ev-proschools-2026-12-29-0569be",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-29T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-agg-4023fb9190",
    "title": "Снежный король",
    "genre": "Событие",
@@ -11743,6 +12294,64 @@ window.AFISHA_DATA = {
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:49+05:00",
    "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-29-6da9dc",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-29T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-29-64a79e",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-29T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "id": "ev-route-20261229",
@@ -11804,6 +12413,35 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-proschools-2026-12-30-9164e1",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-30T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-agg-01f8fed881",
    "title": "Снежный король",
    "genre": "Событие",
@@ -11835,6 +12473,35 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
+   "id": "ev-proschools-2026-12-30-1be434",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-30T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "id": "ev-agg-ca933272f4",
    "title": "Снежный король",
    "genre": "Событие",
@@ -11864,6 +12531,64 @@ window.AFISHA_DATA = {
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:50+05:00",
    "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-30-b05f0a",
+   "title": "В Стране слонов",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-30T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Кто-то мечтает стать врачом, кто-то - инженером, музыкантом, а мальчик Дима мечтает стать дрессировщиком слонов. Удивительная мечта, правда? Когда-то давным-дав",
+   "image_url": "https://cdn.culture.ru/images/81fc78a9-bc34-5a79-bd06-fb157df1cb02",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3825",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-7f5d7c7f6c00321e0d/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2026-12-30-2ff97d",
+   "title": "Ёжик и медвежонок",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2026-12-30T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Новый год приносит в каждый дом приятные хлопоты и чудеса. Ежик и Медвежонок наряжали елку к празднику. Неожиданно для героев на пороге появились гости с другой",
+   "image_url": "https://cdn.culture.ru/images/a93ff61b-d2f4-5a0c-81c7-1db082451d3d",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3809",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-100602f2f90100ee8a/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "title": "Новогодний почти концерт",
@@ -12312,6 +13037,35 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:06:28+05:00"
   },
   {
+   "id": "ev-proschools-2027-01-03-1651fc",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-03T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
    "source": "vk",
    "status": "published",
    "announce": null,
@@ -12342,6 +13096,35 @@ window.AFISHA_DATA = {
    ],
    "source_url": "https://vk.com/wall-21574210_12613",
    "image_url": "/media/events/sovremennik-play.jpg"
+  },
+  {
+   "id": "ev-proschools-2027-01-03-fd996a",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-03T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
   },
   {
    "title": "Стойкий оловянный солдатик",
@@ -12399,6 +13182,64 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из drama",
    "imported_at": "2026-12-15T00:06:29+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-03-c808a9",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-03T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:11+05:00",
+   "updated_at": "2026-12-15T02:51:11+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-03-d1075a",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-03T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "title": "Стойкий оловянный солдатик",
@@ -12517,6 +13358,35 @@ window.AFISHA_DATA = {
    "description": "Премьерный показ",
    "review_reason": "из drama",
    "imported_at": "2026-12-15T00:06:29+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-04-09c3ce",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-04T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "title": "Завтрак с дедом морозом",
@@ -12639,6 +13509,35 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/dk-gorky-play.jpg"
   },
   {
+   "id": "ev-proschools-2027-01-04-6adf0a",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-04T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "title": "«По щучьему велению»",
    "genre": "Спектакль",
    "date_start": "2027-01-04T14:00:00+05:00",
@@ -12698,6 +13597,64 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
+   "id": "ev-proschools-2027-01-04-1ce223",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-04T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-04-4f6048",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-04T16:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "id": "ev-route-20270104",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -12754,6 +13711,35 @@ window.AFISHA_DATA = {
    "description": "ТЮМЕНСКИЙ ОРКЕСТР НАРОДНЫХ ИНСТРУМЕНТОВ",
    "review_reason": "из filarmonia",
    "imported_at": "2026-12-15T00:06:30+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-05-295100",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-05T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "title": "Завтрак с дедом морозом",
@@ -12846,6 +13832,35 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
+   "id": "ev-proschools-2027-01-05-eded22",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-05T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "id": "ev-agg-1c25265bd4",
    "title": "Снежный король",
    "genre": "Событие",
@@ -12877,6 +13892,35 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T01:21:49+05:00"
   },
   {
+   "id": "ev-proschools-2027-01-05-1bc2d1",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-05T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "id": "ev-route-20270105",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -12905,6 +13949,35 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "id": "ev-proschools-2027-01-06-38c47f",
+   "title": "Рукавичка Дедушки Мороза",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-06T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Постановка– игра, построена на потешках и забавах. Одна из первых сказок, с которой знакомятся малыши, на этот раз превратится в первый театральный спектакль, к",
+   "image_url": "https://cdn.culture.ru/images/6369e75d-e926-56af-98ea-22c1d89f32b5",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3854",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-8974242f05238d4d96/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "title": "Завтрак с дедом морозом",
@@ -12962,6 +14035,35 @@ window.AFISHA_DATA = {
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:51+05:00",
    "updated_at": "2026-12-15T01:21:49+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-06-4be5e2",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-06T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "id": "ev-agg-b6d877f7c8",
@@ -13114,6 +14216,93 @@ window.AFISHA_DATA = {
    "ticket_url": null
   },
   {
+   "id": "ev-proschools-2027-01-07-8def39",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-07T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-07-9ab0d2",
+   "title": "По щучьему веленью",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-07T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Сказ повествуется в Святочную неделю. В ожидании суженого красная девица поет обрядовую песню, задавая тон, зачин своей истории. Волшебный сундук, в котором хра",
+   "image_url": "https://cdn.culture.ru/images/d66b62dd-8388-5cb1-bdcb-be56c48ff0e2",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3704",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-6c357e0a6e1826c878/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-07-02afaf",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-07T14:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "id": "ev-route-20270107",
    "title": "Новогодний маршрут: открываем Курганскую область",
    "genre": "Фестиваль",
@@ -13172,6 +14361,35 @@ window.AFISHA_DATA = {
    "imported_at": "2026-12-15T00:06:31+05:00"
   },
   {
+   "id": "ev-proschools-2027-01-08-20fbf2",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-08T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "title": "Завтрак с дедом морозом",
    "genre": "Концерт",
    "date_start": "2027-01-08T11:00:00+05:00",
@@ -13198,6 +14416,35 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из filarmonia",
    "imported_at": "2026-12-15T00:06:31+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-08-5ea772",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-08T12:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "id": "ev-route-20270108",
@@ -13266,6 +14513,64 @@ window.AFISHA_DATA = {
    "organizer_address": "Севастополь, Фиолентовское шоссе, 1/2"
   },
   {
+   "id": "ev-proschools-2027-01-09-f9ae44",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-09T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-09-de9e91",
+   "title": "Кто разбудит солнце",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-09T12:30:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Фантазия на музыку Антонио Вивальди. Два снеговичка отправляются на поиски солнышка, чтобы дольше удержать зиму и не растаять… Но по дороге к солнцу им встречаю",
+   "image_url": "https://cdn.culture.ru/images/85cacc21-18f6-5cb6-9481-688d54a5ef83",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3877",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-a18ff0123669c5f33c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
    "source": "vk",
    "status": "published",
    "announce": null,
@@ -13325,6 +14630,35 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из filarmonia",
    "imported_at": "2026-12-15T00:06:31+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-09-f983aa",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-09T15:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "id": "ev-route-20270109",
@@ -13411,6 +14745,119 @@ window.AFISHA_DATA = {
    ],
    "source_url": "https://vk.com/wall-21574210_12681",
    "image_url": "/media/events/sovremennik-diagnoz.jpg"
+  },
+  {
+   "id": "ev-proschools-2027-01-10-32fa54",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-10T10:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-10-0b5da8",
+   "title": "Кто разбудит солнце",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-10T12:30:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1200,
+   "price_max": 1200,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Фантазия на музыку Антонио Вивальди. Два снеговичка отправляются на поиски солнышка, чтобы дольше удержать зиму и не растаять… Но по дороге к солнцу им встречаю",
+   "image_url": "https://cdn.culture.ru/images/85cacc21-18f6-5cb6-9481-688d54a5ef83",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3877",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-a18ff0123669c5f33c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
+  },
+  {
+   "title": "Студенческие игры",
+   "genre": "Концерт",
+   "date_start": "2027-01-10T14:00:00+05:00",
+   "venue_id": "ven-filarmonia",
+   "hall": "Камерный зал",
+   "price_min": 500,
+   "price_max": 500,
+   "is_free": false,
+   "price_text": "500 ₽",
+   "age_limit": "6+",
+   "announce": null,
+   "image_url": "https://filarmonia.ktko45.ru/upload/iblock/182/r2dl26v6g4wkgcn0pdgq4wpp0adfgvvd.jpg",
+   "ticket_url": "https://quicktickets.ru/kurgan-filarmoniya/s106",
+   "ticket_partner": "QuickTickets",
+   "source": "filarmonia",
+   "source_url": "https://filarmonia.ktko45.ru/klassika/13076/",
+   "tags": [],
+   "id": "ev-filarmonia-2027-01-10-e57597",
+   "status": "published",
+   "created_at": "2026-12-15T02:51:10+05:00",
+   "updated_at": "2026-12-15T02:51:13+05:00",
+   "description": null,
+   "review_reason": "из filarmonia",
+   "imported_at": "2026-12-15T02:51:13+05:00"
+  },
+  {
+   "id": "ev-proschools-2027-01-10-6d22ae",
+   "title": "Большое путешествие маленьких утят",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-10T15:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Маленьких утят, выпущенных в океан, течением разносит в разные стороны, и они попадают в разные страны. У каждой страны есть свои характерные музыкальные инстру",
+   "image_url": "https://cdn.culture.ru/images/86930c5b-9454-5e1a-8dcf-053edd06108c",
+   "ticket_url": "https://panel.quicktickets.ru/organisations/cash/view/3722",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-c0e76becd7f05a892c/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "id": "ev-route-20270110",
@@ -13861,6 +15308,35 @@ window.AFISHA_DATA = {
    "organizer": "ООО \"КАГМО\"",
    "organizer_inn": "9704206685/ 1237700236124",
    "organizer_address": "119072, г. Москва, вн.тер.г. муниципальный округ Якиманка, наб Берсеневская, д. 14, стр. 5А"
+  },
+  {
+   "id": "ev-proschools-2027-01-31-14051b",
+   "title": "Гуси-лебеди",
+   "genre": "Спектакль",
+   "genres": [
+    "Спектакль"
+   ],
+   "date_start": "2027-01-31T13:00:00+05:00",
+   "venue_id": "ven-gulliver",
+   "hall": null,
+   "price_min": 1000,
+   "price_max": 1000,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Спектакль «Гуси-лебеди» — Курганский театр кукол «Гулливер»",
+   "image_url": "",
+   "ticket_url": "https://www.culture.ru/events/1297290/spektakl-gusi-lebedi",
+   "ticket_partner": "QuickTickets / ProSchools",
+   "source": "proschools",
+   "source_url": "https://pro-schools.ru/afisha/kurgan/sobytie/ps-48c39dee10eb3bcb82/",
+   "tags": [
+    "Афиша",
+    "Резерв"
+   ],
+   "status": "published",
+   "review_reason": "из proschools",
+   "imported_at": "2026-12-15T02:51:12+05:00",
+   "updated_at": "2026-12-15T02:51:12+05:00"
   },
   {
    "id": "ev-agg-8c87ea9839",

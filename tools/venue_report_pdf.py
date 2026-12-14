@@ -99,7 +99,10 @@ def main() -> int:
 
     # имена площадок из локального venues.json, если есть
     names: dict[str, str] = {}
-    venues_file = ROOT.parent / "app" / "data" / "venues.json"
+    import os
+    venues_file = Path(os.environ.get("AFISHA_DATA_DIR") or (ROOT.parent / "app" / "data")) / "venues.json"
+    if not venues_file.exists():
+        venues_file = Path("/var/www/afisha/data/venues.json")
     if venues_file.exists():
         try:
             for v in json.loads(venues_file.read_text(encoding="utf-8")).get("venues") or []:

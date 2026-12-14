@@ -2,6 +2,8 @@
 rem Weekly: PDF reports for venues + text summary to Telegram.
 rem Scheduled task: "Afisha Kurgan venue report".
 chcp 65001 >nul
+rem Local scheduled task is retired: automation runs on the VPS (cron).
+if not "%AFISHA_ALLOW_LOCAL_TASKS%"=="1" exit /b 0
 set ROOT=%~dp0..
 set PY=%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
 set NODE=%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe

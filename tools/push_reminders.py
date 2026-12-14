@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import urllib.request
 from collections import defaultdict
@@ -25,7 +26,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import webpush
 
 ROOT = Path(__file__).resolve().parent
-EVENTS = ROOT.parent / "app" / "data" / "events.json"
+EVENTS = Path(os.environ.get("AFISHA_EVENTS_PATH") or (ROOT.parent / "app" / "data" / "events.json"))
+if not EVENTS.exists():
+    EVENTS = Path("/var/www/afisha/data/events.json")
 TZ = timezone(timedelta(hours=5))
 
 

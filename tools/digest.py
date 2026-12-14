@@ -14,13 +14,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parent
-DATA = PROJECT / "app" / "data"
+DATA = Path(os.environ.get("AFISHA_DATA_DIR") or (PROJECT / "app" / "data"))
+if not DATA.exists():
+    DATA = Path("/var/www/afisha/data")
 OUT = ROOT / "out"
 TZ = timezone(timedelta(hours=5))
 SNAPSHOT = OUT / "snapshot.json"

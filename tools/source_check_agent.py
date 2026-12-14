@@ -117,6 +117,20 @@ def run_vk(slug: str, base: str) -> str:
     return "ВК: посты собраны, новые черновики импортированы"
 
 
+def run_vk_all(base: str) -> str:
+    node = os.environ.get("NODE") or shutil.which("node") or "node"
+    py = sys.executable
+    rc, out = run([node, str(ROOT / "vk_parse.mjs")], 600, {"CHROME_CDP_PORT": os.environ.get("CHROME_CDP_PORT", "9334")})
+    if rc != 0:
+        return f"ВК: ошибка сбора ({rc}) {out[-300:]}"
+    rc2, out2 = run([py, "-X", "utf8", str(ROOT / "vk_ocr.py"), "--max-images", "1"], 600)
+    if rc2 != 0:
+        return f"ВК: посты собраны, OCR не выполнен ({rc2}) {out2[-300:]}"
+    run([py, "-X", "utf8", str(ROOT / "vk_to_drafts.py"), "--merge", "--explain"], 300)
+    run([py, "-X", "utf8", str(ROOT / "vk_import_server.py"), "--url", base], 300)
+    return "ВК: посты собраны, новые черновики импортированы"
+
+
 def run_concerts(base: str) -> str:
     py = sys.executable
     rc, out = run([py, "-X", "utf8", str(ROOT / "concerts_refresh.py"), "--collect", "--url", base], 1800)
@@ -155,11 +169,7 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
             notes = [url_check(s.get("url") or "") for s in items if s.get("url")]
             return "ok", f"Проверено ссылок: {len(notes)}"
         notes = [run_concerts(base)]
-        try:
-            rc, out = run(["cmd", "/c", str(ROOT / "vk-collect.cmd")], 1200)
-            notes.append("ВК: обновлено" if rc == 0 else f"ВК: ошибка ({rc}) {out[-200:]}")
-        except Exception as exc:
-            notes.append(f"ВК: ошибка {type(exc).__name__}")
+        notes.append(run_vk_all(base))
         notes.append(run_aggregators(base))
         notes.append(run_dedupe(base))
         for s in items:

@@ -1,0 +1,58 @@
+# Автоматизация на сервере
+
+## Что перенесено
+
+Все регулярные задачи вынесены с локального компьютера на VPS:
+
+- сбор ВК;
+- концерты (Kassir, QuickTickets, афиши учреждений);
+- HTML-агрегаторы;
+- проверка дублей;
+- очередь проверок источников из админки;
+- мониторинг;
+- дайджест;
+- push-напоминания;
+- отчёты площадкам.
+
+Кино уже работало на сервере отдельным таймером `afisha-cinema.timer`.
+
+## Где что лежит
+
+| Что | Путь |
+|---|---|
+| скрипты автоматизации | `/opt/afisha-automation/tools` |
+| выходы, кэш, логи | `/opt/afisha-automation/tools/out` |
+| общий запускатель | `/opt/afisha-automation/tools/run_automation.sh` |
+| переменные окружения | `/etc/afisha/automation.env` |
+| аналитический токен | `/etc/afisha/analytics.env` |
+| расписание | `/etc/cron.d/afisha-automation` |
+| публичные данные | `/var/www/afisha/data` |
+| данные админки | `/opt/afisha-admin/out` |
+
+## Как запускать вручную
+
+```bash
+runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh concerts
+runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh vk
+runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh aggregators
+runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh dedupe
+```
+
+Логи: `/opt/afisha-automation/tools/out/cron-<задача>.log`.
+
+## Особенности
+
+- **ВКонтакте** собирается публично через headless Chrome, без входа в аккаунт. Локальный Chrome с сессией для этого больше не нужен.
+- **OCR** на сервере работает через Tesseract (`tesseract-ocr` + русский язык), а не через Windows OCR.
+- **Chrome** установлен в `/usr/bin/google-chrome`, используется headless-режим.
+- **Node** для WebSocket и QuickTickets установлен в `/opt/node22`.
+- **QuickTickets** отдаёт страницы через DDoS-Guard. С сервера IP может получать защитную страницу вместо расписания. Если это происходит, сбор QuickTickets завершается мягко: остальные источники обновляются, старые записи не удаляются, принудительная проверка не ставится. Это единственный известный источник, который может требовать отдельного обходного решения.
+- **Локальные задачи Windows** отключены. `tools/fix-tasks.cmd` теперь только выключает их.
+- Старые `.cmd`-обёртки на компьютере оставлены для ручной отладки, но по расписанию не работают.
+
+## Проверка
+
+- `/opt/afisha-automation/tools/run_automation.sh` — единая точка входа;
+- `/etc/cron.d/afisha-automation` — расписание;
+- `/opt/afisha-admin/out/source-groups.json` — группы правил источников;
+- `tools/check_project.py` на локальной копии проверяет файлы, API и структуру проекта.

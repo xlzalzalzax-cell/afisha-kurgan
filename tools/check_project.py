@@ -30,7 +30,8 @@ REQUIRED_FILES = [
     "tools/source_check_agent.py", "tools/source_groups.json", "tools/vk_sources.json",
     "tools/monitor.py", "tools/digest.py", "tools/push_reminders.py",
     "tools/venue_report.py", "tools/venue_report_pdf.py",
-    "tools/fix-tasks.cmd", "tools/run-hidden.vbs",
+    "tools/fix-tasks.cmd", "tools/run-hidden.vbs", "tools/run_automation.sh",
+    "docs/server-automation.md",
     "tools/deploy/publish.py", "tools/deploy/remote.py",
     "CODE_MAP.md", "tools/README.md",
 ]

@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { launch, sleep } from 'file:///D:/Projects/afisha-kurgan/tools/lib/cdp.mjs';
+import { launch, sleep } from './lib/cdp.mjs';
 
 const [, , input, output] = process.argv;
 if (!input || !output) {

@@ -107,6 +107,9 @@ export async function launch({ port = 9334, width = 390, height = 844 } = {}) {
     profile = join(tmpdir(), `afisha-cdp-${Date.now()}`);
     proc = spawn(CHROME, [
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+      ...(process.platform === 'win32' ? [] : ['--no-sandbox', '--disable-dev-shm-usage']),
+      '--disable-blink-features=AutomationControlled',
+      '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
       '--no-first-run', '--no-default-browser-check', '--disable-extensions',
       '--disable-background-networking', '--disable-features=Translate,MediaRouter',
       `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,

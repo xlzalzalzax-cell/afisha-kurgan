@@ -88,23 +88,29 @@
 | `tools/source_check_agent.py` | выполняет кнопки «Проверить» из админки |
 | `tools/uptimerobot.py` | интеграция с UptimeRobot |
 
-## 7. Задачи планировщика Windows
+## 7. Автоматизация на сервере
 
-| Задача | Файл-обёртка | Расписание |
+Вся автоматизация вынесена на VPS: `/opt/afisha-automation/tools`.  
+Скрипт-запускатель: `/opt/afisha-automation/tools/run_automation.sh`.  
+Настройки: `/etc/afisha/automation.env`.
+
+| Задача | Расписание (UTC) | Что делает |
 |---|---|---|
-| `Afisha Kurgan VK` | `vk-collect.cmd` | ежедневно 09:00 |
-| `Afisha Kurgan concerts` | `concerts-refresh.cmd` | ежедневно 09:30 |
-| `Afisha Kurgan aggregators` | `aggregators-update.cmd` | ежедневно 09:45 |
-| `Afisha Kurgan dedupe` | `dedupe-admin.cmd` | ежедневно 09:50 |
-| `Afisha Kurgan source agent` | `source-check-agent.cmd` | каждую минуту |
-| `Afisha Kurgan monitor` | `monitor.cmd` | каждые 5 минут |
-| `Afisha Kurgan digest` | `digest.cmd` | раз в 3 дня, 10:00 |
-| `Afisha Kurgan venue report` | `venue-report.cmd` | по понедельникам, 10:05 |
-| `Afisha Kurgan push reminders` | `push-reminders.cmd` | ежедневно 10:00 |
-| `Afisha Kurgan push soon` | `push-soon.cmd` | каждый час, 10:00–22:00 |
+| `vk` | 04:00 | ВК: сбор, OCR, черновики, импорт |
+| `source-agent` | каждую минуту | очередь кнопок «Проверить» из админки |
+| `monitor` | каждые 5 минут | доступность сайта, данных и API |
+| `concerts` | 04:30 | Kassir / QuickTickets / афиши учреждений |
+| `aggregators` | 04:45 | HTML-афиши и агрегаторы по правилам группы |
+| `dedupe` | 04:50 | проверка дублей в админке |
+| `push-reminders` | 05:00 | push за день |
+| `push-soon` | 05:00–17:00 каждый час | push за пару часов |
+| `venue-report` | понедельник 05:05 | отчёт площадкам |
+| `digest` | раз в 3 дня, 05:00 | дайджест изменений |
+| кино | 04:00 | существующий таймер `afisha-cinema.timer` |
 
-Все задачи должны запускаться через `tools/run-hidden.vbs`, чтобы не показывать окно `.cmd`.
-Если задача снова начала показывать окно или пропала, запустите `tools/fix-tasks.cmd` от имени администратора.
+Курган — UTC+5, поэтому 04:00 UTC = 09:00 по Кургану.
+
+Локальные задачи Windows отключены. `tools/fix-tasks.cmd` теперь только выключает их и напоминает, что автоматизация работает на сервере. Старые `.cmd`-обёртки оставлены для ручного запуска и отладки.
 
 ## 8. Конфиги и данные
 
@@ -123,7 +129,7 @@
 
 1. Новый источник → добавить ссылку в админку и выбрать группу правил. Не писать отдельный парсер под каждую ссылку без причины.
 2. Новая группа → добавить её в `tools/source_groups.json` и описать правила в этом файле.
-3. Новая задача → добавить обёртку в `tools/`, строку в `tools/fix-tasks.cmd`, строку в таблицу задач выше и проверку в `tools/check_project.py`.
+3. Новая задача → добавить команду в `tools/run_automation.sh`, строку в `/etc/cron.d/afisha-automation`, описание в таблицу выше и проверку в `tools/check_project.py`.
 4. Изменение сбора → сначала проверить командой `--dry-run`, затем применять. Перед массовыми изменениями сохранить текущие данные.
 5. После правок запускать `python tools/check_project.py` и проверять, что старые задачи и API-маршруты на месте.
 6. Секреты и локальные токены не коммитить.

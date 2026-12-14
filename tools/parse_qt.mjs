@@ -1,4 +1,4 @@
-﻿/* Парсер QuickTickets: афиша всех курганских организаторов, у которых там продажи.
+/* Парсер QuickTickets: афиша всех курганских организаторов, у которых там продажи.
 
    node tools/parse_qt.mjs            # черновики в tools/out/drafts-qt.json
    node tools/parse_qt.mjs --debug    # показать распознанные сеансы
@@ -94,16 +94,28 @@ try {
       await sleep(1000);
     }
 
-    const page = await cdp.eval(`
-      const lines = (document.body.innerText || '')
-        .replace(/\\u00a0/g, ' ')
-        .split('\\n').map((l) => l.trim()).filter(Boolean);
-      const links = [...document.querySelectorAll('a[href*="/${org.slug}/"]')]
-        .map((a) => ({ href: a.href, text: (a.innerText || '').trim() }))
-        .filter((x) => x.text.length > 1 && !/reviews/.test(x.href));
-      return { title: document.title, lines, links };
-    `);
-
+    let page = null;
+    for (let attempt = 0; attempt < 3 && !page; attempt++) {
+      try {
+        page = await cdp.eval(`
+          if (!document.body) return null;
+          const lines = (document.body.innerText || '')
+            .replace(/\\u00a0/g, ' ')
+            .split('\\n').map((l) => l.trim()).filter(Boolean);
+          const links = [...document.querySelectorAll('a[href*="/${org.slug}/"]')]
+            .map((a) => ({ href: a.href, text: (a.innerText || '').trim() }))
+            .filter((x) => x.text.length > 1 && !/reviews/.test(x.href));
+          return { title: document.title, lines, links };
+        `);
+      } catch (e) {
+        page = null;
+      }
+      if (!page && attempt < 2) await sleep(5000);
+    }
+    if (!page) {
+      console.log(`\n${org.label}: страница не загрузилась (возможна защита DDoS-Guard) — пропускаю`);
+      continue;
+    }
     const { lines, links } = page;
     let current = null;
     let soldOutNext = false;

@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -48,11 +50,17 @@ def recognize(image_url: str, cache: dict) -> str:
         req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=10) as resp:
             tmp.write_bytes(resp.read())
-        result = subprocess.run(
-            ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(OCR_SCRIPT),
-             "-ImagePath", str(tmp)],
-            capture_output=True, text=True, timeout=60, encoding="utf-8", errors="replace",
-        )
+        if os.name == "nt":
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(OCR_SCRIPT),
+                 "-ImagePath", str(tmp)],
+                capture_output=True, text=True, timeout=60, encoding="utf-8", errors="replace",
+            )
+        else:
+            result = subprocess.run(
+                ["tesseract", str(tmp), "stdout", "-l", "rus+eng", "--psm", "6"],
+                capture_output=True, text=True, timeout=60, encoding="utf-8", errors="replace",
+            )
         text = " ".join((result.stdout or "").split())
     except Exception:
         text = ""
@@ -72,8 +80,11 @@ def main() -> int:
     ap.add_argument("--only-undated", action="store_true")
     args = ap.parse_args()
 
-    if not OCR_SCRIPT.exists():
+    if os.name == "nt" and not OCR_SCRIPT.exists():
         print(f"нет OCR-скрипта: {OCR_SCRIPT}")
+        return 1
+    if os.name != "nt" and not shutil.which("tesseract"):
+        print("нет tesseract: установите tesseract-ocr и tesseract-ocr-rus")
         return 1
     cache = load_cache()
     date_like = re.compile(r"(январ|феврал|март|апрел|мая|июн|июл|август|сентябр|октябр|ноябр|декабр|\\b\\d{1,2}[./]\\d{1,2}\\b|сегодня|завтра|послезавтра|весь\\s+\\w+)", re.IGNORECASE)

@@ -56,7 +56,7 @@ try {
           .filter((v, i, arr) => arr.indexOf(v) === i);
         const lines = text.split('\\n').map(s => s.trim()).filter(Boolean);
         window.__vkMap[id] = {
-          text: text.slice(0, 4000).trim(),
+          text: text.slice(0, 12000).trim(),
           url: 'https://vk.com/wall' + id,
           image: images[0] || '',
           images: images.slice(0, 8),
@@ -103,4 +103,5 @@ try {
 }
 
 console.log('\nсохранено в tools/out/vk/');
+
 

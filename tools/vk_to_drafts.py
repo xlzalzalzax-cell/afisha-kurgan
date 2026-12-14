@@ -77,6 +77,18 @@ PARTICIPANT_RE = re.compile(r"знакомить вас с участникам�
 INVITE_RE = re.compile(r"приглашаем|приглашает|вход свободн|вход по|билет|запис[ьа]|регистрац|начало|старт|состоится|пройдёт|пройдет|ждём|ждем|объявляем|запускает|стартует|участв|выбирайте", re.IGNORECASE)
 DIGEST_RE = re.compile(r"важные даты|собрали для вас|календарь|дайджест|афиша на|афиша месяца|афиша декабря|афиша выходных|рубрика|будни краеведческого", re.IGNORECASE)
 HEADER_RE = re.compile(r"^\s*(официальное сообщество|действия|запись закреплена|показать ещё|показать еще)\s*$", re.IGNORECASE)
+SERVICE_LINE_RE = re.compile(
+    r"^(?:показать ещё|показать еще|выбор реакции|отправить реакцию.*|написать комментарий.*|"
+    r"прикрепить|добавить эмодзи|воспроизвести|включить звук|следующий слайд|"
+    r"нажмите, чтобы развернуть|показать следующие комментарии|\d+/\d+|"
+    r"\d+\s*(?:д|ч|мин|сек)\s*назад|сегодня|вчера|сначала интересные.*|пожаловаться|ответить|поделиться)$",
+    re.IGNORECASE,
+)
+COMMENT_START_RE = re.compile(
+    r"^(?:сначала интересные|пожаловаться|ответить|поделиться|написать комментарий|"
+    r"прикрепить|добавить эмодзи|показать следующие комментарии|отправить реакцию|выбор реакции)",
+    re.IGNORECASE,
+)
 JUNK_TITLE = re.compile(r"следующий слайд|показать ещё|показать еще|запись закреплена|подписаться|"
                         r"^\d+[\s\d.,:]*$|^[\W_]+$|^ещё \d+ автор|^сначала|^\d+\s*(?:д|ч|мин)\s*назад|\bназад$|^телефон|^подробности|^рубрика|^будни|^на ярмарке|^также на ярмарке|^и, конечно|^в программе|^мы с радостью|^от\s+[А-ЯЁа-яё]|^(дорогие друзья|уважаемые|внимание|приглашаем)\b", re.IGNORECASE)
 
@@ -91,7 +103,8 @@ def clean(text: str, source_name: str = "") -> str:
         "написать комментарий...", "отправить реакцию «лайк»",
         "курганский областной дом народного творчества",
         "курганское областное музейное объединение",
-        "краеведческий музей",
+        "краеведческий музей", "свобода", "кц черемушки", "кц «черемушки»",
+        "мбУ культурно-досуговый центр", "цкид современник", "цкид «современник»",
     }
     source_norm = re.sub(r"[^a-zа-яё0-9]+", "", source_name.lower())
     lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -99,6 +112,10 @@ def clean(text: str, source_name: str = "") -> str:
     for index, line in enumerate(lines):
         low = line.lower()
         if low in noise:
+            continue
+        if COMMENT_START_RE.match(line):
+            break
+        if SERVICE_LINE_RE.match(line):
             continue
         if 'qtickets' in low or '.events/' in low or '.ru/' in low or '.com/' in low:
             continue
@@ -478,6 +495,25 @@ def image_has_event(post: dict, today: date) -> tuple[bool, str]:
         return False, "на картинке общая афиша — нужны отдельные посты"
     return True, ""
 
+def build_description(text: str, title: str, limit: int = 6000) -> str:
+    """Берём тело анонса, убираем шапку, название, служебные строки и комментарии."""
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    title_norm = re.sub(r"[^a-zа-яё0-9]+", "", (title or "").lower())
+    result = []
+    for line in lines:
+        norm = re.sub(r"[^a-zа-яё0-9]+", "", line.lower())
+        if title_norm and norm and (norm == title_norm or (line.lower().startswith(title.lower()) and len(line) <= len(title) + 25)):
+            continue
+        result.append(line)
+    body = "\n\n".join(result).strip()
+    if len(body) <= limit:
+        return body
+    cut = body[:limit]
+    for i in range(len(cut) - 1, max(0, len(cut) - 800), -1):
+        if cut[i] in ".!?…" and (i + 1 == len(cut) or cut[i + 1].isspace()):
+            return cut[:i + 1].strip() + "…"
+    return cut.rsplit(" ", 1)[0].strip() + "…"
+
 def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
     source_name = source.get("name") or ""
     post_text = clean(post.get("text") or "", source_name)
@@ -577,7 +613,7 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
         "is_free": free and price is None,
         "price_text": f"от {price} ₽" if price else ("бесплатно" if free else None),
         "age_limit": None,
-        "description": (post_text or ocr_text)[:4000],
+        "description": build_description(post_text or ocr_text, title),
         "image_url": post.get("image") or None,
         "ticket_url": None,
         "ticket_partner": "ВКонтакте",

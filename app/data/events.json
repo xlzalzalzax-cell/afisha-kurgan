@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-14T16:06:30+05:00",
  "city": "Курган",
- "count": 177,
+ "count": 183,
  "events": [
   {
    "external_id": "filarmonia-12532",
@@ -5480,6 +5480,186 @@
    "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
    "source_url": "https://vk.com/wall-204743050_101740",
    "image_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-box-2026-12-17",
+   "title": "Матчевая встреча по боксу: Курганская область vs Пермский край",
+   "date_start": "2026-12-17T18:00:00+05:00",
+   "description": "Матчевая встреча по боксу между сборными Курганской области и Пермского края. Билеты по телефону 55-02-66, стоимость 500 ₽.",
+   "genre": "Спорт",
+   "genres": [
+    "Спорт",
+    "Бокс"
+   ],
+   "tags": [
+    "Спорт",
+    "Бокс"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101744",
+   "image_url": "/media/events/svoboda-box.jpg",
+   "price_min": 500,
+   "price_max": 500,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": "2027-01-01T06:00:00+05:00",
+   "time_note": null,
+   "id": "ev-svoboda-ny-2026-12-31",
+   "title": "Новогодняя ночь",
+   "date_start": "2026-12-31T20:00:00+05:00",
+   "description": "Новогодняя ночь в «Свободе»: праздничная атмосфера, яркие эмоции и встреча Нового года. Вход 500 ₽, без депозита.",
+   "genre": "Вечеринка",
+   "genres": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101739",
+   "image_url": "/media/events/svoboda-ny.jpg",
+   "price_min": 500,
+   "price_max": 500,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-opohmel-2027-01-01",
+   "title": "Новогодний опохмел",
+   "date_start": "2027-01-01T20:00:00+05:00",
+   "description": "Новогодний опохмел в «Свободе»: на входе каждого гостя ждут горячая уха и 50 г для праздничного настроения. Вход 300 ₽.",
+   "genre": "Вечеринка",
+   "genres": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101739",
+   "image_url": null,
+   "price_min": 300,
+   "price_max": 300,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-mirolybova-2027-01-06",
+   "title": "MIROLYBOVA",
+   "date_start": "2027-01-06T20:00:00+05:00",
+   "description": "Концерт MIROLYBOVA в Кургане. Сбор гостей в 19:00, начало в 20:00. Билеты продаются на сайте.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101689",
+   "image_url": "/media/events/svoboda-mirolybova.jpg",
+   "price_min": null,
+   "price_max": null,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-ezhova-2027-02-06",
+   "title": "Ирина Ежова — Курносая",
+   "date_start": "2027-02-06T20:00:00+05:00",
+   "description": "Концерт Ирины Ежовой к 30-летию альбома «Малолетка». В программе — «Малолетка», «Курносая», «Пьяная», «Грусть» и другие любимые песни. Начало в 20:00, билеты от 500 ₽.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101731",
+   "image_url": "/media/events/svoboda-ezhova.jpg",
+   "price_min": 500,
+   "price_max": null,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-kamazz-2027-03-27",
+   "title": "Kamazz",
+   "date_start": "2027-03-27T20:00:00+05:00",
+   "description": "Концерт Kamazz — мультиплатинового артиста, автора треков «Как ты там», «На белом покрывале января», «На колени поставлю», «Принцесса», «В тебе до капли растворюсь», «Зеркала». Начало в 20:00.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101732",
+   "image_url": "/media/events/svoboda-kamazz.jpg",
+   "price_min": null,
+   "price_max": null,
+   "ticket_url": "https://kamazz-krgn.ticketscloud.org/"
   }
  ]
 }

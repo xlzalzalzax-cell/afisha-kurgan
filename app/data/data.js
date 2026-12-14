@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T22:17:59+05:00",
-  "events_total": 177,
+  "generated_at": "2026-12-14T22:20:02+05:00",
+  "events_total": 183,
   "venues_total": 27,
-  "ticket_links": 136
+  "ticket_links": 137
  },
  "venues": [
   {
@@ -98,6 +98,28 @@ window.AFISHA_DATA = {
    "status": "published"
   },
   {
+   "id": "ven-svoboda",
+   "name": "Бар-клуб «Свобода»",
+   "short_name": "Свобода",
+   "map_label": "Свобода",
+   "kind": "bar",
+   "kind_label": "Бар-клуб",
+   "address": "ул. Советская, 107а, 2 этаж",
+   "lat": 55.4386523,
+   "lng": 65.3529177,
+   "halls": [
+    "Основной зал"
+   ],
+   "phone": null,
+   "site_url": "https://vk.ru/svobodakurgan",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4386523,65.3529177&rtt=auto",
+   "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
+   "photo_url": null,
+   "accent": "#d4416b",
+   "status": "published",
+   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
+  },
+  {
    "id": "ven-cinema-rossiya",
    "name": "Кинотеатр «Россия»",
    "short_name": "Кинотеатр «Россия»",
@@ -141,28 +163,6 @@ window.AFISHA_DATA = {
    "accent": "#e67e22",
    "status": "published",
    "hours": "ежедневно 10:00–22:00"
-  },
-  {
-   "id": "ven-svoboda",
-   "name": "Бар-клуб «Свобода»",
-   "short_name": "Свобода",
-   "map_label": "Свобода",
-   "kind": "bar",
-   "kind_label": "Бар-клуб",
-   "address": "ул. Советская, 107а, 2 этаж",
-   "lat": 55.4386523,
-   "lng": 65.3529177,
-   "halls": [
-    "Основной зал"
-   ],
-   "phone": null,
-   "site_url": "https://vk.ru/svobodakurgan",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4386523,65.3529177&rtt=auto",
-   "description": "Концерты и вечеринки в центре города. Афиша — в сообществе ВК и на Kassir.ru.",
-   "photo_url": null,
-   "accent": "#d4416b",
-   "status": "published",
-   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
   },
   {
    "id": "ven-troitskaya",
@@ -2779,6 +2779,36 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-box-2026-12-17",
+   "title": "Матчевая встреча по боксу: Курганская область vs Пермский край",
+   "date_start": "2026-12-17T18:00:00+05:00",
+   "description": "Матчевая встреча по боксу между сборными Курганской области и Пермского края. Билеты по телефону 55-02-66, стоимость 500 ₽.",
+   "genre": "Спорт",
+   "genres": [
+    "Спорт",
+    "Бокс"
+   ],
+   "tags": [
+    "Спорт",
+    "Бокс"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101744",
+   "image_url": "/media/events/svoboda-box.jpg",
+   "price_min": 500,
+   "price_max": 500,
+   "ticket_url": null
+  },
+  {
    "title": "«Царевна-лягушка»",
    "genre": "Спектакль",
    "date_start": "2026-12-18T10:00:00+05:00",
@@ -5143,6 +5173,66 @@ window.AFISHA_DATA = {
    "announce": null
   },
   {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": "2027-01-01T06:00:00+05:00",
+   "time_note": null,
+   "id": "ev-svoboda-ny-2026-12-31",
+   "title": "Новогодняя ночь",
+   "date_start": "2026-12-31T20:00:00+05:00",
+   "description": "Новогодняя ночь в «Свободе»: праздничная атмосфера, яркие эмоции и встреча Нового года. Вход 500 ₽, без депозита.",
+   "genre": "Вечеринка",
+   "genres": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101739",
+   "image_url": "/media/events/svoboda-ny.jpg",
+   "price_min": 500,
+   "price_max": 500,
+   "ticket_url": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": "время уточняется",
+   "id": "ev-svoboda-opohmel-2027-01-01",
+   "title": "Новогодний опохмел",
+   "date_start": "2027-01-01T20:00:00+05:00",
+   "description": "Новогодний опохмел в «Свободе»: на входе каждого гостя ждут горячая уха и 50 г для праздничного настроения. Вход 300 ₽.",
+   "genre": "Вечеринка",
+   "genres": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "tags": [
+    "Вечеринка",
+    "Новый год"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101739",
+   "image_url": null,
+   "price_min": 300,
+   "price_max": 300,
+   "ticket_url": null
+  },
+  {
    "title": "Стойкий оловянный солдатик",
    "genre": "Концерт",
    "date_start": "2027-01-02T13:00:00+05:00",
@@ -5355,6 +5445,36 @@ window.AFISHA_DATA = {
    ],
    "status": "published",
    "announce": null
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-mirolybova-2027-01-06",
+   "title": "MIROLYBOVA",
+   "date_start": "2027-01-06T20:00:00+05:00",
+   "description": "Концерт MIROLYBOVA в Кургане. Сбор гостей в 19:00, начало в 20:00. Билеты продаются на сайте.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101689",
+   "image_url": "/media/events/svoboda-mirolybova.jpg",
+   "price_min": null,
+   "price_max": null,
+   "ticket_url": null
   },
   {
    "id": "ev-route-20270107",
@@ -5908,6 +6028,36 @@ window.AFISHA_DATA = {
    "organizer_address": "г Казань, пр-кт Ямашева, д 35Б, кв 107"
   },
   {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-ezhova-2027-02-06",
+   "title": "Ирина Ежова — Курносая",
+   "date_start": "2027-02-06T20:00:00+05:00",
+   "description": "Концерт Ирины Ежовой к 30-летию альбома «Малолетка». В программе — «Малолетка», «Курносая», «Пьяная», «Грусть» и другие любимые песни. Начало в 20:00, билеты от 500 ₽.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101731",
+   "image_url": "/media/events/svoboda-ezhova.jpg",
+   "price_min": 500,
+   "price_max": null,
+   "ticket_url": null
+  },
+  {
    "id": "ev-kassir-2027-02-22-1e5b60",
    "title": "Раневская: Одинокая насмешница",
    "genre": "Спектакль",
@@ -5939,6 +6089,36 @@ window.AFISHA_DATA = {
    "organizer": "ИП Гладков Антон Юрьевич",
    "organizer_inn": "246412965289/ 312246806700043",
    "organizer_address": "-"
+  },
+  {
+   "venue_id": "ven-svoboda",
+   "hall": "2 этаж",
+   "is_free": false,
+   "age_limit": 18,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "status": "published",
+   "announce": null,
+   "date_end": null,
+   "time_note": null,
+   "id": "ev-svoboda-kamazz-2027-03-27",
+   "title": "Kamazz",
+   "date_start": "2027-03-27T20:00:00+05:00",
+   "description": "Концерт Kamazz — мультиплатинового артиста, автора треков «Как ты там», «На белом покрывале января», «На колени поставлю», «Принцесса», «В тебе до капли растворюсь», «Зеркала». Начало в 20:00.",
+   "genre": "Концерт",
+   "genres": [
+    "Концерт",
+    "Музыка"
+   ],
+   "tags": [
+    "Концерт",
+    "Музыка"
+   ],
+   "source_url": "https://vk.com/wall-204743050_101732",
+   "image_url": "/media/events/svoboda-kamazz.jpg",
+   "price_min": null,
+   "price_max": null,
+   "ticket_url": "https://kamazz-krgn.ticketscloud.org/"
   },
   {
    "id": "ev-kassir-2027-04-06-1bb2ac",

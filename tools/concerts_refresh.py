@@ -165,12 +165,52 @@ def normalize_url(url: str) -> str:
     return (url or "").replace("https://vk.ru/", "https://vk.com/").rstrip("/")
 
 
+MONTH_GEN = ["", "января", "февраля", "марта", "апреля", "мая", "июня",
+             "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+
+
+def page_confirms_event(event: dict) -> bool:
+    """Проверяет страницу события, когда его нет в общем списке источника.
+
+    Kassir и QuickTickets показывают в каталоге не все ближайшие события,
+    поэтому «нет в списке» ещё не значит «событие исчезло». Страница самого
+    события — более надёжный источник истины.
+    """
+    title = (event.get("title") or "").lower()
+    tokens = [t for t in re.findall(r"[a-zа-яё0-9-]{4,}", title) if not t.isdigit()]
+    if not tokens:
+        return False
+    start = str(event.get("date_start") or "")[:10]
+    try:
+        day = date.fromisoformat(start)
+    except ValueError:
+        return False
+    day_month = f"{day.day} {MONTH_GEN[day.month]}"
+    urls = []
+    for key in ("ticket_url", "source_url"):
+        url = event.get(key) or ""
+        if url and url not in urls:
+            urls.append(url)
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AfishaKurganSync/1.0"})
+            raw = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+        except Exception:
+            continue
+        low = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).lower()
+        hits = sum(1 for t in tokens if t in low)
+        if hits >= max(1, int(len(tokens) * 0.6)) and day_month in low:
+            return True
+    return False
+
+
 def write_audit(published: list[dict], fresh_by_id: dict[str, dict],
-                fresh_ids_by_source: dict[str, set]) -> dict:
+                fresh_ids_by_source: dict[str, set], source_confirmed: set[str] | None = None) -> dict:
     """Контрольный проход: дубли, пропавшие события и подозрительные серии."""
     from collections import defaultdict
 
     parser_sources = set().union(*SOURCE_SETS.values())
+    source_confirmed = source_confirmed or set()
     titles: dict[tuple[str, str], list[str]] = defaultdict(list)
     same_slot: dict[tuple[str, str, str], list[str]] = defaultdict(list)
     missing: list[dict] = []
@@ -184,7 +224,7 @@ def write_audit(published: list[dict], fresh_by_id: dict[str, dict],
         same_slot[(event.get("venue_id") or "", (event.get("title") or "").strip().lower(),
                    str(event.get("date_start") or "")[:16])].append(eid)
         group = next((g for g, sources in SOURCE_SETS.items() if source in sources), None)
-        if group and eid and eid not in fresh_ids_by_source.get(group, set()):
+        if group and eid and eid not in fresh_ids_by_source.get(group, set()) and eid not in source_confirmed:
             missing.append({"id": eid, "title": event.get("title"), "source": source,
                             "date": event.get("date_start")})
 
@@ -343,15 +383,44 @@ def main() -> int:
                 except Exception as exc:
                     log(f"не удалось добавить новое {src_name}: {exc}")
 
-    # 4. Исчезнувшие события: оставляем и создаём проверку администратора.
+    # 4. Сверяем события с источником. Если в общем списке события нет,
+    #    проверяем его отдельную страницу; только после этого отправляем
+    #    администратору пометку «исчезло из источника».
     draft_ids = {d.get("id") for d in drafts}
+    review_by_event = {d.get("source_event_id"): d for d in drafts
+                       if d.get("source") == "review" and d.get("source_event_id")}
+    confirmed: set[str] = set()
+
+    def resolve_review(event_id: str) -> None:
+        review = review_by_event.get(event_id)
+        if not review:
+            return
+        if not args.dry_run:
+            try:
+                request_json(base + "/admin/api/status", token=tok,
+                             payload={"id": review["id"], "status": "rejected",
+                                      "reason": "источник подтверждён, проверка не требуется"})
+            except Exception as exc:
+                log(f"не удалось снять проверку {event_id}: {exc}")
+        draft_ids.discard(review["id"])
+        review_by_event.pop(event_id, None)
+        log(f"проверка снята: {event_id}")
+
     for event in list(published_by_id.values()):
         src = event.get("source")
         group = next((g for g, sources in SOURCE_SETS.items() if src in sources), None)
         if not group or not ok.get(group):
             continue
         eid = event.get("id")
-        if eid in fresh_ids_by_source[group] or not eid:
+        if not eid:
+            continue
+        if eid in fresh_ids_by_source[group]:
+            resolve_review(eid)
+            continue
+        if page_confirms_event(event):
+            confirmed.add(eid)
+            resolve_review(eid)
+            log(f"источник подтверждает страницу события: {eid}")
             continue
         review_id = "review-" + eid
         if review_id in draft_ids:
@@ -361,7 +430,7 @@ def main() -> int:
         review["status"] = "draft"
         review["source"] = "review"
         review["review_reason"] = "исчезло из источника"
-        review["review_note"] = f"Событие «{event.get('title', '')}» больше не найдено в источнике {group}. Запись оставлена на сайте; проверьте актуальность."
+        review["review_note"] = f"Событие «{event.get('title', '')}» больше не найдено в источнике {group} ни в списке, ни на странице события. Запись оставлена на сайте; проверьте актуальность."
         review["source_event_id"] = eid
         if not args.dry_run:
             try:
@@ -372,7 +441,7 @@ def main() -> int:
                 log(f"не удалось создать проверку {eid}: {exc}")
         log(f"на проверку: {eid} | {event.get('title')}")
 
-    write_audit(list(published_by_id.values()), fresh_by_id, fresh_ids_by_source)
+    write_audit(list(published_by_id.values()), fresh_by_id, fresh_ids_by_source, confirmed)
     log("готово")
     return 0
 

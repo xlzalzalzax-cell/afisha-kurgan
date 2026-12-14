@@ -120,13 +120,13 @@
   }
 
   function eventRange(e) {
-    if (!e || !e.date_end) return '';
+    if (!e || !e.date_end || isOvernight(e)) return '';
     if ((e.date_end || '').slice(0, 10) === (e.date_start || '').slice(0, 10)) return '';
     return `${fmtDayShort(e.date_start)}–${fmtDayShort(e.date_end)}`;
   }
 
   function periodLabel(e, now = new Date()) {
-    if (!e || !e.date_end) return '';
+    if (!e || !e.date_end || isOvernight(e)) return '';
     const lastDay = (e.date_end || '').slice(0, 10);
     const firstDay = (e.date_start || '').slice(0, 10);
     if (!lastDay || lastDay === firstDay) return '';
@@ -137,7 +137,7 @@
     const p = parts(e.date_start);
     const wd = WEEKDAYS[p.wd];
     const base = `${wd}, ${p.d} ${MONTHS[p.m - 1]}`;
-    const ends = e.date_end && (e.date_end || '').slice(0, 10) !== (e.date_start || '').slice(0, 10);
+    const ends = e.date_end && !isOvernight(e) && (e.date_end || '').slice(0, 10) !== (e.date_start || '').slice(0, 10);
     return `${base}${ends ? ' – ' + fmtDay(e.date_end) : ''} · ${eventTime(e)}`;
   }
 
@@ -258,7 +258,8 @@
       // диапазон дат (включительно, по календарным дням):
       // событие попадает в день, если оно идёт в этот день, а не только начинается в него
       const startDay = (e.date_start || '').slice(0, 10);
-      const endDay = (e.date_end || e.date_start || '').slice(0, 10);
+      let endDay = (e.date_end || e.date_start || '').slice(0, 10);
+      if (isOvernight(e)) endDay = startDay;
       if (dateFrom && endDay < dateFrom) return false;
       if (dateTo && startDay > dateTo) return false;
 
@@ -317,9 +318,23 @@
     return out;
   }
 
+  function isOvernight(e) {
+    if (!e || !e.date_end) return false;
+    const start = e.date_start || '';
+    const end = e.date_end || '';
+    const startDay = start.slice(0, 10);
+    const endDay = end.slice(0, 10);
+    if (!startDay || !endDay || startDay === endDay) return false;
+    const diff = Math.round((new Date(`${endDay}T00:00:00+05:00`) - new Date(`${startDay}T00:00:00+05:00`)) / 86400000);
+    const startHour = Number(start.slice(11, 13));
+    const endHour = Number(end.slice(11, 13));
+    return diff === 1 && startHour >= 18 && endHour <= 12;
+  }
+
   function displayDay(e, now) {
     const start = (e.date_start || '').slice(0, 10);
     const end = (e.date_end || '').slice(0, 10);
+    if (isOvernight(e)) return start;
     const today = nowParts(now || new Date()).key;
     if (end && start < today && today <= end) return today;
     return start;
@@ -328,6 +343,7 @@
   function occurrenceDays(e, limit = 62) {
     const start = (e.date_start || '').slice(0, 10);
     const end = (e.date_end || '').slice(0, 10);
+    if (isOvernight(e)) return [start];
     if (!end || end === start) return [start];
     const days = [];
     const cursor = new Date(`${start}T00:00:00`);

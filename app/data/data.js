@@ -2,7 +2,7 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-14T22:45:39+05:00",
+  "generated_at": "2026-12-14T22:51:17+05:00",
   "events_total": 204,
   "venues_total": 31,
   "ticket_links": 134
@@ -5824,7 +5824,7 @@ window.AFISHA_DATA = {
    "status": "published",
    "announce": null,
    "date_end": "2027-01-01T06:00:00+05:00",
-   "time_note": null,
+   "time_note": "20:00–06:00",
    "id": "ev-svoboda-ny-2026-12-31",
    "title": "Новогодняя ночь",
    "date_start": "2026-12-31T20:00:00+05:00",

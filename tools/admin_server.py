@@ -236,6 +236,21 @@ DEFAULT_SOURCES = [
     {"id": "src-svoboda-vk", "name": "Бар-клуб «Свобода»", "url": "https://vk.ru/svobodakurgan", "kind": "ВКонтакте", "note": "Концерты и вечеринки, афиша в сообществе", "active": True},
     {"id": "src-kassir", "name": "Kassir.ru · Курган", "url": "https://kurgan.kassir.ru/", "kind": "Билеты", "note": "Продажа билетов: концерты, театр, выставки", "active": True},
     {"id": "src-quicktickets", "name": "QuickTickets · Курган", "url": "https://quicktickets.ru/", "kind": "Билеты", "note": "Билеты курганских площадок: Гулливер, филармония, драма", "active": True},
+    {"id": "src-dkzh-vk", "name": "ДКЖ · ВКонтакте", "url": "https://vk.com/dkzhd45", "kind": "ВКонтакте", "note": "Афиша и новости Дворца культуры железнодорожников", "venue_id": "ven-dkzh", "active": True},
+    {"id": "src-dkm-vk", "name": "ДК машиностроителей · ВКонтакте", "url": "https://vk.com/dkmkurgan45", "kind": "ВКонтакте", "note": "Афиша и новости Дворца культуры машиностроителей", "venue_id": "ven-dkm", "active": True},
+    {"id": "src-dkm-site", "name": "Дворец культуры машиностроителей — сайт", "url": "https://www.45dkm.ru/", "kind": "Площадка", "note": "Официальный сайт и афиша ДКМ", "venue_id": "ven-dkm", "active": True},
+    {"id": "src-sovremennik-vk", "name": "Современник · ВКонтакте", "url": "https://vk.com/sovremennikkurgan", "kind": "ВКонтакте", "note": "Афиша ЦКиД «Современник»", "venue_id": "ven-sovremennik", "active": True},
+    {"id": "src-sputnik-vk", "name": "Спутник · ВКонтакте", "url": "https://vk.com/club206860016", "kind": "ВКонтакте", "note": "Афиша ЦКиД «Спутник»", "venue_id": "ven-sputnik", "active": True},
+    {"id": "src-cheremushki-vk", "name": "Черёмушки · ВКонтакте", "url": "https://vk.com/club194731933", "kind": "ВКонтакте", "note": "Афиша КЦ «Черёмушки»", "venue_id": "ven-cheremushki", "active": True},
+    {"id": "src-gorky-vk", "name": "ДК им. Горького · ВКонтакте", "url": "https://vk.com/dk.gorky", "kind": "ВКонтакте", "note": "Афиша ДК им. Горького", "venue_id": "ven-gdk-gorkogo", "active": True},
+    {"id": "src-yandex-afisha", "name": "Яндекс Афиша · Курган", "url": "https://afisha.yandex.ru/kurgan", "kind": "Афиша", "note": "Общая афиша Кургана: концерты, театр, выставки", "active": True},
+    {"id": "src-afishagoroda", "name": "Афиша Города · Курган", "url": "https://kurgan.afishagoroda.ru/", "kind": "Афиша", "note": "Городской агрегатор событий", "active": True},
+    {"id": "src-afisha45", "name": "Афиша45 · Курган", "url": "https://www.afisha45.ru/", "kind": "Афиша", "note": "Афиша Кургана и области", "active": True},
+    {"id": "src-kassy", "name": "Kassy.ru · Курган", "url": "https://kurgan.kassy.ru/", "kind": "Билеты", "note": "Билеты на концерты и спектакли", "active": True},
+    {"id": "src-morepost", "name": "MorePost · Курган", "url": "https://morepost.ru/kurgan/afisha", "kind": "Афиша", "note": "Агрегатор событий Кургана", "active": True},
+    {"id": "src-yandex-dkzh", "name": "ДКЖ · Яндекс Афиша", "url": "https://afisha.yandex.ru/kurgan/concert/places/dk-zheleznodorozhnikov-kurgan/schedule", "kind": "Афиша", "note": "Афиша ДКЖ на Яндекс Афише", "venue_id": "ven-dkzh", "active": True},
+    {"id": "src-yandex-dkm", "name": "ДКМ · Яндекс Афиша", "url": "https://afisha.yandex.ru/kurgan/concert/places/dvorets-kultury-mashinostroitelei/schedule", "kind": "Афиша", "note": "Афиша ДКМ на Яндекс Афише", "venue_id": "ven-dkm", "active": True},
+    {"id": "src-kassy-dkzh", "name": "ДКЖ · Kassy.ru", "url": "https://kurgan.kassy.ru/venue/dvorec-kultury-zheleznodorozhnikov-5/11/", "kind": "Билеты", "note": "Билеты на мероприятия ДКЖ", "venue_id": "ven-dkzh", "active": True},
 ]
 
 
@@ -1698,6 +1713,9 @@ class Api:
         kind = (body.get("kind") or "Другое").strip()[:40] or "Другое"
         note = (body.get("note") or "").strip()[:300]
         active = bool(body.get("active", True))
+        venue_id = (body.get("venue_id") or "").strip()
+        if venue_id and venue_id not in {v.get("id") for v in self.store.venues()}:
+            return 400, {"error": "неизвестная площадка"}
 
         if not name:
             return 400, {"error": "укажите название источника"}
@@ -1720,7 +1738,7 @@ class Api:
             if not found:
                 return 404, {"error": "источник не найден"}
             found.update({"name": name, "url": url, "kind": kind, "note": note,
-                          "active": active, "updated_at": stamp})
+                          "active": active, "venue_id": venue_id, "updated_at": stamp})
             result = found
         else:
             result = {
@@ -1730,6 +1748,7 @@ class Api:
                 "kind": kind,
                 "note": note,
                 "active": active,
+                "venue_id": venue_id,
                 "created_at": stamp,
                 "updated_at": stamp,
             }

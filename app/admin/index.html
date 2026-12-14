@@ -168,10 +168,6 @@
     <div class="modal__box modal__box--wide">
       <h2>Источники информации</h2>
       <p class="hint">Откуда берём события и материалы для постов. Ссылки можно добавлять, править и отключать — это справочник для команды.</p>
-      <div class="source-tabs" id="source-tabs">
-        <button class="chip is-active" type="button" data-source-scope="events">Для событий</button>
-        <button class="chip" type="button" data-source-scope="posts">Для постов</button>
-      </div>
       <div class="source-checkbar">
         <button class="btn btn--primary btn--mini" id="sources-check-all" type="button">↻ Проверить все площадки</button>
         <span class="source-checkbar__note" id="sources-check-note"></span>
@@ -196,6 +192,11 @@
             </label>
             <label class="check"><input name="active" type="checkbox" checked> Используется</label>
           </div>
+          <label>Площадка
+            <select name="venue_id" id="source-venue">
+              <option value="">Без привязки к площадке</option>
+            </select>
+          </label>
           <label>Заметка<textarea name="note" rows="3" maxlength="300" placeholder="Что здесь ищем"></textarea></label>
           <div class="modal__actions">
             <button class="btn btn--primary" type="submit">Сохранить</button>

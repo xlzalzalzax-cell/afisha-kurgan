@@ -35,6 +35,20 @@ VK_SLUGS = {
 }
 CONCERT_SOURCES = {"src-kassir", "src-quicktickets", "src-filarmonia", "src-drama"}
 
+VK_URL_TO_SLUG = {}
+try:
+    for item in json.loads((ROOT / "vk_sources.json").read_text(encoding="utf-8")).get("sources", []):
+        VK_URL_TO_SLUG[(item.get("url") or "").replace("https://vk.ru/", "https://vk.com/").rstrip("/")] = item.get("id")
+except Exception:
+    pass
+
+
+def vk_slug_for(source: dict | None) -> str:
+    if not source:
+        return ""
+    url = (source.get("url") or "").replace("https://vk.ru/", "https://vk.com/").rstrip("/")
+    return VK_URL_TO_SLUG.get(url, "")
+
 
 def log(line: str) -> None:
     stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -137,6 +151,9 @@ def check_request(base: str, token: str, request: dict) -> tuple[str, str]:
         return "ok", run_concerts(base)
     if source_id in VK_SLUGS:
         return "ok", run_vk(VK_SLUGS[source_id], base)
+    slug = vk_slug_for(found)
+    if slug:
+        return "ok", run_vk(slug, base)
     if found and found.get("url"):
         return "ok", url_check(found["url"])
     return "error", "Неизвестный источник"

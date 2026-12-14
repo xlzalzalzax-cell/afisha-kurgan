@@ -71,6 +71,18 @@
       "name": "Ultra Cinema Курган",
       "url": "https://vk.com/ultracinemakurgan",
       "venue_id": "ven-ultra-cinema"
+    },
+    {
+      "id": "dkzhd45",
+      "name": "ДКЖ | Курган",
+      "url": "https://vk.com/dkzhd45",
+      "venue_id": "ven-dkzh"
+    },
+    {
+      "id": "dkmkurgan45",
+      "name": "Дворец культуры машиностроителей",
+      "url": "https://vk.com/dkmkurgan45",
+      "venue_id": "ven-dkm"
     }
   ]
 }

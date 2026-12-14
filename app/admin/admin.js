@@ -22,8 +22,6 @@
     editing: null,
     editingKind: 'draft',
     sources: [],
-    postSources: [],
-    sourceScope: 'events',
   };
 
   /* ── Вход ──────────────────────────────────────────── */
@@ -940,28 +938,25 @@
   const SOURCE_KINDS = ['Афиша', 'ВКонтакте', 'Музей', 'Билеты', 'Кино', 'Площадка', 'Другое'];
 
   function sourceList() {
-    return state.sourceScope === 'posts' ? state.postSources : state.sources;
+    return state.sources;
   }
 
-  function renderSourceTabs() {
-    const tabs = $('#source-tabs');
-    if (!tabs) return;
-    tabs.querySelectorAll('[data-source-scope]').forEach((btn) => {
-      const active = btn.dataset.sourceScope === state.sourceScope;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-      const n = btn.dataset.sourceScope === 'posts' ? state.postSources.length : state.sources.length;
-      btn.textContent = (btn.dataset.sourceScope === 'posts' ? 'Для постов' : 'Для событий') + (n ? ` · ${n}` : '');
-    });
+  function fillSourceVenues() {
+    const select = $('#source-form').venue_id;
+    if (!select) return;
+    select.innerHTML = '<option value="">Без привязки к площадке</option>' + state.venues
+      .slice().sort((a, b) => String(a.short_name || a.name).localeCompare(String(b.short_name || b.name)))
+      .map((v) => `<option value="${esc(v.id)}">${esc(v.short_name || v.name)}</option>`).join('');
   }
 
   function fillSourceForm(item = {}) {
     const form = $('#source-form');
     form.id.value = item.id || '';
-    form.scope.value = state.sourceScope;
+    form.scope.value = 'events';
     form.name.value = item.name || '';
     form.url.value = item.url || '';
     form.kind.value = SOURCE_KINDS.includes(item.kind) ? item.kind : 'Другое';
+    if (form.venue_id) form.venue_id.value = item.venue_id || '';
     form.note.value = item.note || '';
     form.active.checked = item.active !== false;
   }
@@ -988,11 +983,9 @@
       else note.textContent = '';
     }
     const allBtn = $('#sources-check-all');
-    if (allBtn) allBtn.textContent = state.sourceScope === 'posts' ? '↻ Проверить все ссылки' : '↻ Проверить все площадки';
+    if (allBtn) allBtn.textContent = '↻ Проверить все площадки';
     if (!items.length) {
-      list.innerHTML = state.sourceScope === 'posts'
-        ? '<p class="hint">Пока нет источников для постов — добавьте первый справа.</p>'
-        : '<p class="hint">Пока нет источников — добавьте первый справа.</p>';
+      list.innerHTML = '<p class="hint">Пока нет источников — добавьте первый справа.</p>';
       return;
     }
     list.innerHTML = items.map((s) => `
@@ -1000,7 +993,7 @@
         <div class="source-row__main">
           <b>${esc(s.name)}</b>
           <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>
-          <span>${esc(s.kind || 'Другое')}${s.note ? ' · ' + esc(s.note) : ''}</span>
+          <span>${esc(s.kind || 'Другое')}${s.venue_id ? ' · ' + esc(venueName(s.venue_id)) : ''}${s.note ? ' · ' + esc(s.note) : ''}</span>
           <small class="source-row__check source-row__check--${esc(s.last_check_status || 'never')}">${esc(sourceCheckLabel(s))}</small>
         </div>
         <span class="source-status ${s.active === false ? 'source-status--off' : ''}">${s.active === false ? 'выключен' : 'используется'}</span>
@@ -1014,8 +1007,6 @@
 
   function applySources(data) {
     state.sources = data.items || [];
-    state.postSources = data.post_items || [];
-    renderSourceTabs();
     renderSources();
   }
 
@@ -1046,7 +1037,7 @@
   }
 
   async function queueSourceCheck(id) {
-    const body = { scope: state.sourceScope };
+    const body = { scope: 'events' };
     if (id) body.id = id;
     try {
       await api('/api/sources/check', { method: 'POST', body });
@@ -1064,6 +1055,7 @@
     $('#sources-list').innerHTML = '<p class="hint">Загрузка…</p>';
     try {
       applySources(await api('/api/sources'));
+      fillSourceVenues();
       fillSourceForm({});
       if (sourceList().some((s) => s.last_check_status === 'queued' || s.last_check_status === 'running')) startSourcePolling();
     } catch (err) {
@@ -1076,12 +1068,13 @@
     const form = ev.target;
     const body = {
       action: form.id.value ? 'update' : 'add',
-      scope: state.sourceScope,
+      scope: 'events',
       id: form.id.value || undefined,
       name: form.name.value.trim(),
       url: form.url.value.trim(),
       kind: form.kind.value,
       note: form.note.value.trim(),
+      venue_id: form.venue_id ? form.venue_id.value : '',
       active: form.active.checked,
     };
     try {
@@ -1099,7 +1092,7 @@
     if (!item) return;
     if (!(await askConfirm(`Удалить источник «${item.name}»?`, { danger: true, yes: 'Удалить' }))) return;
     try {
-      await api('/api/sources', { method: 'POST', body: { action: 'delete', id, scope: state.sourceScope } });
+      await api('/api/sources', { method: 'POST', body: { action: 'delete', id, scope: 'events' } });
       applySources(await api('/api/sources'));
       fillSourceForm({});
       toast('Источник удалён');
@@ -1235,14 +1228,6 @@
   $('#btn-sources-close').addEventListener('click', () => {
     $('#sources-modal').hidden = true;
     stopSourcePolling();
-  });
-  $('#source-tabs').addEventListener('click', (ev) => {
-    const btn = ev.target.closest('[data-source-scope]');
-    if (!btn) return;
-    state.sourceScope = btn.dataset.sourceScope === 'posts' ? 'posts' : 'events';
-    renderSourceTabs();
-    renderSources();
-    fillSourceForm({});
   });
   $('#source-form').addEventListener('submit', saveSource);
   $('#btn-source-new').addEventListener('click', () => fillSourceForm({}));

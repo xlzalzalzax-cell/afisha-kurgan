@@ -221,6 +221,8 @@ DEFAULT_SOURCES = [
     {"id": "src-drama", "name": "Курганский театр драмы", "url": "https://drama.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша театра драмы, парсится автоматически", "active": True},
         {"id": "src-ultra-cinema", "name": "Ultra Cinema · Курган", "url": "https://kurgan.ultra-cinema.ru/", "kind": "Кино", "note": "Расписание сеансов и фильмы", "active": True},
     {"id": "src-cinema-rossiya", "name": "Кинотеатр «Россия»", "url": "https://premierzal.ru/theatre/rossiya-2/schedule", "kind": "Кино", "note": "Расписание сеансов кинотеатра «Россия»", "active": True},
+    {"id": "src-cinema-pushka", "name": "Кинотеатр «Пушка» · ТРЦ «Пушкинский»", "url": "https://cinema.pushka.club/kurgan/pushka", "kind": "Кино", "note": "Расписание сеансов кинотеатра «Пушка»", "active": True},
+    {"id": "src-cinema-klumba", "name": "Кинотеатр «Клумба Синема» · ТРЦ «Стрекоза»", "url": "https://klumba-cinema.ru/", "kind": "Кино", "note": "Расписание сеансов кинотеатра «Клумба»", "active": True},
     {"id": "src-cinema-kupol", "name": "Кинотеатр «Купол»", "url": "http://kupol360.ru", "kind": "Кино", "note": "Сайт не отвечает — кинотеатр временно не работает", "active": False},
 {"id": "src-hyper-city", "name": "Гипер Сити — ВКонтакте", "url": "https://vk.ru/hyper_city", "kind": "ВКонтакте", "note": "Мероприятия и кинопремьеры ТРЦ «Гипер Сити»", "active": True},
     {"id": "src-gulliver", "name": "Театр кукол «Гулливер»", "url": "https://gulliver.ktko45.ru/playbill/", "kind": "Афиша", "note": "Афиша подгружается скриптом — парсер пока выключен", "active": False},

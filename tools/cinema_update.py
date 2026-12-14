@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Обновляет кино в афише: Ultra Cinema и кинотеатр «Россия».
+"""Обновляет кино в афише: Ultra Cinema, «Россия», «Пушка» и «Клумба».
 
 Собирает сегодняшние сеансы, по одному событию на фильм, с описанием
-со страницы фильма. Заменяет только события source=ultra-cinema и
-source=cinema-rossiya, остальные не трогает.
+со страницы фильма. Заменяет только события своих киноисточников,
+остальные не трогает.
 
     python tools/cinema_update.py --events app/data/events.json
     python tools/cinema_update.py --events /var/www/afisha/data/events.json --build
@@ -29,6 +29,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EVENTS = ROOT / "app" / "data" / "events.json"
 ULTRA_URL = "https://kurgan.ultra-cinema.ru/"
 ROSSIYA_URL = "https://premierzal.ru/theatre/rossiya-2/schedule"
+PUSHKA_URL = "https://cinema.pushka.club/kurgan/pushka"
+PUSHKA_API = "https://cinema.pushka.club/!/ajax/schedule"
+KLUMBA_URL = "https://klumba-cinema.ru/"
 TZ = timezone(timedelta(hours=5))
 HEADERS = {"User-Agent": "Mozilla/5.0 (afisha-kurgan)"}
 
@@ -119,6 +122,139 @@ def collect_ultra(today) -> list[dict]:
             "is_free": False, "age_limit": film.get("rating"), "description": description,
             "image_url": film.get("image"), "ticket_url": film.get("url"), "ticket_partner": "Ultra Cinema",
             "source": "ultra-cinema", "source_url": film.get("url"), "tags": ["Кино"],
+            "status": "published", "announce": None,
+        })
+    return events
+
+
+# ── Кинотеатр «Пушка» в ТРЦ «Пушкинский» ───────────────────────────────────
+
+def collect_pushka(today) -> list[dict]:
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    fetch(PUSHKA_URL, opener)
+    data = json.loads(fetch(PUSHKA_API, opener))
+    day = (data.get("schedule") or {}).get(today.isoformat())
+    if not day:
+        return []
+    films = data.get("films") or {}
+    events = []
+    for entry in day:
+        film = films.get(str(entry.get("film_id")))
+        if not film:
+            continue
+        sessions = []
+        for showtimes in (entry.get("showtimes") or {}).values():
+            for session in showtimes:
+                raw = session.get("date") or ""
+                match = re.search(r"(\d{1,2}):(\d{2})", session.get("time") or raw)
+                if not match:
+                    continue
+                try:
+                    price = int(session.get("price")) if session.get("price") is not None else None
+                except (TypeError, ValueError):
+                    price = None
+                sessions.append((int(match.group(1)), int(match.group(2)), price))
+        if not sessions:
+            continue
+        sessions.sort()
+        title = (film.get("name") or "").strip()
+        if not title:
+            continue
+        start = datetime(today.year, today.month, today.day, sessions[0][0], sessions[0][1], tzinfo=TZ)
+        end = datetime(today.year, today.month, today.day, 23, 59, tzinfo=TZ)
+        prices = [p for _, _, p in sessions if p]
+        times = " · ".join(f"{h:02d}:{m:02d}" for h, m, _ in sessions)
+        duration = film.get("duration")
+        description = f"Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: {film.get('genres') or 'кино'}."
+        if duration:
+            description += f"\n\nПродолжительность: {duration} мин."
+        description += f"\n\nСеансы сегодня: {times}."
+        poster = film.get("thumb") or ""
+        if poster.startswith("/"):
+            poster = "https://cinema.pushka.club" + poster
+        digest = hashlib.sha1(f"pushka|{title}|{today}".encode("utf-8")).hexdigest()[:8]
+        events.append({
+            "id": f"ev-cinema-pushka-{digest}", "title": title, "genre": "Кино", "genres": ["Кино"],
+            "date_start": start.isoformat(timespec="seconds"), "date_end": end.isoformat(timespec="seconds"),
+            "venue_id": "ven-cinema-pushka", "hall": None,
+            "price_min": min(prices) if prices else None, "price_max": max(prices) if prices else None,
+            "is_free": False, "age_limit": film.get("age"), "description": description,
+            "image_url": poster or None, "ticket_url": film.get("url"), "ticket_partner": "Пушка",
+            "source": "cinema-pushka", "source_url": PUSHKA_URL, "tags": ["Кино"],
+            "status": "published", "announce": None,
+        })
+    return events
+
+
+# ── Кинотеатр «Клумба» в ТРЦ «Стрекоза» ────────────────────────────────────
+
+def klumba_day_schedule(raw: str) -> list[dict]:
+    parts = []
+    for match in re.finditer(r"self\.__next_f\.push\(\[1,(\".*?\")\]\)", raw, re.S):
+        try:
+            parts.append(json.loads(match.group(1)))
+        except Exception:
+            continue
+    payload = "".join(parts)
+    marker = '"daySchedule":'
+    pos = payload.find(marker)
+    if pos < 0:
+        return []
+    start = payload.find("[", pos)
+    if start < 0:
+        return []
+    try:
+        value, _ = json.JSONDecoder().raw_decode(payload[start:])
+        return value if isinstance(value, list) else []
+    except Exception:
+        return []
+
+
+def collect_klumba(today) -> list[dict]:
+    raw = fetch(KLUMBA_URL)
+    events = []
+    for film in klumba_day_schedule(raw):
+        sessions = []
+        for fmt in film.get("formats") or []:
+            for hall in fmt.get("halls") or []:
+                for session in hall.get("sessions") or []:
+                    match = re.search(r"(\d{1,2}):(\d{2})", session.get("time") or "")
+                    if not match:
+                        continue
+                    price_match = re.search(r"(\d[\d\s]*)", session.get("price") or "")
+                    price = int(price_match.group(1).replace(" ", "")) if price_match else None
+                    sessions.append((int(match.group(1)), int(match.group(2)), price))
+        if not sessions:
+            continue
+        sessions.sort()
+        title = (film.get("name_raw") or film.get("title") or "").strip()
+        title = re.sub(r"\s*\((?:2D|3D|4D|IMAX)[^)]*\)\s*$", "", title).strip()
+        if not title:
+            continue
+        start = datetime(today.year, today.month, today.day, sessions[0][0], sessions[0][1], tzinfo=TZ)
+        end = datetime(today.year, today.month, today.day, 23, 59, tzinfo=TZ)
+        prices = [p for _, _, p in sessions if p]
+        times = " · ".join(f"{h:02d}:{m:02d}" for h, m, _ in sessions)
+        duration = film.get("duration")
+        description = f"Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: {film.get('genre') or 'кино'}."
+        if duration:
+            description += f"\n\nПродолжительность: {duration} мин."
+        description += f"\n\nСеансы сегодня: {times}."
+        poster = film.get("preview") or ""
+        if poster.startswith("/"):
+            poster = "https://klumba-cinema.ru" + poster
+        filmbase_id = film.get("filmbase_id")
+        ticket_url = f"https://klumba-cinema.ru/filmbase/{filmbase_id}/" if filmbase_id else KLUMBA_URL
+        digest = hashlib.sha1(f"klumba|{title}|{today}".encode("utf-8")).hexdigest()[:8]
+        events.append({
+            "id": f"ev-cinema-klumba-{digest}", "title": title, "genre": "Кино", "genres": ["Кино"],
+            "date_start": start.isoformat(timespec="seconds"), "date_end": end.isoformat(timespec="seconds"),
+            "venue_id": "ven-cinema-klumba", "hall": None,
+            "price_min": min(prices) if prices else None, "price_max": max(prices) if prices else None,
+            "is_free": False, "age_limit": film.get("mpaa"), "description": description,
+            "image_url": poster or None, "ticket_url": ticket_url, "ticket_partner": "Клумба",
+            "source": "cinema-klumba", "source_url": KLUMBA_URL, "tags": ["Кино"],
             "status": "published", "announce": None,
         })
     return events
@@ -226,6 +362,8 @@ def main() -> int:
     for source, name, collector in (
         ("ultra-cinema", "Ultra Cinema", collect_ultra),
         ("cinema-rossiya", "Россия", collect_rossiya),
+        ("cinema-pushka", "Пушка", collect_pushka),
+        ("cinema-klumba", "Клумба", collect_klumba),
     ):
         try:
             films = collector(today)

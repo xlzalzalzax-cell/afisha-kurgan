@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T00:08:07+05:00",
-  "events_total": 169,
-  "venues_total": 31,
-  "ticket_links": 102
+  "generated_at": "2026-12-15T00:25:02+05:00",
+  "events_total": 210,
+  "venues_total": 33,
+  "ticket_links": 143
  },
  "venues": [
   {
@@ -96,6 +96,75 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#8e5a3c",
    "status": "published"
+  },
+  {
+   "id": "ven-cinema-klumba",
+   "name": "Кинотеатр «Клумба Синема» в ТРЦ «Стрекоза»",
+   "short_name": "Кинотеатр «Клумба»",
+   "map_label": "Клумба",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "2-й микрорайон, 17, ТРЦ «Стрекоза»",
+   "lat": 55.4648171,
+   "lng": 65.2647141,
+   "halls": [
+    "Зал №1",
+    "Зал №2",
+    "Зал №3",
+    "Зал №4"
+   ],
+   "phone": "+7 (963) 869-80-49",
+   "site_url": "https://klumba-cinema.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4648171,65.2647141&rtt=auto",
+   "description": "Кинотеатр «Клумба Синема» в ТРЦ «Стрекоза»: премьеры и сеансы для всей семьи.",
+   "photo_url": null,
+   "accent": "#2f8f6b",
+   "status": "published",
+   "hours": "ежедневно 9:00–24:00"
+  },
+  {
+   "id": "ven-cinema-pushka",
+   "name": "Кинотеатр «Пушка» в ТРЦ «Пушкинский»",
+   "short_name": "Кинотеатр «Пушка»",
+   "map_label": "Пушка",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Пушкина, 25, ТРЦ «Пушкинский», 3–4 этаж",
+   "lat": 55.4321655,
+   "lng": 65.3190754,
+   "halls": [
+    "Кинозалы 3–4 этаж"
+   ],
+   "phone": "+7 (3522) 60-70-55",
+   "site_url": "https://cinema.pushka.club/kurgan/pushka",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4321655,65.3190754&rtt=auto",
+   "description": "Кинотеатр «Пушка» в ТРЦ «Пушкинский»: премьеры, детские сеансы и вечерние показы.",
+   "photo_url": null,
+   "accent": "#8e44ad",
+   "status": "published",
+   "hours": "ежедневно 9:00–24:00"
+  },
+  {
+   "id": "ven-ultra-cinema",
+   "name": "Кинотеатр Ultra Cinema",
+   "short_name": "Ultra Cinema",
+   "map_label": "Ultra Cinema",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
+   "lat": 55.42674,
+   "lng": 65.28155,
+   "halls": [
+    "8 залов"
+   ],
+   "phone": "+7 (3522) 22-89-87",
+   "site_url": "http://kurgan.ultra-cinema.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
+   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
+   "photo_url": null,
+   "accent": "#1f6fb2",
+   "status": "published",
+   "hours": "ежедневно 10:00–00:00"
   },
   {
    "id": "ven-svoboda",
@@ -668,28 +737,6 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
-  },
-  {
-   "id": "ven-ultra-cinema",
-   "name": "Кинотеатр Ultra Cinema",
-   "short_name": "Ultra Cinema",
-   "map_label": "Ultra Cinema",
-   "kind": "cinema",
-   "kind_label": "Кинотеатр",
-   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
-   "lat": 55.42674,
-   "lng": 65.28155,
-   "halls": [
-    "8 залов"
-   ],
-   "phone": "+7 (3522) 22-89-87",
-   "site_url": "http://kurgan.ultra-cinema.ru",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
-   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
-   "photo_url": null,
-   "accent": "#1f6fb2",
-   "status": "published",
-   "hours": "ежедневно 10:00–00:00"
   }
  ],
  "events": [
@@ -1006,6 +1053,222 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/komo-art.jpg"
   },
   {
+   "id": "ev-cinema-klumba-17d0e87f",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:00:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: комедия, семейный.\n\nПродолжительность: 92 мин.\n\nСеансы сегодня: 09:00 · 11:45 · 13:30 · 16:00 · 17:45 · 19:35 · 22:00.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4041_mid_9005.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4041/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-f54a0564",
+   "title": "Дворняшка",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:00:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: мультфильм, комедия, приключения, семейный.\n\nПродолжительность: 91 мин.\n\nСеансы сегодня: 09:00.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4022_mid_1437.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4022/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-e1913695",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:05:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: биография, драма, спорт.\n\nПродолжительность: 98 мин.\n\nСеансы сегодня: 09:05.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4035_mid_6045.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4035/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-068b7201",
+   "title": "Щелкунчик и Крысиный король",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:05:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: фэнтези, боевик, семейный.\n\nПродолжительность: 111 мин.\n\nСеансы сегодня: 09:05 · 11:05.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4053_mid_9652.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4053/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-2be1c11d",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:10:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: семейный, приключения.\n\nПродолжительность: 90 мин.\n\nСеансы сегодня: 09:10 · 16:50.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/4/2/4824/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4824.skazochnyie-vyihodnyie",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-df3b1cdb",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:15:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: комедия.\n\nПродолжительность: 97 мин.\n\nСеансы сегодня: 09:15 · 10:55 · 12:35 · 14:15 · 18:10 · 19:50 · 23:15.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/8/2/4828/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4828.lki-13",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-a419c647",
+   "title": "Рождение империи",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:25:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: историческая драма.\n\nПродолжительность: 145 мин.\n\nСеансы сегодня: 09:25 · 17:40.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/2/5/4752/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4752.rojdenie-imperii",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-b85fa627",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T09:35:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: комедия, фэнтези.\n\nПродолжительность: 152 мин.\n\nСеансы сегодня: 09:35 · 14:00 · 18:25.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/3/2/4823/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4823.ochen-skazochnyie-dela",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Экскурсия «Театр и закулисье»",
    "genre": "Экскурсия",
    "date_start": "2026-12-15T10:00:00+05:00",
@@ -1095,6 +1358,330 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/komo-history.jpg"
   },
   {
+   "id": "ev-cinema-ultra-39eb898a",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:15:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "«Ёлки 13» расскажут о судьбах людей, переплетенных с помощью настоящей новогодней магии и волшебства в одной большой истории, ведь порядковый номер новой части франшизы — символ перемен и трансформации. Так, герой одной из новелл, съемки которой недавно завершились в Москве, — своенравный бизнесмен Игорь (Сергей Бурунов), попавший под Новый год в настоящий водоворот приключений: гадалка накладывает на него проклятие, избавиться от которого можно лишь воссоединившись с дочерью (Валентина Ляпина),\n\nПродолжительность: 1 ч 32 мин.\n\nСеансы сегодня: 10:15 · 11:00 · 12:10 · 14:05 · 15:10 · 16:00 · 17:55 · 20:05 · 21:20.",
+   "image_url": "https://s1ru1.kinoplan24.ru/701/0406060507b498b020595e83/vertikalnyj_tizer_poster_1080x1440_12.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-3b0420bf",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:15:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Елемеля, сорокалетний фанат трех славных богатырей, знает все их подвиги наизусть. Из-за неуклюжести Елемели происходит катастрофа: Кощей похищает последнюю Тридвенадцатую царевну. И Елемеле приходится отправиться в долгий и опасный путь. Вот только выясняется: знать о подвигах богатырей и самому стать героем — совсем не одно и то же.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 10:15 · 19:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-8f164c1c",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:30:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Семья Ковалёвых отправляется на выходные в эко-лагерь, не подозревая, что совсем рядом обитают настоящие сказочные существа. Нарушив покой лесных обитателей, Ковалёвы рискуют пробудить древнее Лихо. Теперь им предстоит разобраться со сказочным хаосом и научиться действовать сообща, пока безобидный отдых не обернулся настоящей катастрофой.\n\nПродолжительность: 1 ч 28 мин.\n\nСеансы сегодня: 10:30.",
+   "image_url": "https://s2ru1.kinoplan24.ru/199/0406060507b9a5476beb6a3b/vertikalnyj_poster_6.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/20879",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-fde7e090",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:40:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 320,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: семейный, комедия, фэнтези, приключения.\n\nПродолжительность: 67 мин.\n\nСеансы сегодня: 10:40 · 12:20.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4037_mid_719.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4037/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-9b70850c",
+   "title": "Ведьмин лес",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:45:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Когда стая ворон похищает маленького брата Прю МакКил, девочка отправляется на его поиски в заколдованный лес у самой окраины города. Вместе с верным, но неуклюжим одноклассником Кертисом ей предстоит исследовать мир, населенный говорящими животными, разбойниками и древними могущественными силами. Чтобы спасти брата, Прю придется рискнуть всем — и открыть в себе то, о чем она даже не подозревала.\n\nПродолжительность: 2 ч 17 мин.\n\nСеансы сегодня: 10:45.",
+   "image_url": "https://s2ru1.kinoplan24.ru/498/0406060507d841324e6154fe/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25652",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25652",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-7ad2c412",
+   "title": "Дворняшка",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:45:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "6+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: анимация.\n\nПродолжительность: 100 мин.\n\nСеансы сегодня: 10:45.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/3/1/4813/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4813.dvornyashka",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-778cf975",
+   "title": "МУЛЬТ в кино. Выпуск №202. В поисках чуда",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:45:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 170,
+   "price_max": 170,
+   "is_free": false,
+   "age_limit": "0+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: мультфильм.\n\nПродолжительность: 49 мин.\n\nСеансы сегодня: 10:45.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4052_mid_9211.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4052/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-a9736b62",
+   "title": "Рождение империи",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T10:55:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: биография, драма, история.\n\nПродолжительность: 139 мин.\n\nСеансы сегодня: 10:55.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4005_mid_6247.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4005/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-baa370ca",
+   "title": "Чернила",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T11:50:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 270,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: драма, биография, триллер.\n\nПродолжительность: 125 мин.\n\nСеансы сегодня: 11:50 · 19:10.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/7/2/4827/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4827.chernila",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-9c60527c",
+   "title": "Голодные игры: Рассвет Жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T12:05:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: фантастика, фэнтези, боевик, триллер, приключения.\n\nПродолжительность: 170 мин.\n\nСеансы сегодня: 12:05 · 16:15 · 20:20.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/9/5/4659/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4659.golodnyie-igryi-rassvet-jatvyi",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-050314f7",
+   "title": "Вершина",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T12:25:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "В лагерь альпинистов ночью с опозданием на два дня прибывает человек-загадка Дмитрий Зорин, который сразу начинает раздражать всех вокруг. Никто не знает, кто он и зачем здесь, но в составе группы любителей из десяти человек ему предстоит подняться на вершину горы под присмотром трех гидов. Опытные проводники знают, что погода портится и поход лучше отменить, но желание заработать сильнее. На пути к пику 5200 метров их ждут метели, снежная лавина, дикие животные, страшный холод и конфликты. Но о\n\nПродолжительность: 1 ч 59 мин.\n\nСеансы сегодня: 12:25.",
+   "image_url": "https://s2ru1.kinoplan24.ru/581/0406060507ceaeed957ba6ab/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26296",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-2af9c3c4",
+   "title": "Скрудж предс.обсл. & Три добрых дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T12:25:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 320,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: фэнтези, драма, комедия.\n\nПродолжительность: 125 мин.\n\nСеансы сегодня: 12:25.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/8/1/4818/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4818.skrudj-predsobsl--tri-dobryih-dela",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "«Царевна-лягушка»",
    "genre": "Спектакль",
    "date_start": "2026-12-15T12:30:00+05:00",
@@ -1127,6 +1714,195 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-ultra-479fcb4f",
+   "title": "Дива",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T12:35:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Юная Майя обладает феноменальным голосом и мгновенно становится сенсацией большой сцены. Невероятный успех вызывает зависть у признанных примадонн, и вокруг певицы складывается заговор. Майя открывает обратную сторону триумфа и пытается понять, чем же на самом деле является её голос ― даром, способным изменить судьбу, или проклятием, открывающим двери в иной мир.\n\nПродолжительность: 2 ч 11 мин.\n\nСеансы сегодня: 12:35.",
+   "image_url": "https://s1ru1.kinoplan24.ru/1163/0406060507c9d65e35263808/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25485",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-8bb2bf8f",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T12:55:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы сегодня: 12:55 · 14:50 · 16:00 · 18:00 · 19:25 · 21:05 · 22:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-8d5a3e28",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T13:05:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: комедия, фэнтези.\n\nПродолжительность: 115 мин.\n\nСеансы сегодня: 13:05 · 15:20 · 19:50.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4036_mid_5734.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4036/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-3e857135",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T13:25:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Генетик Иван Розин, не сумев смириться с утратой любимой матери, одержимо работает над научным проектом с целью найти лекарство от смерти и улучшить человеческий геном. Нарушая всё больше этических норм, поглощённый этой идеей учёный похищает двоих детей. Их матери предстоит остановить Ивана и доказать, что его эксперименты приводят не к совершенствованию, а к утрате человечности им самим.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 13:25 · 22:30.",
+   "image_url": "https://s1ru1.kinoplan24.ru/210/0406060507c04d8aa6ed20cc/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25873",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25873",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-8aa63428",
+   "title": "Дива",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T13:35:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: кино.\n\nПродолжительность: 131 мин.\n\nСеансы сегодня: 13:35 · 19:10.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4048_mid_2556.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4048/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-be08eaf3",
+   "title": "Голодные игры: Рассвет Жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T14:00:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: боевик, драма, приключения, триллер, фантастика, фэнтези.\n\nПродолжительность: 158 мин.\n\nСеансы сегодня: 14:00 · 21:35.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4027_mid_9389.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4027/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-e46bc4dc",
+   "title": "Сумерки. Сага. Рассвет: Часть 1",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T14:40:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: фэнтези, триллер, мелодрама.\n\nПродолжительность: 120 мин.\n\nСеансы сегодня: 14:40 · 20:40.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/8/7/4778/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4778.sumerki-saga-rassvet-chast-1",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Экскурсия «Театр и закулисье»",
    "genre": "Экскурсия",
    "date_start": "2026-12-15T15:00:00+05:00",
@@ -1153,6 +1929,249 @@ window.AFISHA_DATA = {
    "description": null,
    "review_reason": "из drama",
    "imported_at": "2026-12-15T00:07:28+05:00"
+  },
+  {
+   "id": "ev-cinema-pushka-6ed5b10d",
+   "title": "Лиля",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T15:00:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 320,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: драма, биография.\n\nПродолжительность: 155 мин.\n\nСеансы сегодня: 15:00.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/8/9/4798/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4798.lilya",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-1f519f24",
+   "title": "Ведьмин лес",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T15:15:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: мультфильм, фэнтези, приключения, семейный.\n\nПродолжительность: 137 мин.\n\nСеансы сегодня: 15:15 · 21:45.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4034_mid_2010.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4034/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-5ee2e7f2",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T15:45:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 350,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "В 1914 году Альфьери Мазерати открывает автомастерскую, а вскоре вместе с младшими братьями Биндо и Эрнесто они конструируют свой первый спортивный автомобиль. Их путь начинается в небольшой мастерской в Болонье, но семейная идея быстро превращается в дело всей жизни. На пути к созданию будущей легенды Maserati братья сталкиваются с финансовыми трудностями, внутренними разногласиями и жесточайшей конкуренцией с Ferrari и Lamborghini.\n\nПродолжительность: 1 ч 38 мин.\n\nСеансы сегодня: 15:45.",
+   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24738",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-86e052c7",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T15:55:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: триллер.\n\nПродолжительность: 120 мин.\n\nСеансы сегодня: 15:55 · 23:20.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/5/2/4825/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4825.padshiy",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-a0ff2079",
+   "title": "Сумерки. Сага. Рассвет: Часть 1",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T16:55:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 320,
+   "price_max": 320,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: фэнтези, драма, мелодрама.\n\nПродолжительность: 117 мин.\n\nСеансы сегодня: 16:55.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4040_mid_9891.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4040/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-7f9e60ac",
+   "title": "Чернила",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T17:05:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Амбициозный медиамагнат Руперт Мердок покупает убыточную газету и поручает дерзкому журналисту Ларри Лэмбу превратить ее в машину сенсаций, используя громкие заголовки, скандалы и сплетни. Но чем выше взлетают продажи, тем быстрее каждый из них становитсязаложником собственной игры без правил.\n\nПродолжительность: 2 ч 5 мин.\n\nСеансы сегодня: 17:05 · 19:50.",
+   "image_url": "https://s2ru1.kinoplan24.ru/878/0406060507d8896b20a6203e/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-b0ada873",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T17:35:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: триллер.\n\nПродолжительность: 117 мин.\n\nСеансы сегодня: 17:35 · 19:30 · 21:20.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4038_mid_8610.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4038/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-df4a14bf",
+   "title": "Сумерки. Сага. Рассвет: Часть 1",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T17:45:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Белла и Эдвард наконец решают пожениться и начать новую жизнь вместе. Но вскоре после свадьбы Белла узнает, что ждет ребенка. Джейкоб, который все еще любит Беллу, тяжело переживает ее выбор и беспокоится, что беременность угрожает ее жизни. Эдвард и его семья делают все возможное, чтобы спасти Беллу и защитить будущего ребенка. Сможет ли их любовь выдержать новое испытание, когда на семью надвигается очередная угроза?\n\nПродолжительность: 2 ч 2 мин.\n\nСеансы сегодня: 17:45.",
+   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507b102ce4bdca87b/vertikalnyj_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/467",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/467",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-klumba-951d1d51",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T17:50:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-klumba",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра «Клумба» в ТРЦ «Стрекоза». Жанр: драма, триллер.\n\nПродолжительность: 87 мин.\n\nСеансы сегодня: 17:50.",
+   "image_url": "https://klumba-cinema.ru/upload/filmbase/posters/4039_mid_4223.jpg",
+   "ticket_url": "https://klumba-cinema.ru/filmbase/4039/",
+   "ticket_partner": "Клумба",
+   "source": "cinema-klumba",
+   "source_url": "https://klumba-cinema.ru/",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Игорь Саруханов «70 лет в ритме сердца»",
@@ -1209,6 +2228,141 @@ window.AFISHA_DATA = {
    "updated_at": "2026-12-15T00:06:24+05:00",
    "review_reason": "из kassir",
    "imported_at": "2026-12-15T00:06:24+05:00"
+  },
+  {
+   "id": "ev-cinema-pushka-96a1f9d3",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T21:20:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: хоррор.\n\nПродолжительность: 95 мин.\n\nСеансы сегодня: 21:20 · 23:15.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/6/2/4826/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4826.rodnaya-krov",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-cc489b95",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T21:30:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: биография.\n\nПродолжительность: 100 мин.\n\nСеансы сегодня: 21:30.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/2/2/4822/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4822.mazerati",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-e05407f1",
+   "title": "Скрудж предс.обсл.&Взгляд северного ветра",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T22:00:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Эбенезер Скрудж сталкивается с видениями своего прошлого, настоящего и будущего, стремясь обрести шанс на искупление.\n\nПродолжительность: 2 ч.\n\nСеансы сегодня: 22:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-pushka-d91184a5",
+   "title": "Вершина",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T22:50:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-cinema-pushka",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Фильм в прокате кинотеатра «Пушка» в ТРЦ «Пушкинский». Жанр: триллер, драма.\n\nПродолжительность: 120 мин.\n\nСеансы сегодня: 22:50.",
+   "image_url": "https://cinema.pushka.club/!/thumbs/film/lg/0/2/4820/_.jpg",
+   "ticket_url": "https://cinema.pushka.club/kurgan/pushka/4820.vershina",
+   "ticket_partner": "Пушка",
+   "source": "cinema-pushka",
+   "source_url": "https://cinema.pushka.club/kurgan/pushka",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-950d0a0b",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-15T23:10:00+05:00",
+   "date_end": "2026-12-15T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 350,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Восемнадцатилетняя Соня, потерявшая память после автокатастрофы, снимает на камеру мельчайшие подробности своей жизни. Это помогает ей не только справляться с тревогой, но и постепенно восстанавливать воспоминания о себе и произошедшем. Родители окружают девушку заботой, однако устанавливают странные запреты: Соне нельзя выходить из дома, а некоторые темы категорически запрещено обсуждать. Постепенно привычная семейная идиллия рушится. Соня уверена, в доме есть призрак, который предупреждает её\n\nПродолжительность: 1 ч 33 мин.\n\nСеансы сегодня: 23:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/194/0406060507c30eeb60514d11/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25968",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25968",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "id": "ev-qt-2026-12-16-306356830",

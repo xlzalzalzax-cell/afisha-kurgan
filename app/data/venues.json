@@ -688,6 +688,53 @@
    "photo_url": null,
    "accent": "#2f7f8f",
    "status": "published"
+  },
+  {
+   "id": "ven-cinema-pushka",
+   "name": "Кинотеатр «Пушка» в ТРЦ «Пушкинский»",
+   "short_name": "Кинотеатр «Пушка»",
+   "map_label": "Пушка",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Пушкина, 25, ТРЦ «Пушкинский», 3–4 этаж",
+   "lat": 55.4321655,
+   "lng": 65.3190754,
+   "halls": [
+    "Кинозалы 3–4 этаж"
+   ],
+   "phone": "+7 (3522) 60-70-55",
+   "site_url": "https://cinema.pushka.club/kurgan/pushka",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4321655,65.3190754&rtt=auto",
+   "description": "Кинотеатр «Пушка» в ТРЦ «Пушкинский»: премьеры, детские сеансы и вечерние показы.",
+   "photo_url": null,
+   "accent": "#8e44ad",
+   "status": "published",
+   "hours": "ежедневно 9:00–24:00"
+  },
+  {
+   "id": "ven-cinema-klumba",
+   "name": "Кинотеатр «Клумба Синема» в ТРЦ «Стрекоза»",
+   "short_name": "Кинотеатр «Клумба»",
+   "map_label": "Клумба",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "2-й микрорайон, 17, ТРЦ «Стрекоза»",
+   "lat": 55.4648171,
+   "lng": 65.2647141,
+   "halls": [
+    "Зал №1",
+    "Зал №2",
+    "Зал №3",
+    "Зал №4"
+   ],
+   "phone": "+7 (963) 869-80-49",
+   "site_url": "https://klumba-cinema.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4648171,65.2647141&rtt=auto",
+   "description": "Кинотеатр «Клумба Синема» в ТРЦ «Стрекоза»: премьеры и сеансы для всей семьи.",
+   "photo_url": null,
+   "accent": "#2f8f6b",
+   "status": "published",
+   "hours": "ежедневно 9:00–24:00"
   }
  ]
 }

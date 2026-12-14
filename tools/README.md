@@ -18,7 +18,8 @@
 - `parse_afisha.py` — сайты учреждений КТКО
 - `concerts_refresh.py` — сверка и обновление концертных источников
 - `parse_proschools.py` — резервный сбор сеансов Гулливера с ProSchools
-- `quicktickets-agent.cmd` — ручная проверка QuickTickets с компьютера по кнопке из админки
+- `quicktickets-manual.cmd` — ручная проверка QuickTickets с компьютера (без задачи Windows)
+- `apply-server-changes.cmd` — пересобрать публичную афишу на сервере после проверки
 - `event_rules.py` — общие правила сравнения событий и поиска дублей
 - `dedupe_admin.py` — проверка и удаление дублей в админке (`--apply`)
 - `cinema_update.py` — кинотеатры

@@ -17,5 +17,6 @@ schtasks /Change /TN "Afisha Kurgan digest" /DISABLE >nul 2>&1
 schtasks /Change /TN "Afisha Kurgan venue report" /DISABLE >nul 2>&1
 schtasks /Change /TN "Afisha Kurgan push reminders" /DISABLE >nul 2>&1
 schtasks /Change /TN "Afisha Kurgan push soon" /DISABLE >nul 2>&1
-echo Done. Local tasks are disabled. The QuickTickets manual task was not changed.
+schtasks /Delete /TN "Afisha Kurgan quicktickets" /F >nul 2>&1
+echo Done. Local tasks are disabled. QuickTickets runs only manually now.
 pause

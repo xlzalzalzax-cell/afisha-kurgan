@@ -7,6 +7,9 @@ set -a
 [ -f /etc/afisha/automation.env ] && . /etc/afisha/automation.env
 set +a
 export AFISHA_ANALYTICS_TOKEN="${ANALYTICS_TOKEN:-${AFISHA_ANALYTICS_TOKEN:-}}"
+# QuickTickets on the VPS is blocked by DDoS-Guard and heavy for 1 GB RAM.
+# Server uses ProSchools fallback; manual QuickTickets runs on the desktop.
+export AFISHA_SKIP_QUICKTICKETS=1
 export PATH="/opt/node22/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONIOENCODING=utf-8
 # Chrome must have a writable home; keep it outside /tmp so it survives reboot.

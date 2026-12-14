@@ -101,18 +101,21 @@ def collect() -> tuple[list[dict], dict[str, bool]]:
         log(f"kassir: ошибка {type(exc).__name__}: {exc}")
 
     # QuickTickets
-    try:
-        rc = subprocess.run([node, str(ROOT / "parse_qt.mjs")], cwd=ROOT, timeout=360).returncode
-        path = OUT / "drafts-qt.json"
-        if rc == 0 and path.exists():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            items = data.get("events") or []
-            if items:
-                fresh.extend(items)
-                ok["quicktickets"] = True
-            log(f"quicktickets: {len(items)}")
-    except Exception as exc:
-        log(f"quicktickets: ошибка {type(exc).__name__}: {exc}")
+    if os.environ.get("AFISHA_SKIP_QUICKTICKETS") == "1":
+        log("quicktickets: пропущен на сервере (используется резерв ProSchools / ручная проверка с компьютера)")
+    else:
+        try:
+            rc = subprocess.run([node, str(ROOT / "parse_qt.mjs")], cwd=ROOT, timeout=360).returncode
+            path = OUT / "drafts-qt.json"
+            if rc == 0 and path.exists():
+                data = json.loads(path.read_text(encoding="utf-8"))
+                items = data.get("events") or []
+                if items:
+                    fresh.extend(items)
+                    ok["quicktickets"] = True
+                log(f"quicktickets: {len(items)}")
+        except Exception as exc:
+            log(f"quicktickets: ошибка {type(exc).__name__}: {exc}")
 
     # Резерв: сеансы Гулливера с ProSchools (QuickTickets может быть закрыт
     # защитой DDoS-Guard для серверного IP).

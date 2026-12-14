@@ -48,6 +48,7 @@ runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh dedupe
 - **Node** для WebSocket и QuickTickets установлен в `/opt/node22`.
 - **QuickTickets** отдаёт страницы через DDoS-Guard. С сервера IP может получать защитную страницу вместо расписания. Поэтому для Гулливера добавлен резервный источник **ProSchools** (`src-proschools-gulliver`): он собирает опубликованные сеансы с `pro-schools.ru` и входит в группу «Билетные сайты». Дубли с QuickTickets отсекаются общими правилами.
 - **QuickTickets вручную с компьютера.** Кнопка «Проверить» у источника QuickTickets ставит задание с меткой `local`; его забирает локальный агент `tools/quicktickets-agent.cmd` (задача Windows «Afisha Kurgan quicktickets»), а не серверный. Так сохраняется возможность ручного обновления из админки с компьютера, где QuickTickets открывается. Если компьютер выключен, задание ждёт; автономные сеансы Гулливера при этом обновляет ProSchools.
+- **Сервер не запускает браузер QuickTickets.** В `run_automation.sh` установлена переменная `AFISHA_SKIP_QUICKTICKETS=1`: на VPS QuickTickets не собирается, чтобы не перегружать 1 ГБ RAM и не упираться в DDoS-Guard. Резерв ProSchools работает без браузера.
 - **Проверка всех источников** дополнительно создаёт отдельное задание QuickTickets для компьютера.
 - **Локальные задачи Windows** отключены. `tools/fix-tasks.cmd` теперь только выключает их.
 - Старые `.cmd`-обёртки на компьютере оставлены для ручной отладки, но по расписанию не работают.

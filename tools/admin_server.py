@@ -287,6 +287,9 @@ class Store:
     @property
     def post_sources_path(self): return self.out_dir / "post-sources.json"
 
+    @property
+    def source_checks_path(self): return self.out_dir / "source-checks.json"
+
     def sources(self, scope: str = "events") -> list[dict]:
         posts = scope == "posts"
         path = self.post_sources_path if posts else self.sources_path
@@ -302,6 +305,84 @@ class Store:
     def save_sources(self, items: list[dict], scope: str = "events") -> None:
         path = self.post_sources_path if scope == "posts" else self.sources_path
         write_json(path, {"items": items})
+
+    def source_checks(self) -> list[dict]:
+        return read_json(self.source_checks_path, {"requests": []}).get("requests", [])
+
+    def save_source_checks(self, items: list[dict]) -> None:
+        # история не нужна: оставляем только незавершённые и последние 50 завершённых
+        active = [r for r in items if r.get("status") in ("queued", "running")]
+        done = [r for r in items if r.get("status") not in ("queued", "running")][-50:]
+        write_json(self.source_checks_path, {"requests": active + done})
+
+    def queue_source_check(self, source_id: str, scope: str, user: dict | None = None) -> dict:
+        scope = "posts" if scope == "posts" else "events"
+        source_id = (source_id or "all").strip() or "all"
+        items = self.sources(scope)
+        if source_id != "all" and not any(s.get("id") == source_id for s in items):
+            raise ValueError("источник не найден")
+        requests = self.source_checks()
+        existing = next((r for r in requests if r.get("source_id") == source_id
+                         and r.get("scope") == scope and r.get("status") in ("queued", "running")), None)
+        if existing:
+            return existing
+        stamp = now_iso()
+        request = {
+            "id": f"chk-{secrets.token_hex(4)}",
+            "source_id": source_id,
+            "scope": scope,
+            "status": "queued",
+            "requested_at": stamp,
+            "requested_by": (user or {}).get("login", "system"),
+        }
+        requests.append(request)
+        self.save_source_checks(requests)
+        for source in items:
+            if source_id == "all" or source.get("id") == source_id:
+                source["last_check_status"] = "queued"
+                source["last_check_requested"] = stamp
+        self.save_sources(items, scope)
+        self.log("source_check_queue", {"source_id": source_id, "scope": scope}, user)
+        return request
+
+    def next_source_check(self) -> dict | None:
+        requests = self.source_checks()
+        request = next((r for r in requests if r.get("status") == "queued"), None)
+        if not request:
+            return None
+        request["status"] = "running"
+        request["started_at"] = now_iso()
+        self.save_source_checks(requests)
+        scope = request.get("scope", "events")
+        items = self.sources(scope)
+        for source in items:
+            if request.get("source_id") == "all" or source.get("id") == request.get("source_id"):
+                source["last_check_status"] = "running"
+        self.save_sources(items, scope)
+        return request
+
+    def finish_source_check(self, request_id: str, status: str, note: str, user: dict | None = None) -> dict:
+        requests = self.source_checks()
+        request = next((r for r in requests if r.get("id") == request_id), None)
+        if not request:
+            raise ValueError("запрос проверки не найден")
+        stamp = now_iso()
+        request["status"] = "done"
+        request["finished_at"] = stamp
+        request["result"] = status
+        request["note"] = (note or "")[:500]
+        self.save_source_checks(requests)
+        scope = request.get("scope", "events")
+        items = self.sources(scope)
+        for source in items:
+            if request.get("source_id") == "all" or source.get("id") == request.get("source_id"):
+                source["last_checked"] = stamp
+                source["last_check_status"] = status
+                source["last_check_note"] = (note or "")[:300]
+        self.save_sources(items, scope)
+        self.log("source_check_result", {"request_id": request_id, "source_id": request.get("source_id"),
+                                         "status": status, "note": (note or "")[:300]}, user)
+        return request
 
     @property
     def upload_dir(self) -> Path:
@@ -1757,6 +1838,29 @@ class Api:
                 if not self.is_admin(user):
                     return 403, {"error": "менять источники может только администратор"}
                 return self.sources_save(body, user)
+            if method == "POST" and path == "/api/sources/check":
+                if not self.is_admin(user):
+                    return 403, {"error": "проверять источники может только администратор"}
+                try:
+                    request = self.store.queue_source_check(body.get("id") or "all",
+                                                            body.get("scope") or "events", user)
+                except ValueError as exc:
+                    return 404, {"error": str(exc)}
+                return 200, {"request": request, "items": self.store.sources("events" if (body.get("scope") or "events") != "posts" else "posts")}
+            if method == "GET" and path == "/api/sources/check-next":
+                if not self.is_admin(user):
+                    return 403, {"error": "нужен вход администратора"}
+                return 200, {"request": self.store.next_source_check()}
+            if method == "POST" and path == "/api/sources/check-result":
+                if not self.is_admin(user):
+                    return 403, {"error": "нужен вход администратора"}
+                try:
+                    request = self.store.finish_source_check(body.get("request_id", ""),
+                                                             body.get("status", "ok"),
+                                                             body.get("note", ""), user)
+                except ValueError as exc:
+                    return 404, {"error": str(exc)}
+                return 200, {"ok": True, "request": request}
 
             if method == "GET" and path == "/api/state":
                 return 200, self.store.state()

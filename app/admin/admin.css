@@ -431,6 +431,15 @@ button { cursor: pointer; }
 .source-row__main a { font-size: 12px; color: var(--accent); text-decoration: none; word-break: break-all; }
 .source-row__main a:hover { text-decoration: underline; }
 .source-row__main span { font-size: 12px; color: var(--muted); }
+.source-row__main .source-row__check { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.source-row__check--ok { color: var(--ok); }
+.source-row__check--error { color: var(--danger); }
+.source-row__check--queued,
+.source-row__check--running { color: var(--accent); }
+.source-checkbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 12px; }
+.source-checkbar__note { font-size: 12px; color: var(--muted); }
+.btn--icon { padding-left: 9px; padding-right: 9px; font-size: 15px; line-height: 1; }
+
 .source-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ok); white-space: nowrap; }
 .source-status--off { color: var(--muted); }
 .source-form { display: grid; gap: 8px; align-content: start; }

@@ -966,9 +966,29 @@
     form.active.checked = item.active !== false;
   }
 
+  function sourceCheckLabel(s) {
+    const status = s.last_check_status;
+    if (status === 'queued') return 'Проверка в очереди';
+    if (status === 'running') return 'Идёт проверка…';
+    if (s.last_checked) {
+      return `Проверено: ${fmtDate(s.last_checked)}${s.last_check_note ? ' · ' + s.last_check_note : ''}`;
+    }
+    return 'Ещё не проверялось';
+  }
+
   function renderSources() {
     const list = $('#sources-list');
     const items = sourceList();
+    const note = $('#sources-check-note');
+    if (note) {
+      const pending = items.find((s) => s.last_check_status === 'queued' || s.last_check_status === 'running');
+      const checked = items.filter((s) => s.last_checked).sort((a, b) => String(b.last_checked).localeCompare(String(a.last_checked)));
+      if (pending) note.textContent = pending.last_check_status === 'running' ? 'Идёт проверка…' : 'Проверка в очереди';
+      else if (checked.length) note.textContent = `Последнее обновление: ${fmtDate(checked[0].last_checked)}`;
+      else note.textContent = '';
+    }
+    const allBtn = $('#sources-check-all');
+    if (allBtn) allBtn.textContent = state.sourceScope === 'posts' ? '↻ Проверить все ссылки' : '↻ Проверить все площадки';
     if (!items.length) {
       list.innerHTML = state.sourceScope === 'posts'
         ? '<p class="hint">Пока нет источников для постов — добавьте первый справа.</p>'
@@ -981,9 +1001,11 @@
           <b>${esc(s.name)}</b>
           <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>
           <span>${esc(s.kind || 'Другое')}${s.note ? ' · ' + esc(s.note) : ''}</span>
+          <small class="source-row__check source-row__check--${esc(s.last_check_status || 'never')}">${esc(sourceCheckLabel(s))}</small>
         </div>
         <span class="source-status ${s.active === false ? 'source-status--off' : ''}">${s.active === false ? 'выключен' : 'используется'}</span>
         <div class="org-actions">
+          <button class="btn btn--ghost btn--mini btn--icon" type="button" data-source-check="${esc(s.id)}" title="Проверить источник · ${esc(sourceCheckLabel(s))}" aria-label="Проверить источник">↻</button>
           <button class="btn btn--ghost btn--mini" type="button" data-source-edit="${esc(s.id)}">Изменить</button>
           <button class="btn btn--danger btn--mini" type="button" data-source-del="${esc(s.id)}">Удалить</button>
         </div>
@@ -997,6 +1019,45 @@
     renderSources();
   }
 
+  let sourcePollTimer = null;
+
+  function startSourcePolling() {
+    if (sourcePollTimer) return;
+    let ticks = 0;
+    sourcePollTimer = setInterval(async () => {
+      ticks += 1;
+      if ($('#sources-modal').hidden || ticks > 120) {
+        stopSourcePolling();
+        return;
+      }
+      try {
+        const data = await api('/api/sources');
+        applySources(data);
+      } catch (err) {
+        // следующая попытка через 3 секунды
+      }
+    }, 3000);
+  }
+
+  function stopSourcePolling() {
+    if (!sourcePollTimer) return;
+    clearInterval(sourcePollTimer);
+    sourcePollTimer = null;
+  }
+
+  async function queueSourceCheck(id) {
+    const body = { scope: state.sourceScope };
+    if (id) body.id = id;
+    try {
+      await api('/api/sources/check', { method: 'POST', body });
+      applySources(await api('/api/sources'));
+      startSourcePolling();
+      toast(id ? 'Проверка источника запущена' : 'Проверка всех площадок запущена', 3500);
+    } catch (err) {
+      toast('Ошибка проверки: ' + err.message, 6000);
+    }
+  }
+
   async function openSources() {
     const modal = $('#sources-modal');
     modal.hidden = false;
@@ -1004,6 +1065,7 @@
     try {
       applySources(await api('/api/sources'));
       fillSourceForm({});
+      if (sourceList().some((s) => s.last_check_status === 'queued' || s.last_check_status === 'running')) startSourcePolling();
     } catch (err) {
       $('#sources-list').innerHTML = `<p class="modal__error">${esc(err.message)}</p>`;
     }
@@ -1169,7 +1231,11 @@
     if (venue) fillVenueForm(venue);
   });
   $('#btn-sources').addEventListener('click', openSources);
-  $('#btn-sources-close').addEventListener('click', () => { $('#sources-modal').hidden = true; });
+  $('#sources-check-all').addEventListener('click', () => queueSourceCheck(''));
+  $('#btn-sources-close').addEventListener('click', () => {
+    $('#sources-modal').hidden = true;
+    stopSourcePolling();
+  });
   $('#source-tabs').addEventListener('click', (ev) => {
     const btn = ev.target.closest('[data-source-scope]');
     if (!btn) return;
@@ -1183,6 +1249,11 @@
   $('#btn-make-post').addEventListener('click', makePost);
   $('#btn-copy-post').addEventListener('click', copyPost);
   $('#sources-list').addEventListener('click', (ev) => {
+    const check = ev.target.closest('[data-source-check]');
+    if (check) {
+      queueSourceCheck(check.dataset.sourceCheck);
+      return;
+    }
     const edit = ev.target.closest('[data-source-edit]');
     if (edit) {
       const item = state.sources.find((s) => s.id === edit.dataset.sourceEdit);

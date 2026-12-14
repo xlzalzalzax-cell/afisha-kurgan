@@ -1,0 +1,11 @@
+[Unit]
+Description=Afisha Kurgan: update cinema films daily
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/afisha-admin
+ExecStart=/usr/bin/python3 -X utf8 /opt/afisha-admin/tools/cinema_update.py --events /var/www/afisha/data/events.json --build --build-script /opt/afisha-admin/tools/build_data.py

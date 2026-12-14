@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily cinema update (09:00 Yekaterinburg)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+Persistent=true
+Unit=afisha-cinema.service
+
+[Install]
+WantedBy=timers.target

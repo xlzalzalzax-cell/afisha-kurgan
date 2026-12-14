@@ -481,11 +481,12 @@
    "phone": "+7 (3522) 48-28-48",
    "site_url": "http://kupol360.ru",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4282176,65.2978735&rtt=auto",
-   "description": "Кинотеатр и планетарий в ТРЦ «РИО»: большие экраны, премьеры и сеансы выходного дня.",
+   "description": "Кинотеатр «Купол» в ТРЦ «РИО» временно не работает — расписание сеансов не публикуется.",
    "photo_url": null,
    "accent": "#8e44ad",
    "status": "published",
-   "hours": "ежедневно 10:00–22:00"
+   "hours": "ежедневно 10:00–22:00",
+   "temporarily_closed": true
   },
   {
    "id": "ven-karaoke-eli-peli",

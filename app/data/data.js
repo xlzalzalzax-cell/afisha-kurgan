@@ -2,10 +2,10 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-08T03:16:08+05:00",
-  "events_total": 143,
+  "generated_at": "2026-12-14T18:32:25+05:00",
+  "events_total": 142,
   "venues_total": 25,
-  "ticket_links": 142
+  "ticket_links": 138
  },
  "venues": [
   {
@@ -79,28 +79,6 @@ window.AFISHA_DATA = {
    "office_hours": "администрация: пн–пт 9:00–18:00"
   },
   {
-   "id": "ven-ultra-cinema",
-   "name": "Кинотеатр Ultra Cinema",
-   "short_name": "Ultra Cinema",
-   "map_label": "Ultra Cinema",
-   "kind": "cinema",
-   "kind_label": "Кинотеатр",
-   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
-   "lat": 55.42674,
-   "lng": 65.28155,
-   "halls": [
-    "8 залов"
-   ],
-   "phone": "+7 (3522) 22-89-87",
-   "site_url": "http://kurgan.ultra-cinema.ru",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
-   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
-   "photo_url": null,
-   "accent": "#1f6fb2",
-   "status": "published",
-   "hours": "ежедневно 10:00–00:00"
-  },
-  {
    "id": "ven-cinema-rossiya",
    "name": "Кинотеатр «Россия»",
    "short_name": "Кинотеатр «Россия»",
@@ -122,6 +100,28 @@ window.AFISHA_DATA = {
    "accent": "#c0392b",
    "status": "published",
    "hours": "ежедневно 9:00–21:00"
+  },
+  {
+   "id": "ven-ultra-cinema",
+   "name": "Кинотеатр Ultra Cinema",
+   "short_name": "Ultra Cinema",
+   "map_label": "Ultra Cinema",
+   "kind": "cinema",
+   "kind_label": "Кинотеатр",
+   "address": "ул. Коли Мяготина, 8, ТРЦ «Гипер Сити», 2 этаж",
+   "lat": 55.42674,
+   "lng": 65.28155,
+   "halls": [
+    "8 залов"
+   ],
+   "phone": "+7 (3522) 22-89-87",
+   "site_url": "http://kurgan.ultra-cinema.ru",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.42674,65.28155&rtt=auto",
+   "description": "Кинотеатр в ТРЦ «Гипер Сити»: 8 залов, мягкие кресла, премьеры и сеансы до полуночи.",
+   "photo_url": null,
+   "accent": "#1f6fb2",
+   "status": "published",
+   "hours": "ежедневно 10:00–00:00"
   },
   {
    "id": "ven-dkzh",
@@ -190,6 +190,79 @@ window.AFISHA_DATA = {
    "status": "published",
    "office_hours": "администрация: пн–пт 9:00–17:00, перерыв 12:00–13:00",
    "hours": "пн–пт 9:00–17:00, перерыв 12:00–13:00"
+  },
+  {
+   "id": "ven-kodnt",
+   "name": "Курганский областной Дом народного творчества",
+   "short_name": "КОДНТ",
+   "map_label": "КОДНТ",
+   "kind": "folk_house",
+   "kind_label": "Дом народного творчества",
+   "address": "ул. Гоголя, 30",
+   "lat": 55.4358002,
+   "lng": 65.3329906,
+   "halls": [
+    "Выставочный зал",
+    "Мастерская"
+   ],
+   "phone": null,
+   "site_url": "https://коднт.рф/afisha",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4358002,65.3329906&rtt=auto",
+   "description": "Выставки, мастер-классы по ремёслам, фестивали народного творчества. Афиша — на сайте и в сообществе ВК.",
+   "photo_url": null,
+   "accent": "#7a5cc4",
+   "status": "published",
+   "hours": "ежедневно 10:00–18:00 (выставочные залы)",
+   "hours_short": "10:00–18:00",
+   "office_hours": "администрация: пн–пт 9:00–18:00, обед 13:00–14:00"
+  },
+  {
+   "id": "ven-kohm",
+   "name": "Курганский областной художественный музей им. Г. А. Травникова",
+   "short_name": "Художественный музей",
+   "map_label": "Художественный",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Максима Горького, 129",
+   "lat": 55.4410115,
+   "lng": 65.3535482,
+   "halls": [
+    "Основная экспозиция",
+    "Выставочные залы"
+   ],
+   "phone": "+7 (3522) 46-55-63",
+   "site_url": "https://kohm.ru/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4410115,65.3535482&rtt=auto",
+   "description": "Постоянная экспозиция русского искусства и временные выставки. Работает ежедневно, касса до 17:30.",
+   "photo_url": null,
+   "accent": "#8a6a3f",
+   "status": "published",
+   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
+   "hours_short": "10:00–18:00, пт до 19:00"
+  },
+  {
+   "id": "ven-kraeved",
+   "name": "Курганский областной краеведческий музей",
+   "short_name": "Краеведческий музей",
+   "map_label": "Краеведческий",
+   "kind": "museum",
+   "kind_label": "Музей",
+   "address": "ул. Пушкина, 137",
+   "lat": 55.4405133,
+   "lng": 65.3373662,
+   "halls": [
+    "Постоянная экспозиция"
+   ],
+   "phone": "+7 (3522) 46-65-60",
+   "site_url": "https://komo45.ru/museums/kraevedceskii-muzei/",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4405133,65.3373662&rtt=auto",
+   "description": "Краеведческая экспозиция об истории Зауралья. Закрыт на капитальный ремонт — следите за новостями музея.",
+   "photo_url": null,
+   "accent": "#5b6b7a",
+   "status": "published",
+   "temporarily_closed": false,
+   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
+   "hours_short": "10:00–18:00, пт до 19:00"
   },
   {
    "id": "ven-ledovyi",
@@ -296,11 +369,12 @@ window.AFISHA_DATA = {
    "phone": "+7 (3522) 48-28-48",
    "site_url": "http://kupol360.ru",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4282176,65.2978735&rtt=auto",
-   "description": "Кинотеатр и планетарий в ТРЦ «РИО»: большие экраны, премьеры и сеансы выходного дня.",
+   "description": "Кинотеатр «Купол» в ТРЦ «РИО» временно не работает — расписание сеансов не публикуется.",
    "photo_url": null,
    "accent": "#8e44ad",
    "status": "published",
-   "hours": "ежедневно 10:00–22:00"
+   "hours": "ежедневно 10:00–22:00",
+   "temporarily_closed": true
   },
   {
    "id": "ven-gckid",
@@ -437,55 +511,6 @@ window.AFISHA_DATA = {
    "hours": "пн–пт 8:30–17:30"
   },
   {
-   "id": "ven-kodnt",
-   "name": "Курганский областной Дом народного творчества",
-   "short_name": "КОДНТ",
-   "map_label": "КОДНТ",
-   "kind": "folk_house",
-   "kind_label": "Дом народного творчества",
-   "address": "ул. Гоголя, 30",
-   "lat": 55.4358002,
-   "lng": 65.3329906,
-   "halls": [
-    "Выставочный зал",
-    "Мастерская"
-   ],
-   "phone": null,
-   "site_url": "https://коднт.рф/afisha",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4358002,65.3329906&rtt=auto",
-   "description": "Выставки, мастер-классы по ремёслам, фестивали народного творчества. Афиша — на сайте и в сообществе ВК.",
-   "photo_url": null,
-   "accent": "#7a5cc4",
-   "status": "published",
-   "hours": "ежедневно 10:00–18:00 (выставочные залы)",
-   "hours_short": "10:00–18:00",
-   "office_hours": "администрация: пн–пт 9:00–18:00, обед 13:00–14:00"
-  },
-  {
-   "id": "ven-kohm",
-   "name": "Курганский областной художественный музей им. Г. А. Травникова",
-   "short_name": "Художественный музей",
-   "map_label": "Художественный",
-   "kind": "museum",
-   "kind_label": "Музей",
-   "address": "ул. Максима Горького, 129",
-   "lat": 55.4410115,
-   "lng": 65.3535482,
-   "halls": [
-    "Основная экспозиция",
-    "Выставочные залы"
-   ],
-   "phone": "+7 (3522) 46-55-63",
-   "site_url": "https://kohm.ru/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4410115,65.3535482&rtt=auto",
-   "description": "Постоянная экспозиция русского искусства и временные выставки. Работает ежедневно, касса до 17:30.",
-   "photo_url": null,
-   "accent": "#8a6a3f",
-   "status": "published",
-   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
-   "hours_short": "10:00–18:00, пт до 19:00"
-  },
-  {
    "id": "ven-kontekst",
    "name": "Театр-студия «Контекст»",
    "short_name": "Контекст",
@@ -506,30 +531,6 @@ window.AFISHA_DATA = {
    "accent": "#5a8fc0",
    "status": "published",
    "hours": "по сеансам — уточняйте у театра"
-  },
-  {
-   "id": "ven-kraeved",
-   "name": "Курганский областной краеведческий музей",
-   "short_name": "Краеведческий музей",
-   "map_label": "Краеведческий",
-   "kind": "museum",
-   "kind_label": "Музей",
-   "address": "ул. Пушкина, 137",
-   "lat": 55.4405133,
-   "lng": 65.3373662,
-   "halls": [
-    "Постоянная экспозиция"
-   ],
-   "phone": "+7 (3522) 46-65-60",
-   "site_url": "https://komo45.ru/museums/kraevedceskii-muzei/",
-   "route_url": "https://yandex.ru/maps/?rtext=~55.4405133,65.3373662&rtt=auto",
-   "description": "Краеведческая экспозиция об истории Зауралья. Закрыт на капитальный ремонт — следите за новостями музея.",
-   "photo_url": null,
-   "accent": "#5b6b7a",
-   "status": "published",
-   "temporarily_closed": false,
-   "hours": "пн–чт 10:00–18:00, пт 10:00–19:00, сб–вс 10:00–18:00",
-   "hours_short": "10:00–18:00, пт до 19:00"
   },
   {
    "id": "ven-malenkiy-teatr",
@@ -933,33 +934,6 @@ window.AFISHA_DATA = {
    ]
   },
   {
-   "id": "ev-cinema-rossiya-171a4573",
-   "title": "Дворняшка",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T09:50:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 200,
-   "price_max": 200,
-   "is_free": false,
-   "age_limit": "6+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: мультфильм, комедия, приключения, семейный. Сеансы сегодня: 09:50.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
    "id": "ev-qt-2026-12-08-682135025",
    "title": "Воробьишко",
    "genre": "Спектакль",
@@ -988,330 +962,6 @@ window.AFISHA_DATA = {
     "Сказка",
     "Детям"
    ]
-  },
-  {
-   "id": "ev-cinema-rossiya-e63db679",
-   "title": "Тайная комната и чудо света",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:00:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 200,
-   "price_max": 200,
-   "is_free": false,
-   "age_limit": "6+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: анимация. Сеансы сегодня: 10:00.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-be05403a",
-   "title": "Мазерати",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:15:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 370,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "В 1914 году Альфьери Мазерати открывает автомастерскую, а вскоре вместе с младшими братьями Биндо и Эрнесто они конструируют свой первый спортивный автомобиль. Их путь начинается в небольшой мастерской в Болонье, но семейная идея быстро превращается в дело всей жизни. На пути к созданию будущей легенды Maserati братья сталкиваются с финансовыми трудностями, внутренними разногласиями и жесточайшей конкуренцией с Ferrari и Lamborghini.\n\nПродолжительность: 1 ч 38 мин.\n\nСеансы сегодня: 10:15 · 12:15 · 21:05 · 23:10.",
-   "image_url": "https://s1ru1.kinoplan24.ru/159/0406060507ad364aa564152f/vertikalnyj_poster_1080x1440_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24738",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/24738",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-2785c010",
-   "title": "Сказочные выходные",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:15:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 320,
-   "is_free": false,
-   "age_limit": "6+",
-   "description": "Семья Ковалёвых отправляется на выходные в эко-лагерь, не подозревая, что совсем рядом обитают настоящие сказочные существа. Нарушив покой лесных обитателей, Ковалёвы рискуют пробудить древнее Лихо. Теперь им предстоит разобраться со сказочным хаосом и научиться действовать сообща, пока безобидный отдых не обернулся настоящей катастрофой.\n\nПродолжительность: 1 ч 28 мин.\n\nСеансы сегодня: 10:15 · 14:15.",
-   "image_url": "https://s1ru1.kinoplan24.ru/199/0406060507b9a5476beb6a3b/vertikalnyj_poster_6.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/20879",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/20879",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-736869bb",
-   "title": "Дворняшка",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:20:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 250,
-   "is_free": false,
-   "age_limit": "6+",
-   "description": "Наш дворовый пёс совсем не похож на роскошных собак, участвующих в самых престижных выставках. Он не грезит большими победами и не ждёт признания: его главная мечта — обрести семью, которая примет его таким, какой он есть. В поисках дома он отправляется на большое соревнование, где ему предстоит потеснить местных гавторитетов и побороться за шанс быть замеченным. Впереди — невероятное путешествие, полное ярких приключений и новых друзей.\n\nПродолжительность: 1 ч 30 мин.\n\nСеансы сегодня: 10:20.",
-   "image_url": "https://s1ru1.kinoplan24.ru/893/0406060507c6d51c71d76be1/vertikalnyj_poster_4h5_6.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25763",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/25763",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-10f1b526",
-   "title": "Очень сказочные дела",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:30:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 370,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Елемеля, сорокалетний фанат трех славных богатырей, знает все их подвиги наизусть. Из-за неуклюжести Елемели происходит катастрофа: Кощей похищает последнюю Тридвенадцатую царевну. И Елемеле приходится отправиться в долгий и опасный путь. Вот только выясняется: знать о подвигах богатырей и самому стать героем — совсем не одно и то же.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 10:30 · 12:50 · 15:15 · 16:45 · 18:45 · 21:35.",
-   "image_url": "https://s1ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-f553d085",
-   "title": "Ведьмин лес",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T10:55:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 350,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Когда стая ворон похищает маленького брата Прю МакКил, девочка отправляется на его поиски в заколдованный лес у самой окраины города. Вместе с верным, но неуклюжим одноклассником Кертисом ей предстоит исследовать мир, населенный говорящими животными, разбойниками и древними могущественными силами. Чтобы спасти брата, Прю придется рискнуть всем — и открыть в себе то, о чем она даже не подозревала.\n\nПродолжительность: 2 ч 17 мин.\n\nСеансы сегодня: 10:55 · 16:05.",
-   "image_url": "https://s2ru1.kinoplan24.ru/498/0406060507d841324e6154fe/vertikalnyj_poster_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25652",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/25652",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-2c2dfdf2",
-   "title": "Сказочные выходные",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T11:30:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 200,
-   "price_max": 200,
-   "is_free": false,
-   "age_limit": "6+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: семейный, приключения. Сеансы сегодня: 11:30.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-ecdc70e6",
-   "title": "Ведьмин лес",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T11:40:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 200,
-   "price_max": 200,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: мультфильм, фэнтези. Сеансы сегодня: 11:40.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-ead34178",
-   "title": "Александр I",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T12:05:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 300,
-   "price_max": 300,
-   "is_free": false,
-   "age_limit": "12+",
-   "description": "Екатерина II всегда знала, что ее преемником станет не сын Павел, а любимый внук Александр. С самых ранних лет его воспитывали как будущего правителя — в жесткой дисциплине и с блестящим образованием. Став наконец императором, Александр был намерен продолжить реформы своих предшественников — отменить крепостное право и ввести конституцию. Но в начале XIX века разгорается война двух великих империй — Франции и России. Александру предстоит пройти тернистый путь от блестящих реформ до Отечественной\n\nПродолжительность: 1 ч 46 мин.\n\nСеансы сегодня: 12:05.",
-   "image_url": "https://s2ru1.kinoplan24.ru/919/0406060507d5230ab5d160df/vertikalnyj_poster_12.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25432",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/25432",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-99ef60c6",
-   "title": "Дива",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T12:10:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 300,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "16+",
-   "description": "Юная Майя обладает феноменальным голосом и мгновенно становится сенсацией большой сцены. Невероятный успех вызывает зависть у признанных примадонн, и вокруг певицы складывается заговор. Майя открывает обратную сторону триумфа и пытается понять, чем же на самом деле является её голос ― даром, способным изменить судьбу, или проклятием, открывающим двери в иной мир.\n\nПродолжительность: 2 ч 11 мин.\n\nСеансы сегодня: 12:10 · 14:20 · 19:55.",
-   "image_url": "https://s2ru1.kinoplan24.ru/1163/0406060507c9d65e35263808/vertikalnyj_poster_16.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25485",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/25485",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-b8296439",
-   "title": "Дива",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T13:10:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 250,
-   "is_free": false,
-   "age_limit": "16+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: драма, фэнтези. Сеансы сегодня: 13:10.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-ea502cb5",
-   "title": "Голодные игры: Рассвет жатвы",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T13:35:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 320,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы сегодня: 13:35 · 14:45 · 17:50 · 19:05 · 20:55 · 22:10.",
-   "image_url": "https://s1ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
   },
   {
    "title": "«Курьер»",
@@ -1343,195 +993,6 @@ window.AFISHA_DATA = {
     "Драма",
     "Музыка"
    ]
-  },
-  {
-   "id": "ev-cinema-rossiya-b2fbf050",
-   "title": "Александр I",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T14:10:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 250,
-   "is_free": false,
-   "age_limit": "12+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: документально-художественный. Сеансы сегодня: 14:10.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-2880a826",
-   "title": "Очень сказочные дела (Прокатная версия)",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T15:40:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 250,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: комедия, фэнтези. Сеансы сегодня: 15:40 · 19:50.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-347ebf36",
-   "title": "Голодные игры: Рассвет жатвы",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T16:10:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 250,
-   "price_max": 250,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: приключения, фэнтези, триллер. Сеансы сегодня: 16:10 · 19:10.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-8aa583e4",
-   "title": "Гарри Поттер и Дары Смерти: Часть 2 предс.обсл.&Взгляд северного ветра Взгляд северного ветра",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T16:50:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 350,
-   "price_max": 350,
-   "is_free": false,
-   "age_limit": "16+",
-   "description": "Битва между добрыми и злыми силами мира волшебников перерастает во всеобщую войну. Ставки ещё никогда не были так высоки, а поиск убежища — столь сложен. И, быть может, именно Гарри Поттеру придется пожертвовать всем в финальном сражении с Волан-де-Мортом.\n\nПродолжительность: 2 ч 10 мин.\n\nСеансы сегодня: 16:50.",
-   "image_url": "https://s2ru1.kinoplan24.ru/1014/0406060507c04cd68a51b488/10083475.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10083475",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/10083475",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-2e18b8e9",
-   "title": "Скрудж предс.обсл.&Взгляд северного ветра",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T17:40:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 370,
-   "price_max": 370,
-   "is_free": false,
-   "age_limit": "12+",
-   "description": "Эбенезер Скрудж сталкивается с видениями своего прошлого, настоящего и будущего, стремясь обрести шанс на искупление.\n\nПродолжительность: 2 ч.\n\nСеансы сегодня: 17:40 · 22:30.",
-   "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-rossiya-d7ea8d5c",
-   "title": "Мазерати",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T18:00:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-cinema-rossiya",
-   "hall": null,
-   "price_min": 300,
-   "price_max": 300,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "Фильм в прокате кинотеатра «Россия». Жанр: биография, драма, спорт. Сеансы сегодня: 18:00.",
-   "image_url": null,
-   "ticket_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "ticket_partner": "Касса театра",
-   "source": "cinema-rossiya",
-   "source_url": "https://premierzal.ru/theatre/rossiya-2/schedule",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
-  },
-  {
-   "id": "ev-cinema-ultra-84ca6742",
-   "title": "Вершина",
-   "genre": "Кино",
-   "genres": [
-    "Кино"
-   ],
-   "date_start": "2026-12-08T19:15:00+05:00",
-   "date_end": "2026-12-08T23:59:00+05:00",
-   "venue_id": "ven-ultra-cinema",
-   "hall": null,
-   "price_min": 400,
-   "price_max": 400,
-   "is_free": false,
-   "age_limit": "18+",
-   "description": "В лагерь альпинистов ночью с опозданием на два дня прибывает человек-загадка Дмитрий Зорин, который сразу начинает раздражать всех вокруг. Никто не знает, кто он и зачем здесь, но в составе группы любителей из десяти человек ему предстоит подняться на вершину горы под присмотром трех гидов. Опытные проводники знают, что погода портится и поход лучше отменить, но желание заработать сильнее. На пути к пику 5200 метров их ждут метели, снежная лавина, дикие животные, страшный холод и конфликты. Но о\n\nПродолжительность: 1 ч 59 мин.\n\nСеансы сегодня: 19:15.",
-   "image_url": "https://s1ru1.kinoplan24.ru/581/0406060507ceaeed957ba6ab/vertikalnyj_poster_18.jpg",
-   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26296",
-   "ticket_partner": "Ultra Cinema",
-   "source": "ultra-cinema",
-   "source_url": "https://kurgan.ultra-cinema.ru/film/26296",
-   "tags": [
-    "Кино"
-   ],
-   "status": "published",
-   "announce": null
   },
   {
    "title": "«Курьер»",
@@ -1808,6 +1269,31 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-vk-b2ceac3b",
+   "title": "Год единства народов России завершается. История, которую мы создаём вместе, продолжается",
+   "genre": null,
+   "date_start": "2026-12-11T16:00:00+05:00",
+   "date_end": null,
+   "time_note": null,
+   "venue_id": "ven-kodnt",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "price_text": null,
+   "age_limit": null,
+   "description": ".\nКурганский областной Дом народного творчества\nГод единства народов России завершается. История, которую мы создаём вместе, продолжается\n11 декабря региональное отделение «Ассамблеи народов России» совместно с Курганским областным Домом народного творчества приглашает на праздничную программу «Мы едины».\nДля нас этот год имеет особое значение. Задолго до его объявления мы объединяли национальные коллективы, организовывали фестивали, знакомили детей с народными обычаями и ремёслами. За это время национальные праздники стали доброй традицией, а многие их участники — нашими большими друзьями.\nМы",
+   "image_url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/3KwHnlr2youN--PJhY5DiF-4hQuM-0HonGvaikSjOtU99GOrwbCKGWnX9schx4wd6_h3jXFvjG0DiJvKBhj-qvZP.jpg?quality=95&crop=0,0,1199,1312&as=32x35,48x53,72x79,108x118,160x175,240x263,360x394,480x525,540x591,640x700,720x788,1080x1182,1199x1312&from=bu&u=JtGRI58P9HG4Xu5lq3ifPCjPbGyv5b_8nJqpOHnouak&cs=1080x0",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-199843311_5274",
+   "tags": [],
+   "status": "published",
+   "created_at": "2026-12-06T07:04:26+05:00",
+   "updated_at": "2026-12-14T16:06:30+05:00"
+  },
+  {
    "title": "«Похороните меня за плинтусом»",
    "genre": "Спектакль",
    "date_start": "2026-12-11T18:00:00+05:00",
@@ -1868,6 +1354,31 @@ window.AFISHA_DATA = {
     "Музыка",
     "Лекция"
    ]
+  },
+  {
+   "id": "ev-vk-b0a8aac7",
+   "title": "Что ждёт гостей на мастер-классах:",
+   "genre": null,
+   "date_start": "2026-12-12T09:00:00+05:00",
+   "date_end": null,
+   "time_note": null,
+   "venue_id": "ven-kohm",
+   "hall": null,
+   "price_min": null,
+   "price_max": null,
+   "is_free": false,
+   "price_text": null,
+   "age_limit": null,
+   "description": "1:27\nВ Кургане открылась арт-резиденция «Город мастеров»!\nНа базе Музея истории города Кургана заработало новое пространство для живого творчества и развития ремёсел, включая урало-сибирскую роспись. Открытие украсили выступления шоу-балета «Джалия» и вокалистки Лейлы Исаевой.\nЧто ждёт гостей на мастер-классах:\n• Гончарное дело и лепка: работа на гончарном круге (Олеся Колесник) и создание глиняных свистулек (Татьяна Багина).\n• Текстиль и нити: макраме (Яна Иванова), вязание (Ольга Козлова), валяние из шерсти (Ксения Задорина) и плетение ковриков (Марина Житникова).\n• Дерево и камни: художеств",
+   "image_url": "https://pp.vkuserphoto.ru/9HH21Boqq1ydQPEkjBSY0v-nDIClscIlBwmuzA/L895R0KTpcI.jpg",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-213609400_4006",
+   "tags": [],
+   "status": "published",
+   "created_at": "2026-12-06T07:04:26+05:00",
+   "updated_at": "2026-12-14T16:06:28+05:00"
   },
   {
    "id": "ev-qt-2026-12-12-223098429",
@@ -2343,6 +1854,247 @@ window.AFISHA_DATA = {
    ]
   },
   {
+   "id": "ev-cinema-rossiya-de4b82e8",
+   "title": "Дворняшка",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T09:50:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Дворняшка — молодой пёс с большим сердцем, несмотря на не самую идеальную внешность. Он мечтает принять участие в конкурсе красоты собак, чтобы найти дом и человека, который его полюбит. Он сделает всё возможное, чтобы преодолеть препятствия и воплотить свою безумную мечту в реальность.\n\nПродолжительность: 1 час 31 минута.\n\nСеансы сегодня: 09:50.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/fa7e90347fb58679e9be8a28895cdd33f708fdbd.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmru901vhwe9f0829p2cc5cz2?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmru901vhwe9f0829p2cc5cz2?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-vk-9ab16055",
+   "title": "НОВОГОДНЯЯ КАМПАНИЯ 2026 – 2027 В КУРГАНСКОМ КРАЕВЕДЧЕСКОМ МУЗЕЕ",
+   "genre": null,
+   "date_start": "2026-12-14T10:00:00+05:00",
+   "date_end": "2026-12-30T23:59:00+05:00",
+   "time_note": "в часы работы",
+   "venue_id": "ven-kraeved",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "price_text": "от 250 ₽",
+   "age_limit": null,
+   "description": "1/3\nСледующий слайд\nНОВОГОДНЯЯ КАМПАНИЯ 2026 – 2027 В КУРГАНСКОМ КРАЕВЕДЧЕСКОМ МУЗЕЕ\nИстория, современность и культурное многообразие – всё это соединяется в Новогодней кампании 2026 – 2027 Курганского областного краеведческого музея. В этом году краеведческий музей проводит не только познавательно-игровые Новогодние мероприятия, но и делает акцент на глубоком погружении, патриотическом воспитании и живом диалоге поколений. В программе – три события, которые вы можете посетить с разными возрастными группами: от дошкольников до взрослых.\n1. Сказочное путешествие «По родному краю – в Новый год» ",
+   "image_url": "https://sun9-51.vkuserphoto.ru/s/v1/ig2/CCFd4A4JgEXixX3BYOdCBZxjFU0hjKuBBknEV_7yxRzPVT3UIO9UTT5cqIe00e_r98yXcZLqBX6e_RF_N5sT8F0ZQ0o9YQ.jpg?quality=95&crop=0,0,1055,1491&as=32x45,48x68,72x102,108x153,160x226,240x339,360x509,480x678,540x763,640x904,720x1018,1055x1491&from=bu&u=3NBo-s5XDBv4RW29F7wHzc34Y82YFWeIGmfwyFaKDeI&cs=1055x0",
+   "ticket_url": null,
+   "ticket_partner": "ВКонтакте",
+   "source": "vk",
+   "source_url": "https://vk.com/wall-127783447_14669",
+   "tags": [],
+   "status": "published",
+   "created_at": "2026-12-06T07:04:26+05:00",
+   "updated_at": "2026-12-14T16:06:30+05:00"
+  },
+  {
+   "id": "ev-cinema-rossiya-72b39121",
+   "title": "Сказочные выходные",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T10:10:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Семья Ковалёвых отправляется на выходные в эко-лагерь, не подозревая, что совсем рядом обитают настоящие сказочные существа. Нарушив покой лесных обитателей, Ковалёвы рискуют пробудить древнее Лихо. Теперь им предстоит разобраться со сказочным хаосом и научиться действовать сообща, пока безобидный отдых не обернулся настоящей катастрофой.\n\nПродолжительность: 1 час 28 минут.\n\nСеансы сегодня: 10:10.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/a8c03ed4f86bf40758f97c1c203a1761d0f62bb6.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/clzcekuvc41og0829tyniqqwd?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/clzcekuvc41og0829tyniqqwd?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-8c752a76",
+   "title": "Кай и Герда: Путешествие к Снежной Королеве",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T11:30:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 200,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Юная Герда отправляется в неизвестность на поиски своего друга Кая, который таинственным образом исчез. Во время своего путешествия она заводит дружбу с птицами, зверями и доброй ведьмой. И совсем не подозревает, что за ней наблюдает Снежная королева и её ученик. Злая королева держит Кая в плену в своём ледяном дворце на севере. Вместе Герда и Кай вырываются из её когтей и возвращаются домой на самые весёлые зимние каникулы.\n\nПродолжительность: 1 час 31 минута.\n\nСеансы сегодня: 11:30.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/4c8b8a98c13ab5f0eb060d1a9d4d720be59c6fe4.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cm655nrrjli180929lz1oqwiy?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cm655nrrjli180929lz1oqwiy?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-61a6db5c",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T11:50:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 200,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "В канун Нового года в студенческом общежитии Томска четыре сердца оказываются втянуты в череду забавных недоразумений. Тайный подарок, перепутанные признания, ревность, случайные совпадения и одна травма на катке превращают обычный праздник в настоящий эмоциональный квест. Пока каждый уверен, что его чувства безответны, судьба раз за разом сталкивает их друг с другом, заставляя раскрыть свои секреты. В свой десятый день рождения Даша готовит подарки для друзей, печёт вместе с бабушкой торт и с нетерпением ждёт гостей. Но один за другим все отказываются прийти, оставляя девочку наедине с болью и разочарованием. Искреннее видео, записанное в минуту отчаяния, неожиданно запускает цепочку событий, которая выходит далеко за пределы её маленького города. Тысячи незнакомых людей приходят на помощь, чтобы подарить ей главное чудо — поддержку, способную связать между собой совершенно чужие сердца. Пока вся страна помогает Даше, она приходит на помощь такому же одинокому мужчине.\n\nПродолжительность: 1 час 32 минуты.\n\nСеансы сегодня: 11:50 · 13:40 · 17:50.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/ac0a9b8ddfe1f0cddea338e8e3f3c12291967b36.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmrsrjj0hegoc0829u6xn5fpr?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmrsrjj0hegoc0829u6xn5fpr?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-e0cd8782",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T13:20:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад.\n\nПродолжительность: 2 часа 46 минут.\n\nСеансы сегодня: 13:20.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/b169d435f31ae77e1509706972abaf6444d2b405.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmfkpy1iz2u6p08298vqn39bj?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmfkpy1iz2u6p08298vqn39bj?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-113d4245",
+   "title": "Очень сказочные дела (Прокатная версия)",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T15:30:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Все жители Тридевятого царства сходят с ума по трём славным богатырям. Их битвы — как рок-концерты: собирают толпы фанатов, мерч продаётся на каждом углу, а быть похожими на кумиров мечтают все дети. В их числе — сорокалетний Елемеля, простоватый и неуклюжий парень, а по совместительству президент фан-клуба «Трёх богатырей», где, кроме него, состоят ещё три ребёнка. На царском пиру, пытаясь пробиться поближе к своим кумирам, Елемеля случайно срывает богатырям секретную операцию по поимке Кощея Бедросовича. Кощей исчезает вместе с царской дочкой. Теперь Елемелю презирают все: народ, царь, его собственный фан-клуб — но главное, он разочаровал своих кумиров. Чтобы всё исправить, Елемеля вместе с болтливым гусляром Алёшкой отправляется в долгий путь в Кощееву изнанку. Их ждут Баба Яга, которая продаёт избушку на курьих ножках, водное царство с обворожительной русалкой, предлагающей стать морским владыкой и банда Соловья-разбойника с инфоцыганским табором.\n\nПродолжительность: 2 часа 5 минут.\n\nСеансы сегодня: 15:30 · 19:40.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/e22d93ac65dfe2478e92182bac66af5e525d9f1a.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmvrzekzjqedb08291vc0si81?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmvrzekzjqedb08291vc0si81?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-34a7678b",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T16:10:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 250,
+   "price_max": 250,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Восемнадцатилетняя Соня, потерявшая память после автокатастрофы, снимает на камеру мельчайшие подробности своей жизни. Это помогает ей не только справляться с тревогой, но и постепенно восстанавливать воспоминания о себе и произошедшем. Родители окружают девушку заботой, однако устанавливают странные запреты: Соне нельзя выходить из дома, а некоторые темы категорически запрещено обсуждать. Постепенно привычная семейная идиллия рушится. Соня уверена, в доме есть призрак, который предупреждает её о том, что любящие родители — совсем не те, за кого себя выдают.\n\nПродолжительность: 1 час 32 минуты.\n\nСеансы сегодня: 16:10.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/3398c482e73ecff0146a4ce8efd8c41b63f96263.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmvhpptfhtmwl0829y7he2fyb?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmvhpptfhtmwl0829y7he2fyb?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-87837f72",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T18:00:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "Генетик Иван Розин, не сумев смириться с утратой любимой матери, одержимо работает над научным проектом с целью найти лекарство от смерти и улучшить человеческий геном. Нарушая всё больше этических норм, поглощённый этой идеей учёный похищает двоих детей. Их матери предстоит остановить Ивана и доказать, что его эксперименты приводят не к совершенствованию, а к утрате человечности им самим.\n\nПродолжительность: 2 часа 5 минут.\n\nСеансы сегодня: 18:00.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/c240edf7ca119ac51f30e187e53b6a40a2927092.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmuky7zmjqts20829ntcmwa7n?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmuky7zmjqts20829ntcmwa7n?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
    "title": "Скрипичные хиты ХХ века",
    "genre": "Концерт",
    "date_start": "2026-12-14T18:30:00+05:00",
@@ -2399,6 +2151,222 @@ window.AFISHA_DATA = {
     "Музыка",
     "Новый год"
    ]
+  },
+  {
+   "id": "ev-cinema-ultra-b91db76e",
+   "title": "Очень сказочные дела",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T19:00:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Елемеля, сорокалетний фанат трех славных богатырей, знает все их подвиги наизусть. Из-за неуклюжести Елемели происходит катастрофа: Кощей похищает последнюю Тридвенадцатую царевну. И Елемеле приходится отправиться в долгий и опасный путь. Вот только выясняется: знать о подвигах богатырей и самому стать героем — совсем не одно и то же.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 19:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/697/0406060507d525af6e6c4f28/vertikalnyj_poster_4h5_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26123",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-aa8deac2",
+   "title": "Голодные игры: Рассвет жатвы",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T19:25:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного — в последней раз трибут из его района побеждал на играх сорок лет назад....\n\nПродолжительность: 2 ч 46 мин.\n\nСеансы сегодня: 19:25 · 21:05 · 22:10.",
+   "image_url": "https://s2ru1.kinoplan24.ru/823/0406060507cf12b506310b7c/vertikalnyj_poster_1_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24086",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-1e89e0c1",
+   "title": "Чернила",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T19:50:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 400,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Амбициозный медиамагнат Руперт Мердок покупает убыточную газету и поручает дерзкому журналисту Ларри Лэмбу превратить ее в машину сенсаций, используя громкие заголовки, скандалы и сплетни. Но чем выше взлетают продажи, тем быстрее каждый из них становитсязаложником собственной игры без правил.\n\nПродолжительность: 2 ч 5 мин.\n\nСеансы сегодня: 19:50.",
+   "image_url": "https://s1ru1.kinoplan24.ru/878/0406060507d8896b20a6203e/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/26297",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-64e75477",
+   "title": "Ёлки 13",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T20:05:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 400,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "«Ёлки 13» расскажут о судьбах людей, переплетенных с помощью настоящей новогодней магии и волшебства в одной большой истории, ведь порядковый номер новой части франшизы — символ перемен и трансформации. Так, герой одной из новелл, съемки которой недавно завершились в Москве, — своенравный бизнесмен Игорь (Сергей Бурунов), попавший под Новый год в настоящий водоворот приключений: гадалка накладывает на него проклятие, избавиться от которого можно лишь воссоединившись с дочерью (Валентина Ляпина),\n\nПродолжительность: 1 ч 32 мин.\n\nСеансы сегодня: 20:05 · 21:20.",
+   "image_url": "https://s2ru1.kinoplan24.ru/701/0406060507b498b020595e83/vertikalnyj_tizer_poster_1080x1440_12.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/24956",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-rossiya-b33682b6",
+   "title": "Мазерати",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T20:20:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-cinema-rossiya",
+   "hall": null,
+   "price_min": 300,
+   "price_max": 300,
+   "is_free": false,
+   "age_limit": null,
+   "description": "В 1914 году Альфьери Мазерати открывает автомастерскую, а вскоре вместе с младшими братьями Биндо и Эрнесто они конструируют свой первый спортивный автомобиль. Их путь начинается в небольшой мастерской в Болонье, но семейная идея быстро превращается в дело всей жизни. На пути к созданию будущей легенды Maserati братья сталкиваются с финансовыми трудностями, внутренними разногласиями и жесточайшей конкуренцией с Ferrari и Lamborghini.\n\nПродолжительность: 1 час 38 минут.\n\nСеансы сегодня: 20:20.",
+   "image_url": "https://cdn.premierzal.ru/thumbs/42752d86b1ead3e4826e1c78755f18ce83367777.jpg",
+   "ticket_url": "https://premierzal.ru/schedule/cmo85v4g092zi0829xbamd9lu?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "ticket_partner": "Касса театра",
+   "source": "cinema-rossiya",
+   "source_url": "https://premierzal.ru/schedule/cmo85v4g092zi0829xbamd9lu?date=14.12.2026&cityId=cjtd73po4er1c076635uj9ch5",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-e3c5c4b5",
+   "title": "Скрудж предс.обсл.&Взгляд северного ветра",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T22:00:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "12+",
+   "description": "Эбенезер Скрудж сталкивается с видениями своего прошлого, настоящего и будущего, стремясь обрести шанс на искупление.\n\nПродолжительность: 2 ч.\n\nСеансы сегодня: 22:00.",
+   "image_url": "https://s2ru1.kinoplan24.ru/46/0406060507ceae5765452e73/10085325.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/10085325",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-0539f778",
+   "title": "Падший",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T22:30:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 370,
+   "price_max": 370,
+   "is_free": false,
+   "age_limit": "18+",
+   "description": "Генетик Иван Розин, не сумев смириться с утратой любимой матери, одержимо работает над научным проектом с целью найти лекарство от смерти и улучшить человеческий геном. Нарушая всё больше этических норм, поглощённый этой идеей учёный похищает двоих детей. Их матери предстоит остановить Ивана и доказать, что его эксперименты приводят не к совершенствованию, а к утрате человечности им самим.\n\nПродолжительность: 2 ч 4 мин.\n\nСеансы сегодня: 22:30.",
+   "image_url": "https://s2ru1.kinoplan24.ru/210/0406060507c04d8aa6ed20cc/vertikalnyj_tizer_poster_18.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25873",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25873",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
+  },
+  {
+   "id": "ev-cinema-ultra-76ddf4e0",
+   "title": "Родная кровь",
+   "genre": "Кино",
+   "genres": [
+    "Кино"
+   ],
+   "date_start": "2026-12-14T23:10:00+05:00",
+   "date_end": "2026-12-14T23:59:00+05:00",
+   "venue_id": "ven-ultra-cinema",
+   "hall": null,
+   "price_min": 350,
+   "price_max": 350,
+   "is_free": false,
+   "age_limit": "16+",
+   "description": "Восемнадцатилетняя Соня, потерявшая память после автокатастрофы, снимает на камеру мельчайшие подробности своей жизни. Это помогает ей не только справляться с тревогой, но и постепенно восстанавливать воспоминания о себе и произошедшем. Родители окружают девушку заботой, однако устанавливают странные запреты: Соне нельзя выходить из дома, а некоторые темы категорически запрещено обсуждать. Постепенно привычная семейная идиллия рушится. Соня уверена, в доме есть призрак, который предупреждает её\n\nПродолжительность: 1 ч 33 мин.\n\nСеансы сегодня: 23:10.",
+   "image_url": "https://s1ru1.kinoplan24.ru/194/0406060507c30eeb60514d11/vertikalnyj_poster_16.jpg",
+   "ticket_url": "https://kurgan.ultra-cinema.ru/film/25968",
+   "ticket_partner": "Ultra Cinema",
+   "source": "ultra-cinema",
+   "source_url": "https://kurgan.ultra-cinema.ru/film/25968",
+   "tags": [
+    "Кино"
+   ],
+   "status": "published",
+   "announce": null
   },
   {
    "title": "Экскурсия «Театр и закулисье»",

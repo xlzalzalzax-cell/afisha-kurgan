@@ -1,4 +1,4 @@
-/* Парсер QuickTickets: афиша всех курганских организаторов, у которых там продажи.
+﻿/* Парсер QuickTickets: афиша всех курганских организаторов, у которых там продажи.
 
    node tools/parse_qt.mjs            # черновики в tools/out/drafts-qt.json
    node tools/parse_qt.mjs --debug    # показать распознанные сеансы
@@ -32,7 +32,7 @@ const ORGANIZERS = [
   { slug: 'kurgan-teatr-kontekst', venue: 'ven-kontekst', label: 'Театр «Контекст»' },
 ];
 
-const HORIZON_DAYS = 60;
+const HORIZON_DAYS = 365;
 const TITLE_RE = /^(?<prefix>спектакль|беби-спектакль|бэби-спектакль|концерт|шоу)?\s*[«"]?(?<name>[^«»"]{2,90})[»"]?\s*(?<age>\d{1,2}\+)?$/i;
 const SESSION_RE = /^(?<day>\d{1,2})\s+(?<month>января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s*\([^)]*\)\s*(?<hour>\d{1,2}):(?<minute>\d{2})$/i;
 
@@ -217,3 +217,4 @@ console.log(`\nЧерновиков QuickTickets: ${allDrafts.length} -> tools/o
 const byVenue = {};
 for (const d of allDrafts) byVenue[d.venue_id] = (byVenue[d.venue_id] || 0) + 1;
 for (const [vid, n] of Object.entries(byVenue).sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(3)}  ${vid}`);
+

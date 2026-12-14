@@ -904,7 +904,7 @@ class Api:
                 continue
             eid = str(item.get("id") or "").strip() or f"ev-import-{secrets.token_hex(4)}"
             key = (title.lower(), date_start[:10], venue_id)
-            if eid in known_ids or key in known_keys:
+            if eid in known_ids or (source != "review" and key in known_keys):
                 skipped.append({"id": eid, "reason": "уже есть"})
                 continue
             record = dict(item)

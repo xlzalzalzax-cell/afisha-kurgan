@@ -74,6 +74,17 @@ def now_iso() -> str:
     return datetime.now(TZ).isoformat(timespec="seconds")
 
 
+def event_content_key(record: dict) -> str:
+    """Отпечаток события для дедупликации, когда заголовки постов разные."""
+    description = str(record.get("description") or "")
+    normalized = re.sub(r"[^0-9a-zа-яё]+", " ", description.lower()).strip()
+    if len(normalized) < 80:
+        return ""
+    date_key = str(record.get("date_start") or "")[:16]
+    venue_key = str(record.get("venue_id") or "")
+    return hashlib.sha1(f"{date_key}|{venue_key}|{normalized[:300]}".encode("utf-8")).hexdigest()
+
+
 def read_json(path: Path, default):
     if not path.exists():
         return default
@@ -1056,6 +1067,8 @@ class Api:
         known_keys = {(str(d.get("title") or "").strip().lower(),
                        str(d.get("date_start") or "")[:16],
                        d.get("venue_id")) for d in [*drafts, *published]}
+        known_content = {event_content_key(d) for d in [*drafts, *published]}
+        known_content.discard("")
         accepted = []
         skipped = []
         for item in items[:500]:
@@ -1069,7 +1082,9 @@ class Api:
                 continue
             eid = str(item.get("id") or "").strip() or f"ev-import-{secrets.token_hex(4)}"
             key = (title.lower(), date_start[:16], venue_id)
-            if eid in known_ids or (source != "review" and key in known_keys):
+            content_key = event_content_key({**item, "title": title, "date_start": date_start, "venue_id": venue_id})
+            if eid in known_ids or (source != "review" and key in known_keys) \
+                    or (source != "review" and content_key and content_key in known_content):
                 skipped.append({"id": eid, "reason": "уже есть"})
                 continue
             record = dict(item)
@@ -1087,6 +1102,8 @@ class Api:
             accepted.append(eid)
             known_ids.add(eid)
             known_keys.add(key)
+            if content_key:
+                known_content.add(content_key)
         with LOCK:
             write_json(self.store.drafts_path, {"generated_at": now_iso(), "count": len(drafts),
                                                 "events": drafts})

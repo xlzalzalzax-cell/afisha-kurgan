@@ -17,6 +17,49 @@ const OUT = join(ROOT, 'out', 'vk');
 const SOURCES = join(ROOT, 'vk_sources.json');
 const GROUPS = join(ROOT, 'source_groups.json');
 
+const MONTH_NUM = {
+  январ: 1, янв: 1, феврал: 2, фев: 2, март: 3, апрел: 4, апр: 4,
+  май: 5, мая: 5, июн: 6, июл: 7, август: 8, авг: 8,
+  сентябр: 9, сен: 9, октябр: 10, окт: 10, ноябр: 11, ноя: 11,
+  декабр: 12, дек: 12,
+};
+const MONTH_RE = Object.keys(MONTH_NUM).sort((a, b) => b.length - a.length).join('|');
+const DATE_LIST_RE = new RegExp(`(\\d{1,2}(?:\\s*[,и]\\s*\\d{1,2})*)\\s+(${MONTH_RE})[а-яё]*`, 'gi');
+
+function monthNumber(word) {
+  const low = String(word || '').toLowerCase();
+  for (const [stem, num] of Object.entries(MONTH_NUM).sort((a, b) => b[0].length - a[0].length)) {
+    if (low.startsWith(stem)) return num;
+  }
+  return 0;
+}
+
+// ВК-встреча может быть серией: «18, 19, 25 и 26 декабря».
+// Возвращает даты серии, если в описании их несколько; иначе — дату самой встречи.
+function extractEventDates(text, startDate) {
+  const base = new Date(startDate * 1000);
+  const local = new Date(base.getTime() + 5 * 3600 * 1000);
+  const baseLocalDay = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
+  const timeShift = base.getTime() - baseLocalDay;
+  const dates = new Map();
+  for (const match of String(text || '').matchAll(DATE_LIST_RE)) {
+    const month = monthNumber(match[2]);
+    if (!month) continue;
+    for (const day of (match[1].match(/\d{1,2}/g) || []).map(Number)) {
+      let best = null;
+      for (const year of [local.getUTCFullYear() - 1, local.getUTCFullYear(), local.getUTCFullYear() + 1]) {
+        const candidate = new Date(Date.UTC(year, month - 1, day));
+        if (candidate.getUTCMonth() !== month - 1 || candidate.getUTCDate() !== day) continue;
+        const diff = Math.abs(candidate.getTime() - baseLocalDay);
+        if (diff <= 120 * 86400000 && (!best || diff < best.diff)) best = { diff, ts: candidate.getTime() + timeShift };
+      }
+      if (best) dates.set(best.ts, new Date(best.ts).toISOString());
+    }
+  }
+  const values = [...dates.values()].sort();
+  return values.length > 1 ? values : [base.toISOString()];
+}
+
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 
@@ -108,16 +151,20 @@ try {
           };
         `);
         const image = event.photo_200 || event.photo_base || '';
-        posts.push({
-          text: `${event.name}\n\n${page.text || ''}`.slice(0, 18000),
-          url,
-          image,
-          images: image ? [image] : [],
-          posted_at: '',
-          event_id: event.id,
-          event_title: event.name,
-          event_start: new Date(event.start_date * 1000).toISOString(),
-        });
+        const starts = extractEventDates(page.text, event.start_date)
+          .filter((iso) => new Date(iso).getTime() >= Date.now() - 3600000);
+        for (const start of starts) {
+          posts.push({
+            text: `${event.name}\n\n${page.text || ''}`.slice(0, 18000),
+            url,
+            image,
+            images: image ? [image] : [],
+            posted_at: '',
+            event_id: event.id,
+            event_title: event.name,
+            event_start: start,
+          });
+        }
       } catch (err) {
         console.log(`\n  встреча ${event.id}: ${err.message || err}`);
       }

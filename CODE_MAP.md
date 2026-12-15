@@ -48,6 +48,7 @@
 |---|---|---|
 | `events-html` / «Афиши и агрегаторы» | `tools/source_groups.json` | `tools/aggregators_update.py` |
 | `events-vk` / «ВКонтакте» | `tools/source_groups.json`, `tools/vk_to_drafts.py` | `vk_parse.mjs` → `vk_ocr.py` → `vk_to_drafts.py` → `vk_import_server.py` |
+| `events-bars` / «Бары» | `tools/source_groups.json`, `tools/vk_to_drafts.py` | то же, что ВК; возраст по умолчанию 18+ |
 | `events-tickets` / «Билетные сайты» | `tools/source_groups.json`, `tools/concerts_refresh.py` | `parse_kassir.py`, `parse_qt.mjs`, `concerts_refresh.py` |
 | `events-ktko` / «Афиши учреждений» | `tools/source_groups.json`, `tools/parse_afisha.py` | `parse_afisha.py`, `concerts_refresh.py` |
 | `events-cinema` / «Кинотеатры» | `tools/source_groups.json`, `tools/cinema_update.py` | `cinema_update.py` |

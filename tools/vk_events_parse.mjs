@@ -99,8 +99,11 @@ try {
         await cdp.send('Page.navigate', { url });
         await sleep(5000);
         const page = await cdp.eval(`
+          const desc = document.querySelector('[data-testid="group-info-description"] [data-testid="showmoretext-in"]')
+            || document.querySelector('[data-testid="group-info-description"]');
+          const text = desc ? desc.innerText : (document.body ? document.body.innerText : '');
           return {
-            text: (document.body ? document.body.innerText : '').slice(0, 16000),
+            text: (text || '').replace(/\\nMore\\s*$/, '').trim().slice(0, 16000),
             title: document.title || '',
           };
         `);

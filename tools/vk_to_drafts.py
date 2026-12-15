@@ -668,6 +668,7 @@ def build_description(text: str, title: str, limit: int = 12000) -> str:
 
 def clean_event_title(value: str) -> str:
     title = (value or "").strip()
+    title = re.sub(r"^\d{1,2}\.\d{1,2}\s*\|\s*", "", title)
     title = re.sub(r"\s*,?\s*\d{1,2}\s+(?:янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек)[а-яё]*\s*,?\s*\d{1,2}:\d{2}.*$", "", title, flags=re.IGNORECASE)
     title = re.sub(r"\s*\|\s*Курган.*$", "", title, flags=re.IGNORECASE)
     return title.strip(" ,")

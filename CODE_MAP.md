@@ -71,6 +71,7 @@
 | `tools/vk_ocr.py` | OCR постеров ВК |
 | `tools/vk_to_drafts.py` | превращение постов ВК в черновики событий |
 | `tools/vk_import_server.py` | импорт черновиков ВК в админку |
+| `tools/event_rules.py` | общие правила дублей: площадка, дата/время, заголовок и текст описания |
 | `tools/dedupe_events.py` | поиск дублей в локальном `app/data/events.json` |
 | `tools/dedupe_admin.py` | ежедневная проверка дублей в опубликованных и черновиках через API |
 | `tools/enrich_descriptions.py` | добор описаний |

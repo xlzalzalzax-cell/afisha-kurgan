@@ -37,6 +37,29 @@ def similarity(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
+def normalize_content(text: str) -> str:
+    text = (text or "").lower().replace("ё", "е")
+    return re.sub(r"[^0-9a-zа-яе]+", " ", text).strip()
+
+
+def content_signature(event: dict, limit: int = 300) -> str:
+    """Нормализованное начало описания: ловит дубли с разными заголовками."""
+    text = normalize_content(event.get("description") or "")
+    if len(text) < 80:
+        return ""
+    return text[:limit]
+
+
+def content_similarity(a: dict, b: dict) -> float:
+    x = normalize_content(a.get("description") or "")
+    y = normalize_content(b.get("description") or "")
+    if len(x) < 80 or len(y) < 80:
+        return 0.0
+    if content_signature(a) and content_signature(a) == content_signature(b):
+        return 1.0
+    return difflib.SequenceMatcher(None, x[:1000], y[:1000]).ratio()
+
+
 def score(event: dict) -> int:
     """Насколько запись полная: фото важнее описания, описание важнее цены."""
     return sum([
@@ -64,6 +87,11 @@ CINEMA_SOURCES = {"cinema-rossiya", "ultra-cinema", "cinema-pushka", "cinema-klu
 
 
 def is_duplicate(a: dict, b: dict, window_minutes: int = 30, threshold: float = 0.6) -> bool:
+    """Один и тот же вечер: совпали площадка, дата, время и заголовок/описание.
+
+    Сравнение по описанию нужно для постов об одном событии, где заголовок
+    извлёкся по-разному: «Назад в будущее» и «Мы возвращаемся к золотым хитам».
+    """
     # В кино разные фильмы могут начинаться одновременно и иметь похожие
     # названия; дублями их не считаем — за кино следит отдельный сборщик.
     if (a.get("source") in CINEMA_SOURCES) or (b.get("source") in CINEMA_SOURCES):
@@ -74,7 +102,9 @@ def is_duplicate(a: dict, b: dict, window_minutes: int = 30, threshold: float = 
         return False
     if abs(minutes_of(a.get("date_start", "")) - minutes_of(b.get("date_start", ""))) > window_minutes:
         return False
-    return similarity(a.get("title") or "", b.get("title") or "") >= threshold
+    if similarity(a.get("title") or "", b.get("title") or "") >= threshold:
+        return True
+    return content_similarity(a, b) >= 0.85
 
 
 def pick_richer(a: dict, b: dict) -> tuple[dict, dict]:

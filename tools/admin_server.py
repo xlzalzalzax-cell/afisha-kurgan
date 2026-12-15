@@ -77,7 +77,7 @@ def now_iso() -> str:
 def event_content_key(record: dict) -> str:
     """Отпечаток события для дедупликации, когда заголовки постов разные."""
     description = str(record.get("description") or "")
-    normalized = re.sub(r"[^0-9a-zа-яё]+", " ", description.lower()).strip()
+    normalized = re.sub(r"[^0-9a-zа-яе]+", " ", description.lower().replace("ё", "е")).strip()
     if len(normalized) < 80:
         return ""
     date_key = str(record.get("date_start") or "")[:16]

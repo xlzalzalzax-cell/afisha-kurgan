@@ -31,6 +31,20 @@
       "description": "Общие правила разбора постов ВК: изображение → текст → дата/место → черновик."
     },
     {
+      "id": "events-bars",
+      "name": "Бары",
+      "kind": "Бары",
+      "parser": "vk",
+      "rules": {
+        "mode": "draft",
+        "image_first": true,
+        "description": "post",
+        "default_age_limit": "18+",
+        "missing_event_policy": "review"
+      },
+      "description": "Общие правила для баров и пабов: посты ВК превращаются в черновики, возраст по умолчанию 18+, если в самом посте не указан другой возраст."
+    },
+    {
       "id": "events-tickets",
       "name": "Билетные сайты",
       "kind": "Билеты",

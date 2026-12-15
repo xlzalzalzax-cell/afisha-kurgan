@@ -67,6 +67,34 @@ WEEKEND = re.compile(r"на\s+выходн|в\s+выходн|в\s+эти\s+вы�
 THIS_WEEK = re.compile(r"на\s+этой\s+неделе", re.IGNORECASE)
 PRICE_RE = re.compile(r"(\d{2,5})\s*(?:₽|руб|рублей|р\.)", re.IGNORECASE)
 FREE_RE = re.compile(r"бесплатн|вход свободн|свободный вход", re.IGNORECASE)
+AGE_RE = re.compile(r"(?<!\d)(0|6|12|16|18)\s*\+")
+
+
+def load_group_age_defaults() -> dict[str, str]:
+    path = ROOT / "source_groups.json"
+    result: dict[str, str] = {}
+    if not path.exists():
+        return result
+    try:
+        groups = json.loads(path.read_text(encoding="utf-8")).get("groups") or []
+    except (OSError, ValueError):
+        return result
+    for group in groups:
+        rules = group.get("rules") or {}
+        age = (rules.get("default_age_limit") or "").strip()
+        if group.get("id") and age:
+            result[group["id"]] = age
+    return result
+
+
+GROUP_AGE_DEFAULTS = load_group_age_defaults()
+
+
+def age_limit_for(text: str, source: dict) -> str:
+    match = AGE_RE.search(text or "")
+    if match:
+        return match.group(1) + "+"
+    return GROUP_AGE_DEFAULTS.get(source.get("group_id") or "", "")
 
 WEEKDAYS = {"понедельник": 0, "вторник": 1, "среду": 2, "четверг": 3, "пятницу": 4, "субботу": 5, "воскресенье": 6}
 REPORT_RE = re.compile(r"наполнен|наполнилась|открылась|открылся|прош[её]л|прошла|прошли|состоял|подвел[аи]? итог|принял[аи]? участ|получил[аи]? приз|получил[аи]? номинац|наградил|ключевые моменты|собрали для вас важные даты|церемония награждения", re.IGNORECASE)
@@ -721,6 +749,8 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
         return None, "не удалось выделить название"
 
     digest = hashlib.sha1(f"{title}|{date_start.isoformat()}|{source.get('id')}".encode()).hexdigest()[:8]
+    venue_id = detect_venue(text) or source.get("venue_id")
+    age_limit = age_limit_for(text, source)
     record = {
         "id": f"ev-vk-{digest}",
         "title": title[:120],
@@ -730,13 +760,13 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
         "date_start": date_start.isoformat(),
         "date_end": None if end_day == start_day else datetime(end_day.year, end_day.month, end_day.day, 23, 59, tzinfo=TZ).isoformat(),
         "time_note": time_note,
-        "venue_id": detect_venue(text) or source.get("venue_id"),
+        "venue_id": venue_id,
         "hall": None,
         "price_min": price,
         "price_max": price,
         "is_free": free and price is None,
         "price_text": f"от {price} ₽" if price else ("бесплатно" if free else None),
-        "age_limit": None,
+        "age_limit": age_limit or None,
         "description": build_description(post_text or ocr_text, title),
         "image_url": post.get("image") or None,
         "ticket_url": None,

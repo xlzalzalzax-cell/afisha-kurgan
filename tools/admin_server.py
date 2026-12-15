@@ -595,6 +595,10 @@ class Store:
             record["office_hours"] = fields["office_hours"].strip()
         if "logo_url" in fields:
             record["logo_url"] = (fields.get("logo_url") or "").strip()[:500]
+        if "description" in fields:
+            record["description"] = (fields.get("description") or "").strip()
+        if "default_age_limit" in fields:
+            record["default_age_limit"] = (fields.get("default_age_limit") or "").strip()[:10]
         if not record.get("route_url"):
             record["route_url"] = f"https://yandex.ru/maps/?rtext=~{lat},{lng}&rtt=auto"
 
@@ -796,6 +800,11 @@ class Store:
         if record.get("is_free") and pmin not in (None, 0):
             raise ValueError("у бесплатного события не должно быть цены")
 
+    def default_age_for_venue(self, venue_id: str) -> str:
+        """Возраст по умолчанию из настроек площадки (например, 18+ для баров)."""
+        venue = next((v for v in self.store.venues() if v.get("id") == venue_id), None)
+        return (venue or {}).get("default_age_limit") or ""
+
     def update(self, event_id: str, fields: dict, user: dict | None = None) -> dict:
         clean = self._clean(fields)
         with LOCK:
@@ -804,6 +813,8 @@ class Store:
                 if record["id"] == event_id:
                     self._validate_record({**record, **clean})
                     record.update(clean)
+                    if not record.get("age_limit"):
+                        record["age_limit"] = self.default_age_for_venue(record.get("venue_id") or "") or None
                     record["updated_at"] = now_iso()
                     write_json(self.events_path, {"generated_at": now_iso(), "city": "Курган",
                                                   "count": len(published), "events": published})
@@ -814,6 +825,8 @@ class Store:
                 if record["id"] == event_id:
                     self._validate_record({**record, **clean})
                     record.update(clean)
+                    if not record.get("age_limit"):
+                        record["age_limit"] = self.default_age_for_venue(record.get("venue_id") or "") or None
                     record["updated_at"] = now_iso()
                     write_json(self.drafts_path, {"generated_at": now_iso(), "count": len(drafts),
                                                   "events": drafts})
@@ -1066,6 +1079,8 @@ class Api:
             record["venue_id"] = venue_id
             record["status"] = "draft"
             record["source"] = str(item.get("source") or source)[:40]
+            if not record.get("age_limit"):
+                record["age_limit"] = self.default_age_for_venue(venue_id) or None
             record.setdefault("review_reason", "из ВК" if source == "vk" else f"из {source}")
             record["imported_at"] = now_iso()
             drafts.append(record)

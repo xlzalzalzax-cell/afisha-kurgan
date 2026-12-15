@@ -2,9 +2,9 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T03:59:32+05:00",
+  "generated_at": "2026-12-15T05:32:49+05:00",
   "events_total": 534,
-  "venues_total": 33,
+  "venues_total": 39,
   "ticket_links": 466
  },
  "venues": [
@@ -232,7 +232,9 @@ window.AFISHA_DATA = {
    "photo_url": null,
    "accent": "#d4416b",
    "status": "published",
-   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00"
+   "hours": "чт, вс 20:00–02:00; пт–сб 20:00–05:00",
+   "hours_short": "чт, вс 20:00–02:00; пт–сб 20:00–05:00",
+   "default_age_limit": "18+"
   },
   {
    "id": "ven-dkzh",
@@ -541,6 +543,24 @@ window.AFISHA_DATA = {
    "hours": "пн–пт 9:00–18:00, перерыв 12:00–13:00"
   },
   {
+   "id": "ven-45-kalibr",
+   "name": "Бар-ресторан «45 Калибр»",
+   "short_name": "45 Калибр",
+   "map_label": "45 Калибр",
+   "address": "ул. Советская, 128",
+   "lat": 55.438786,
+   "lng": 65.354092,
+   "kind": "bar",
+   "kind_label": "Бар-ресторан",
+   "phone": "",
+   "site_url": "https://vk.ru/45kalibrbar",
+   "hours": "ежедневно 18:00–02:00",
+   "hours_short": "ежедневно 18:00–02:00",
+   "description": "Бар-ресторан на Советской: концерты, вечеринки и караоке. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.438786,65.354092&rtt=auto"
+  },
+  {
    "id": "ven-cinema-rio",
    "name": "Кинотеатр «Купол» в ТРЦ «РИО»",
    "short_name": "Кинотеатр «Купол»",
@@ -560,6 +580,24 @@ window.AFISHA_DATA = {
    "status": "published",
    "hours": "ежедневно 10:00–22:00",
    "temporarily_closed": true
+  },
+  {
+   "id": "ven-eger",
+   "name": "Паб «Егерь»",
+   "short_name": "Егерь",
+   "map_label": "Егерь",
+   "address": "ул. Пичугина, 15",
+   "lat": 55.4383457,
+   "lng": 65.3536517,
+   "kind": "pub",
+   "kind_label": "Паб",
+   "phone": "",
+   "site_url": "https://vk.ru/egercom",
+   "hours": "ежедневно 18:00–04:00",
+   "hours_short": "ежедневно 18:00–04:00",
+   "description": "Паб на Пичугина: напитки, музыка и компании. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.4383457,65.3536517&rtt=auto"
   },
   {
    "id": "ven-gckid",
@@ -608,24 +646,44 @@ window.AFISHA_DATA = {
    "hours": "ежедневно 9:00–18:00"
   },
   {
+   "id": "ven-harats",
+   "name": "Ирландский паб Harat's",
+   "short_name": "Harat's",
+   "map_label": "Harat's",
+   "address": "ул. Куйбышева, 35",
+   "lat": 55.432107,
+   "lng": 65.343121,
+   "kind": "pub",
+   "kind_label": "Ирландский паб",
+   "phone": "",
+   "site_url": "https://vk.ru/harats45",
+   "hours": "пн–чт, вс 16:00–02:00; пт–сб 16:00–04:00",
+   "hours_short": "пн–чт, вс 16:00–02:00; пт–сб 16:00–04:00",
+   "description": "Ирландский паб в центре Кургана: живая музыка, спорт и вечеринки. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.432107,65.343121&rtt=auto"
+  },
+  {
    "id": "ven-karaoke-eli-peli",
-   "name": "Караоке-бар «Ели-Пели»",
-   "short_name": "«Ели-Пели»",
-   "map_label": "Ели-Пели",
+   "name": "Караоке-ресторан «Культ»",
+   "short_name": "Культ",
+   "map_label": "Культ",
    "kind": "karaoke",
-   "kind_label": "Караоке-бар",
+   "kind_label": "Караоке-ресторан",
    "address": "ул. Советская, 123, 2 этаж",
    "lat": 55.4396523,
    "lng": 65.3550388,
    "halls": [],
    "phone": "+7 (3522) 23-83-20",
-   "site_url": null,
+   "site_url": "https://vk.ru/kult_karaoke",
    "route_url": "https://yandex.ru/maps/?rtext=~55.4396523,65.3550388&rtt=auto",
-   "description": "Караоке-бар в центре Кургана: песни, закуски и компании до утра.",
+   "description": "Караоке-ресторан в центре Кургана. Афиша — в сообществе ВК.",
    "photo_url": null,
    "accent": "#e91e63",
    "status": "published",
-   "hours": "пн–чт, вс 18:00–05:00; пт–сб 18:00–06:00"
+   "hours": "ежедневно 18:00–02:00",
+   "hours_short": "ежедневно 18:00–02:00",
+   "default_age_limit": "18+"
   },
   {
    "id": "ven-kc-kurgan",
@@ -719,6 +777,24 @@ window.AFISHA_DATA = {
    "hours": "по сеансам — уточняйте у театра"
   },
   {
+   "id": "ven-marani",
+   "name": "Ресторан «Марани»",
+   "short_name": "Марани",
+   "map_label": "Марани",
+   "address": "ул. Коли Мяготина, 62А",
+   "lat": 55.43641,
+   "lng": 65.317894,
+   "kind": "restaurant",
+   "kind_label": "Ресторан",
+   "phone": "",
+   "site_url": "https://vk.ru/marani45",
+   "hours": "пн–чт, вс 12:00–00:00; пт–сб 12:00–04:00",
+   "hours_short": "пн–чт, вс 12:00–00:00; пт–сб 12:00–04:00",
+   "description": "Ресторан грузинской кухни с музыкой и вечеринками. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.43641,65.317894&rtt=auto"
+  },
+  {
    "id": "ven-rio-bowling",
    "name": "Боулинг и бильярд в ТРЦ «РИО»",
    "short_name": "Боулинг «РИО»",
@@ -737,6 +813,42 @@ window.AFISHA_DATA = {
    "accent": "#2d9c6b",
    "status": "published",
    "hours": "пн–чт 12:00–00:00; пт 12:00–02:00; сб 10:00–02:00; вс 10:00–00:00"
+  },
+  {
+   "id": "ven-shashlik-plyaski",
+   "name": "Гриль-бар «Шашлык & Пляски»",
+   "short_name": "Шашлык & Пляски",
+   "map_label": "Шашлык & Пляски",
+   "address": "ул. Пичугина, 9",
+   "lat": 55.437736,
+   "lng": 65.354544,
+   "kind": "bar",
+   "kind_label": "Гриль-бар",
+   "phone": "",
+   "site_url": "https://vk.ru/shashlikandplyaski",
+   "hours": "ежедневно 12:00–00:00",
+   "hours_short": "ежедневно 12:00–00:00",
+   "description": "Гриль-бар в центре Кургана: шашлык, музыка и танцы. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.437736,65.354544&rtt=auto"
+  },
+  {
+   "id": "ven-sobranie",
+   "name": "Бар «Собрание»",
+   "short_name": "Собрание",
+   "map_label": "Собрание",
+   "address": "жилой район Заозёрный, 4-й микрорайон, 1Б",
+   "lat": 55.465447,
+   "lng": 65.267528,
+   "kind": "bar",
+   "kind_label": "Бар",
+   "phone": "",
+   "site_url": "https://vk.ru/sobranie_4mkr",
+   "hours": "ежедневно 11:00–02:00",
+   "hours_short": "ежедневно 11:00–02:00",
+   "description": "Бар в Заозёрном: кальяны, напитки, встречи и вечеринки. Афиша — в сообществе ВК.",
+   "default_age_limit": "18+",
+   "route_url": "https://yandex.ru/maps/?rtext=~55.465447,65.267528&rtt=auto"
   }
  ],
  "events": [
@@ -4816,7 +4928,7 @@ window.AFISHA_DATA = {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -4840,7 +4952,8 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-box.jpg",
    "price_min": 500,
    "price_max": 500,
-   "ticket_url": null
+   "ticket_url": null,
+   "updated_at": "2026-12-15T05:32:34+05:00"
   },
   {
    "source": "vk",
@@ -6134,7 +6247,7 @@ window.AFISHA_DATA = {
    "price_min": 500,
    "price_max": 500,
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -6152,7 +6265,8 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Ольга Гусева, золотой состав группы «Краски»: «Оранжевое солнце», «Он не знает ничего», «Старший брат», «Сегодня к маме я приехала домой», «Я люблю тебя, Сергей» и другие хиты.",
    "source_url": "https://vk.com/wall-204743050_101725",
-   "image_url": "/media/events/svoboda-kraski.jpg"
+   "image_url": "/media/events/svoboda-kraski.jpg",
+   "updated_at": "2026-12-15T05:32:34+05:00"
   },
   {
    "id": "ev-cinema-rossiya-e1c38a50",
@@ -7467,7 +7581,7 @@ window.AFISHA_DATA = {
    "price_min": 500,
    "price_max": 500,
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -7485,7 +7599,8 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Шоу-балет MANHATTAN: энергия, драйв и зрелищные выступления.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": "/media/events/svoboda-corporate.jpg"
+   "image_url": "/media/events/svoboda-corporate.jpg",
+   "updated_at": "2026-12-15T05:32:34+05:00"
   },
   {
    "id": "ev-cinema-rossiya-c5aee8c9",
@@ -11274,7 +11389,7 @@ window.AFISHA_DATA = {
    "price_min": 500,
    "price_max": 500,
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -11292,7 +11407,8 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": "/media/events/svoboda-corporate.jpg"
+   "image_url": "/media/events/svoboda-corporate.jpg",
+   "updated_at": "2026-12-15T05:32:34+05:00"
   },
   {
    "id": "ev-qt-2026-12-26-703588594",
@@ -11646,7 +11762,7 @@ window.AFISHA_DATA = {
    "price_min": 500,
    "price_max": 500,
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_url": null,
    "ticket_partner": "ВКонтакте",
    "source": "vk",
@@ -11664,7 +11780,8 @@ window.AFISHA_DATA = {
    "date_end": null,
    "description": "Новогодний корпоратив в «Свободе». Танцевальный проект SOLDI — яркое шоу, которое зарядит праздничным настроением.",
    "source_url": "https://vk.com/wall-204743050_101740",
-   "image_url": "/media/events/svoboda-corporate.jpg"
+   "image_url": "/media/events/svoboda-corporate.jpg",
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-qt-2026-12-27-389518545",
@@ -12740,7 +12857,7 @@ window.AFISHA_DATA = {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -12764,13 +12881,14 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-ny.jpg",
    "price_min": 500,
    "price_max": 500,
-   "ticket_url": null
+   "ticket_url": null,
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -12794,7 +12912,8 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-opohmel.jpg",
    "price_min": 300,
    "price_max": 300,
-   "ticket_url": null
+   "ticket_url": null,
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "title": "«Пушистая сказка»",
@@ -14189,7 +14308,7 @@ window.AFISHA_DATA = {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -14213,7 +14332,8 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-mirolybova.jpg",
    "price_min": null,
    "price_max": null,
-   "ticket_url": null
+   "ticket_url": null,
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-proschools-2027-01-07-8def39",
@@ -15351,7 +15471,7 @@ window.AFISHA_DATA = {
    "price_min": 1000,
    "price_max": 1000,
    "is_free": false,
-   "age_limit": null,
+   "age_limit": "18+",
    "description": "Событие найдено в источнике Афиша Города · Курган.",
    "image_url": "https://afishagoroda.ru/storage/media/Events/338686/images/1347190/conversions/tc-covermulm9sfge5oq0rUZRip-upload-small-x2.jpg",
    "ticket_url": "https://kurgan.afishagoroda.ru/events/opm-2027",
@@ -15367,7 +15487,7 @@ window.AFISHA_DATA = {
    "source_id": "src-15ae8660",
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:47+05:00",
-   "updated_at": "2026-12-15T01:21:49+05:00"
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-kassir-2027-02-04-254f38",
@@ -15432,7 +15552,7 @@ window.AFISHA_DATA = {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -15456,7 +15576,8 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-ezhova.jpg",
    "price_min": 500,
    "price_max": null,
-   "ticket_url": null
+   "ticket_url": null,
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-kassir-2027-02-08-2f5d8f",
@@ -15647,7 +15768,7 @@ window.AFISHA_DATA = {
    "price_min": 1700,
    "price_max": 1700,
    "is_free": false,
-   "age_limit": null,
+   "age_limit": "18+",
    "description": "Событие найдено в источнике Афиша Города · Курган.",
    "image_url": "https://afishagoroda.ru/storage/media/Events/334159/images/1330390/conversions/orig-small-x2.jpg",
    "ticket_url": "https://kurgan.afishagoroda.ru/events/vostocnyi-okrug",
@@ -15663,7 +15784,7 @@ window.AFISHA_DATA = {
    "source_id": "src-15ae8660",
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:48+05:00",
-   "updated_at": "2026-12-15T01:21:49+05:00"
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-agg-6eda981dd9",
@@ -15762,7 +15883,7 @@ window.AFISHA_DATA = {
    "venue_id": "ven-svoboda",
    "hall": "2 этаж",
    "is_free": false,
-   "age_limit": 18,
+   "age_limit": "18+",
    "ticket_partner": "ВКонтакте",
    "source": "vk",
    "status": "published",
@@ -15786,7 +15907,8 @@ window.AFISHA_DATA = {
    "image_url": "/media/events/svoboda-kamazz.jpg",
    "price_min": null,
    "price_max": null,
-   "ticket_url": "https://kamazz-krgn.ticketscloud.org/"
+   "ticket_url": "https://kamazz-krgn.ticketscloud.org/",
+   "updated_at": "2026-12-15T05:32:35+05:00"
   },
   {
    "id": "ev-kassir-2027-04-06-1bb2ac",
@@ -15801,7 +15923,7 @@ window.AFISHA_DATA = {
    "price_max": null,
    "is_free": false,
    "price_text": "от 3000 ₽",
-   "age_limit": null,
+   "age_limit": "18+",
    "description": "Концерт Коста Лакоста в клубе-баре «Свобода». 6 апреля 2027 года, начало в 20:00. Артист исполнит любимые хиты и новые песни.",
    "image_url": "https://cdn.kassir.ru/kurgan/poster/d3/d38ae77e6e660438a43d9a91d06b44ef.jpg",
    "ticket_url": "https://kurgan.kassir.ru/koncert/kosta-lakosta",
@@ -15811,7 +15933,7 @@ window.AFISHA_DATA = {
    "tags": [],
    "status": "published",
    "created_at": "2026-12-05T19:56:50+05:00",
-   "updated_at": "2026-12-05T19:57:10+05:00",
+   "updated_at": "2026-12-15T05:32:36+05:00",
    "genres": [
     "Концерт",
     "Музыка"
@@ -15833,7 +15955,7 @@ window.AFISHA_DATA = {
    "price_min": 2200,
    "price_max": 2200,
    "is_free": false,
-   "age_limit": null,
+   "age_limit": "18+",
    "description": "Событие найдено в источнике Афиша Города · Курган.",
    "image_url": "https://afishagoroda.ru/storage/media/Events/335108/images/1334031/conversions/orig-small-x2.jpg",
    "ticket_url": "https://kurgan.afishagoroda.ru/events/nagart",
@@ -15849,7 +15971,7 @@ window.AFISHA_DATA = {
    "source_id": "src-15ae8660",
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:48+05:00",
-   "updated_at": "2026-12-15T01:21:50+05:00"
+   "updated_at": "2026-12-15T05:32:36+05:00"
   },
   {
    "id": "ev-agg-f448a01a7d",
@@ -15922,7 +16044,7 @@ window.AFISHA_DATA = {
    "price_min": 1300,
    "price_max": 1300,
    "is_free": false,
-   "age_limit": null,
+   "age_limit": "18+",
    "description": "Событие найдено в источнике Афиша Города · Курган.",
    "image_url": "https://afishagoroda.ru/storage/media/Events/311879/images/1240361/conversions/orig-small-x2.jpg",
    "ticket_url": "https://kurgan.afishagoroda.ru/events/vspak-1",
@@ -15938,7 +16060,7 @@ window.AFISHA_DATA = {
    "source_id": "src-15ae8660",
    "review_reason": "из aggregator",
    "imported_at": "2026-12-15T01:01:48+05:00",
-   "updated_at": "2026-12-15T01:21:50+05:00"
+   "updated_at": "2026-12-15T05:32:36+05:00"
   }
  ]
 };

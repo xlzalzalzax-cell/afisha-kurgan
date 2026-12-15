@@ -53,56 +53,64 @@
       "name": "Бар «Свобода»",
       "url": "https://vk.com/svobodakurgan",
       "venue_id": "ven-svoboda",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "204743050"
     },
     {
       "id": "sobranie_4mkr",
       "name": "Бар «Собрание»",
       "url": "https://vk.com/sobranie_4mkr",
       "venue_id": "ven-sobranie",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "214882683"
     },
     {
       "id": "marani45",
       "name": "Ресторан «Марани»",
       "url": "https://vk.com/marani45",
       "venue_id": "ven-marani",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "128471446"
     },
     {
       "id": "kult_karaoke",
       "name": "Караоке-ресторан «Культ»",
       "url": "https://vk.com/kult_karaoke",
       "venue_id": "ven-karaoke-eli-peli",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "240871226"
     },
     {
       "id": "shashlikandplyaski",
       "name": "Гриль-бар «Шашлык & Пляски»",
       "url": "https://vk.com/shashlikandplyaski",
       "venue_id": "ven-shashlik-plyaski",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "161429123"
     },
     {
       "id": "45kalibrbar",
       "name": "Бар-ресторан «45 Калибр»",
       "url": "https://vk.com/45kalibrbar",
       "venue_id": "ven-45-kalibr",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "22050201"
     },
     {
       "id": "harats45",
       "name": "Ирландский паб Harat's",
       "url": "https://vk.com/harats45",
       "venue_id": "ven-harats",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "75231831"
     },
     {
       "id": "egercom",
       "name": "Паб «Егерь»",
       "url": "https://vk.com/egercom",
       "venue_id": "ven-eger",
-      "group_id": "events-bars"
+      "group_id": "events-bars",
+      "vk_group_id": "111533326"
     },
     {
       "id": "sputnik",

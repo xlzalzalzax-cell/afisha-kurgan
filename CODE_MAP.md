@@ -67,6 +67,7 @@
 | `tools/parse_proschools.py` | резервный сбор сеансов Гулливера с ProSchools |
 | `tools/cinema_update.py` | киносеансы: Ultra Cinema, «Россия», «Пушка», «Клумба» |
 | `tools/vk_parse.mjs` | сбор постов ВК в `tools/out/vk/` |
+| `tools/vk_events_parse.mjs` | сбор встреч из вкладки «Афиша» сообществ ВК |
 | `tools/vk_ocr.py` | OCR постеров ВК |
 | `tools/vk_to_drafts.py` | превращение постов ВК в черновики событий |
 | `tools/vk_import_server.py` | импорт черновиков ВК в админку |

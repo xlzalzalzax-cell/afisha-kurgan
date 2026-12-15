@@ -43,6 +43,7 @@ runuser -u www-data -- /opt/afisha-automation/tools/run_automation.sh dedupe
 ## Особенности
 
 - **ВКонтакте** собирается публично через headless Chrome, без входа в аккаунт. Локальный Chrome с сессией для этого больше не нужен.
+- **Встречи ВК из вкладки «Афиша».** `tools/vk_events_parse.mjs` получает список встреч сообществ через публичный веб-интерфейс ВК, открывает каждую встречу и передаёт текст в `vk_to_drafts`. Это нужно барам: концерты у них часто созданы как отдельные встречи, а не посты стены.
 - **OCR** на сервере работает через Tesseract (`tesseract-ocr` + русский язык), а не через Windows OCR.
 - **Chrome** установлен в `/usr/bin/google-chrome`, используется headless-режим.
 - **Node** для WebSocket и QuickTickets установлен в `/opt/node22`.

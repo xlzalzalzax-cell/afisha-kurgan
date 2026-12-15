@@ -109,6 +109,7 @@ def run_vk(slug: str, base: str) -> str:
     rc, out = run([node, str(ROOT / "vk_parse.mjs"), "--only", slug], 360, {"CHROME_CDP_PORT": os.environ.get("CHROME_CDP_PORT", "9334")})
     if rc != 0:
         return f"ВК: ошибка сбора ({rc}) {out[-300:]}"
+    run([node, str(ROOT / "vk_events_parse.mjs"), "--only", slug], 360)
     rc2, out2 = run([py, "-X", "utf8", str(ROOT / "vk_ocr.py"), "--only", slug, "--max-images", "1"], 360)
     if rc2 != 0:
         return f"ВК: посты собраны, OCR не выполнен ({rc2}) {out2[-300:]}"
@@ -123,6 +124,7 @@ def run_vk_all(base: str) -> str:
     rc, out = run([node, str(ROOT / "vk_parse.mjs")], 600, {"CHROME_CDP_PORT": os.environ.get("CHROME_CDP_PORT", "9334")})
     if rc != 0:
         return f"ВК: ошибка сбора ({rc}) {out[-300:]}"
+    run([node, str(ROOT / "vk_events_parse.mjs")], 600)
     rc2, out2 = run([py, "-X", "utf8", str(ROOT / "vk_ocr.py"), "--max-images", "1"], 600)
     if rc2 != 0:
         return f"ВК: посты собраны, OCR не выполнен ({rc2}) {out2[-300:]}"

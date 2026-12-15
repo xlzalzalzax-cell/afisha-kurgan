@@ -666,19 +666,37 @@ def build_description(text: str, title: str, limit: int = 12000) -> str:
             return cut[:i + 1].strip() + "…"
     return cut.rsplit(" ", 1)[0].strip() + "…"
 
+def clean_event_title(value: str) -> str:
+    title = (value or "").strip()
+    title = re.sub(r"\s*,?\s*\d{1,2}\s+(?:янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек)[а-яё]*\s*,?\s*\d{1,2}:\d{2}.*$", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"\s*\|\s*Курган.*$", "", title, flags=re.IGNORECASE)
+    return title.strip(" ,")
+
+
 def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | None, str]:
     source_name = source.get("name") or ""
     post_text = clean(post.get("text") or "", source_name)
     ocr_text = clean(post.get("ocr_text") or "", source_name)
+    eventish = bool(post.get("event_id") or post.get("event_title"))
     gate_ok, gate_reason = image_has_event(post, today)
-    if not gate_ok:
+    if not gate_ok and not eventish:
         return None, gate_reason
     text = (post_text + "\n" + ocr_text).strip()
     if not text:
         return None, "пустой текст"
 
-    period = parse_period(text, today)
-    span = None if period else parse_date(text, today)
+    event_dt = None
+    if post.get("event_start"):
+        try:
+            event_dt = datetime.fromisoformat(str(post["event_start"]).replace("Z", "+00:00")).astimezone(TZ)
+            span = (event_dt.date(), event_dt.date())
+            period = None
+        except ValueError:
+            span = parse_date(text, today)
+            period = None
+    else:
+        period = parse_period(text, today)
+        span = None if period else parse_date(text, today)
 
     if not period and not span and (ALL_DAY.search(text) or DAILY.search(text)):
         period = (today, today + timedelta(days=31))
@@ -699,16 +717,16 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
     price_match = PRICE_RE.search(text)
     free = bool(FREE_RE.search(text))
 
-    if not EVENT_WORDS.search(text):
+    if not eventish and not EVENT_WORDS.search(text):
         return None, "нет ключевого слова события"
 
-    if REPORT_RE.search(text):
+    if not eventish and REPORT_RE.search(text):
         return None, "новостной отчёт, а не анонс"
 
-    if DIGEST_RE.search(text):
+    if not eventish and DIGEST_RE.search(text):
         return None, "общая афиша или подборка, а не отдельное событие"
 
-    if PARTICIPANT_RE.search(text):
+    if not eventish and PARTICIPANT_RE.search(text):
         return None, "пост об участнике или подробностях, а не отдельное событие"
 
     strong = bool(STRONG_EVENT_RE.search(text))
@@ -717,19 +735,22 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
     invite = bool(INVITE_RE.search(text))
     detected_venue = detect_venue(text)
     context = bool(clock or price_match or free or invite or detected_venue)
-    if greeting and not invite:
+    if not eventish and greeting and not invite:
         return None, "поздравление, а не анонс"
-    if promo and not strong:
+    if not eventish and promo and not strong:
         return None, "реклама или памятка, а не анонс"
-    if promo and not invite:
+    if not eventish and promo and not invite:
         return None, "рекламный анонс без приглашения"
-    if not strong:
+    if not eventish and not strong:
         if not context:
             return None, "слабое слово события без подтверждения"
         if promo:
             return None, "реклама или памятка, а не анонс"
 
-    if clock:
+    if event_dt:
+        hour, minute = event_dt.hour, event_dt.minute
+        time_note = None
+    elif clock:
         hour, minute = clock
         time_note = None
     elif ALL_DAY.search(text):
@@ -744,7 +765,10 @@ def build_event_detailed(post: dict, source: dict, today: date) -> tuple[dict | 
 
     date_start = datetime(start_day.year, start_day.month, start_day.day, hour, minute, tzinfo=TZ)
     price = int(price_match.group(1)) if price_match else None
-    title, title_source, title_verified = title_from_image(ocr_text, post_text, source_name)
+    if post.get("event_title"):
+        title, title_source, title_verified = clean_event_title(post["event_title"]), "event", True
+    else:
+        title, title_source, title_verified = title_from_image(ocr_text, post_text, source_name)
     if not title:
         return None, "не удалось выделить название"
 

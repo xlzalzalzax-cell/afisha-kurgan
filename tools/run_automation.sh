@@ -25,6 +25,7 @@ echo "=== $(date -Is) $1 ==="
 case "${1:-}" in
   vk)
     "$NODE" tools/vk_parse.mjs
+    "$NODE" tools/vk_events_parse.mjs
     python3 -X utf8 tools/vk_ocr.py --max-images 1
     python3 -X utf8 tools/vk_to_drafts.py --merge --explain
     python3 -X utf8 tools/vk_import_server.py --url "$AFISHA_URL"

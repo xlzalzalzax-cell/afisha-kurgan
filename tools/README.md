@@ -23,7 +23,7 @@
 - `event_rules.py` — общие правила сравнения событий и поиска дублей
 - `dedupe_admin.py` — проверка и удаление дублей в админке (`--apply`)
 - `cinema_update.py` — кинотеатры
-- `vk_parse.mjs` → `vk_ocr.py` → `vk_to_drafts.py` → `vk_import_server.py` — ВК
+- `vk_parse.mjs` → `vk_events_parse.mjs` → `vk_ocr.py` → `vk_to_drafts.py` → `vk_import_server.py` — ВК: стена, встречи из «Афиши», OCR, черновики
 
 ## Правила и конфиги
 

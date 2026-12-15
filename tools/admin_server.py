@@ -802,7 +802,7 @@ class Store:
 
     def default_age_for_venue(self, venue_id: str) -> str:
         """Возраст по умолчанию из настроек площадки (например, 18+ для баров)."""
-        venue = next((v for v in self.store.venues() if v.get("id") == venue_id), None)
+        venue = next((v for v in self.venues() if v.get("id") == venue_id), None)
         return (venue or {}).get("default_age_limit") or ""
 
     def update(self, event_id: str, fields: dict, user: dict | None = None) -> dict:
@@ -1080,7 +1080,7 @@ class Api:
             record["status"] = "draft"
             record["source"] = str(item.get("source") or source)[:40]
             if not record.get("age_limit"):
-                record["age_limit"] = self.default_age_for_venue(venue_id) or None
+                record["age_limit"] = self.store.default_age_for_venue(venue_id) or None
             record.setdefault("review_reason", "из ВК" if source == "vk" else f"из {source}")
             record["imported_at"] = now_iso()
             drafts.append(record)

@@ -289,6 +289,9 @@ class Store:
     def __init__(self, data_dir: Path, out_dir: Path):
         self.data_dir = data_dir
         self.out_dir = out_dir
+        self._auto_deploy_lock = threading.Lock()
+        self._auto_deploy_requested = False
+        self._auto_deploy_running = False
 
     @property
     def venues_path(self): return self.data_dir / "venues.json"
@@ -706,6 +709,28 @@ class Store:
         ok = publish.returncode == 0
         self.log("deploy", {"ok": ok, "host": host}, user)
         return {"ok": ok, "url": f"https://{domain}/", "steps": steps}
+
+    def schedule_deploy(self, user: dict | None = None) -> None:
+        """Пересобрать data.js после изменения афиши, не задерживая запрос."""
+        with self._auto_deploy_lock:
+            self._auto_deploy_requested = True
+            if self._auto_deploy_running:
+                return
+            self._auto_deploy_running = True
+        threading.Thread(target=self._auto_deploy_worker, args=(user,), daemon=True).start()
+
+    def _auto_deploy_worker(self, user: dict | None = None) -> None:
+        while True:
+            time.sleep(1)
+            with self._auto_deploy_lock:
+                if not self._auto_deploy_requested:
+                    self._auto_deploy_running = False
+                    return
+                self._auto_deploy_requested = False
+            try:
+                self.deploy(user)
+            except Exception as exc:  # noqa: BLE001
+                self.log("deploy_error", {"error": f"{type(exc).__name__}: {exc}"[:300]}, user)
 
     def stats(self) -> dict:
         """Статистика просмотров и кликов с сервиса аналитики (если настроен)."""
@@ -1988,7 +2013,10 @@ class Api:
             if method == "GET" and path == "/api/stats":
                 return 200, self.store.stats()
             if method == "POST" and path == "/api/update":
-                return 200, self.store.update(body.get("id", ""), body.get("fields") or {}, user)
+                result = self.store.update(body.get("id", ""), body.get("fields") or {}, user)
+                if result.get("status") == "published":
+                    self.store.schedule_deploy(user)
+                return 200, result
             if method == "POST" and path == "/api/drafts/import":
                 if not self.is_admin(user):
                     return 401, {"error": "нужен вход в админку"}
@@ -2008,19 +2036,27 @@ class Api:
                         done.append(event_id)
                     except Exception:  # noqa: BLE001
                         failed.append(event_id)
+                if done:
+                    self.store.schedule_deploy(user)
                 return 200, {"ok": True, "done": len(done), "failed": len(failed)}
 
             if method == "POST" and path == "/api/status":
-                return 200, self.store.set_status(body.get("id", ""), body.get("status", ""), user,
-                                                  body.get("reason") or "")
+                result = self.store.set_status(body.get("id", ""), body.get("status", ""), user,
+                                               body.get("reason") or "")
+                self.store.schedule_deploy(user)
+                return 200, result
             if method == "POST" and path == "/api/notify":
                 result = self.store.notify_message(body.get("venue_id", ""), body.get("text", ""))
                 self.store.log("notify_venue", {"venue_id": body.get("venue_id"), "sent": result.get("sent")}, user)
                 return 200, result
             if method == "POST" and path == "/api/create":
-                return 200, self.store.create(body.get("fields") or {}, user)
+                result = self.store.create(body.get("fields") or {}, user)
+                self.store.schedule_deploy(user)
+                return 200, result
             if method == "POST" and path == "/api/restore":
-                return 200, self.store.set_status(body.get("id", ""), "draft", user)
+                result = self.store.set_status(body.get("id", ""), "draft", user)
+                self.store.schedule_deploy(user)
+                return 200, result
             if method == "POST" and path == "/api/purge":
                 event_id = body.get("id", "")
                 items = [i for i in self.store.trash_items() if (i.get("event") or {}).get("id") != event_id]
@@ -2095,6 +2131,7 @@ class Api:
                     return 401, {"error": "нужен вход в админку"}
                 venue = self.store.upsert_venue(body.get("venue") or {})
                 self.store.log("venue_save", {"id": venue["id"]}, user)
+                self.store.schedule_deploy(user)
                 return 200, {"ok": True, "venue": venue}
 
             if method == "POST" and path == "/api/deploy":

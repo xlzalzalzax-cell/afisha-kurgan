@@ -2,7 +2,7 @@
 window.AFISHA_DATA = {
  "meta": {
   "city": "Курган",
-  "generated_at": "2026-12-15T06:26:40+05:00",
+  "generated_at": "2026-12-15T20:30:44+05:00",
   "events_total": 545,
   "venues_total": 39,
   "ticket_links": 466

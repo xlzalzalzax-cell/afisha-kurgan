@@ -40,11 +40,13 @@ def connect(host: str, user: str) -> paramiko.SSHClient:
     return client
 
 
-def build_archive(build_id: str) -> bytes:
+def build_archive(build_id: str, skip_media: bool = False) -> bytes:
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
         for path in sorted(APP.rglob("*")):
             if not path.is_file():
+                continue
+            if skip_media and path.relative_to(APP).parts[0] == "media":
                 continue
             data = path.read_bytes()
             # service worker получает метку сборки: установленное приложение увидит обновление
@@ -70,6 +72,8 @@ def main() -> int:
     ap.add_argument("--host", required=True)
     ap.add_argument("--domain", required=True)
     ap.add_argument("--user", default="root")
+    ap.add_argument("--fast", action="store_true",
+                    help="не загружать media/ — только код, шаблоны и данные")
     args = ap.parse_args()
 
     events_file = APP / "data" / "events.json"
@@ -81,8 +85,8 @@ def main() -> int:
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     (APP / "health.txt").write_text(f"ok\nupdated: {stamp}\nevents: {count}\n", encoding="utf-8")
 
-    payload = build_archive(datetime.now().strftime("%Y%m%d%H%M%S"))
-    print(f"архив: {len(payload) / 1024:.0f} КБ, событий: {count}")
+    payload = build_archive(datetime.now().strftime("%Y%m%d%H%M%S"), skip_media=args.fast)
+    print(f"архив: {len(payload) / 1024:.0f} КБ, событий: {count}" + (" (без media)" if args.fast else ""))
 
     client = connect(args.host, args.user)
     try:
@@ -93,11 +97,12 @@ def main() -> int:
         sftp.close()
         print("архив загружен")
 
+        excludes = "--exclude=uploads" + (" --exclude=media" if args.fast else "")
         command = (
             "set -e; "
             f"rm -rf {REMOTE}.new; mkdir -p {REMOTE}.new; "
             f"tar -xzf {remote_tmp} -C {REMOTE}.new; "
-            f"mkdir -p {REMOTE}; rsync -a --delete --checksum --exclude=uploads {REMOTE}.new/ {REMOTE}/; "
+            f"mkdir -p {REMOTE}; rsync -a --delete --checksum {excludes} {REMOTE}.new/ {REMOTE}/; "
             f"rm -rf {REMOTE}.new {remote_tmp}; "
             f"chown -R www-data:www-data {REMOTE}; "
             "echo published"

@@ -3,6 +3,7 @@ tools/raw/
 tools/out/
 
 # Служебное
+app/uploads/
 .tmp/
 *.log
 __pycache__/
